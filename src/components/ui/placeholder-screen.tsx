@@ -1,5 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
-import type { ComponentProps } from 'react';
+import type { LucideIcon } from 'lucide-react-native';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -8,10 +7,10 @@ import { dimensions, radius, spacing, typography, useTheme } from '@/theme';
 type PlaceholderScreenProps = {
   title: string;
   description: string;
-  icon: ComponentProps<typeof Ionicons>['name'];
+  icon: LucideIcon;
 };
 
-export function PlaceholderScreen({ title, description, icon }: PlaceholderScreenProps) {
+export function PlaceholderScreen({ title, description, icon: Icon }: PlaceholderScreenProps) {
   const { theme } = useTheme();
   const { colors } = theme;
 
@@ -19,7 +18,7 @@ export function PlaceholderScreen({ title, description, icon }: PlaceholderScree
     <SafeAreaView edges={['top']} style={[styles.screen, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
         <View style={[styles.iconWrap, { backgroundColor: colors.surfaceElevated }]}>
-          <Ionicons name={icon} size={dimensions.iconXl} color={colors.icon} />
+          <Icon size={dimensions.iconXl} color={colors.icon} />
         </View>
         <Text accessibilityRole="header" style={[styles.title, { color: colors.textPrimary }]}>
           {title}
@@ -51,10 +50,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: typography.fontSize.display,
     lineHeight: typography.lineHeight.display,
-    fontWeight: typography.fontWeight.bold,
+    fontFamily: typography.fontFamily.bold,
     textAlign: 'center',
   },
   description: {
+    fontFamily: typography.fontFamily.regular,
     fontSize: typography.fontSize.body,
     lineHeight: typography.lineHeight.body,
     textAlign: 'center',

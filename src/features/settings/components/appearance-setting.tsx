@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   heading: {
     fontSize: typography.fontSize.title,
     lineHeight: typography.lineHeight.title,
-    fontWeight: typography.fontWeight.semibold,
+    fontFamily: typography.fontFamily.semibold,
   },
   group: {
     flexDirection: 'row',
@@ -87,12 +87,13 @@ const styles = StyleSheet.create({
   optionLabel: {
     fontSize: typography.fontSize.body,
     lineHeight: typography.lineHeight.body,
-    fontWeight: typography.fontWeight.semibold,
+    fontFamily: typography.fontFamily.semibold,
   },
   pressed: {
     opacity: 0.7,
   },
   hint: {
+    fontFamily: typography.fontFamily.regular,
     fontSize: typography.fontSize.caption,
     lineHeight: typography.lineHeight.caption,
   },

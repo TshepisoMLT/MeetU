@@ -36,9 +36,10 @@ const styles = StyleSheet.create({
   title: {
     fontSize: typography.fontSize.display,
     lineHeight: typography.lineHeight.display,
-    fontWeight: typography.fontWeight.bold,
+    fontFamily: typography.fontFamily.bold,
   },
   description: {
+    fontFamily: typography.fontFamily.regular,
     fontSize: typography.fontSize.body,
     lineHeight: typography.lineHeight.body,
   },

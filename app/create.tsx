@@ -1,3 +1,5 @@
+import { CirclePlus } from 'lucide-react-native';
+
 import { PlaceholderScreen } from '@/components/ui/placeholder-screen';
 
 export default function CreateScreen() {
@@ -5,7 +7,7 @@ export default function CreateScreen() {
     <PlaceholderScreen
       title="Create"
       description="Start a new post or story from here."
-      icon="add-circle-outline"
+      icon={CirclePlus}
     />
   );
 }

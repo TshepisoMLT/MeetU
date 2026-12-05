@@ -1,3 +1,5 @@
+import { CircleUser } from 'lucide-react-native';
+
 import { PlaceholderScreen } from '@/components/ui/placeholder-screen';
 
 export default function ProfileScreen() {
@@ -5,7 +7,7 @@ export default function ProfileScreen() {
     <PlaceholderScreen
       title="Profile"
       description="Your profile and posts will show up here."
-      icon="person-circle-outline"
+      icon={CircleUser}
     />
   );
 }
