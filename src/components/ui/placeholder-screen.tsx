@@ -3,7 +3,7 @@ import type { ComponentProps } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Spacing } from '@/constants/theme';
+import { Spacing } from '@/theme/theme';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 
 type PlaceholderScreenProps = {
