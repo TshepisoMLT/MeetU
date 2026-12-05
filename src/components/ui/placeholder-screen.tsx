@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react-native';
 import { StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { type Edge, SafeAreaView } from 'react-native-safe-area-context';
 
 import { dimensions, radius, spacing, typography, useTheme } from '@/theme';
 
@@ -8,14 +8,20 @@ type PlaceholderScreenProps = {
   title: string;
   description: string;
   icon: LucideIcon;
+  edges?: Edge[];
 };
 
-export function PlaceholderScreen({ title, description, icon: Icon }: PlaceholderScreenProps) {
+export function PlaceholderScreen({
+  title,
+  description,
+  icon: Icon,
+  edges = ['top'],
+}: PlaceholderScreenProps) {
   const { theme } = useTheme();
   const { colors } = theme;
 
   return (
-    <SafeAreaView edges={['top']} style={[styles.screen, { backgroundColor: colors.background }]}>
+    <SafeAreaView edges={edges} style={[styles.screen, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
         <View style={[styles.iconWrap, { backgroundColor: colors.surfaceElevated }]}>
           <Icon size={dimensions.iconXl} color={colors.icon} />

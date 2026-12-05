@@ -9,6 +9,9 @@ export const dimensions = {
   avatarSm: 32,
   avatarMd: 40,
   avatarLg: 56,
+  avatarHeader: 44,
+  createButton: 52,
+  headerIcon: 26,
   iconContainerLg: 72,
   contentMaxWidth: 320,
 } as const;
