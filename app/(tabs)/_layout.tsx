@@ -33,6 +33,7 @@ export default function TabLayout() {
               fill={tabIconFill(focused)}
             />
           ),
+          headerShown:true
         }}
       />
       <Tabs.Screen
