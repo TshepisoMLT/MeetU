@@ -1,8 +1,8 @@
-import { useMemo } from 'react';
-import { FlatList, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { useMemo, useState } from 'react';
+import { FlatList, Pressable, Text, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
-import { X } from 'lucide-react-native';
+import { ImageOff, X } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
@@ -35,6 +35,11 @@ export default function ImageGalleryScreen() {
   const initialIndex = images.length > 0 && Number.isFinite(requestedIndex)
     ? Math.min(images.length - 1, Math.max(0, requestedIndex))
     : 0;
+  const [currentIndex, setCurrentIndex] = useState(initialIndex);
+
+  const handleScrollEnd = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    setCurrentIndex(Math.round(event.nativeEvent.contentOffset.x / width));
+  };
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.colors.background }}>
@@ -48,15 +53,11 @@ export default function ImageGalleryScreen() {
             initialScrollIndex={initialIndex}
             getItemLayout={(_, itemIndex) => ({ length: width, offset: width * itemIndex, index: itemIndex })}
             keyExtractor={(item) => item.id}
+            onMomentumScrollEnd={handleScrollEnd}
             showsHorizontalScrollIndicator={false}
             renderItem={({ item }) => (
               <View className="items-center justify-center" style={{ width, height }}>
-                <Image
-                  source={{ uri: item.uri }}
-                  contentFit="contain"
-                  transition={150}
-                  style={{ width, height: height * 0.82 }}
-                />
+                <GalleryImage image={item} width={width} height={height * 0.82} />
               </View>
             )}
           />
@@ -71,7 +72,7 @@ export default function ImageGalleryScreen() {
               <X size={dimensions.iconLg} color={theme.colors.surface} />
             </Pressable>
             <View className="rounded-full px-3 py-2" style={{ backgroundColor: theme.colors.scrim }}>
-              <GalleryCounter current={initialIndex + 1} total={images.length} color={theme.colors.surface} />
+              <GalleryCounter current={currentIndex + 1} total={images.length} color={theme.colors.surface} />
             </View>
           </View>
         </>
@@ -86,6 +87,24 @@ export default function ImageGalleryScreen() {
         </View>
       )}
     </View>
+  );
+}
+
+function GalleryImage({ image, width, height }: { image: PostImage; width: number; height: number }) {
+  const { theme } = useTheme();
+  const [failed, setFailed] = useState(false);
+  return failed ? (
+    <View className="items-center justify-center" style={{ width, height }}>
+      <ImageOff size={dimensions.iconXl} color={theme.colors.icon} />
+    </View>
+  ) : (
+    <Image
+      source={{ uri: image.uri }}
+      contentFit="contain"
+      transition={150}
+      onError={() => setFailed(true)}
+      style={{ width, height }}
+    />
   );
 }
 
