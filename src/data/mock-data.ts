@@ -211,7 +211,7 @@ export const mockFeedPosts: FeedPostRecord[] = Array.from({ length: 20 }, (_, in
   { type: 'video' as const, post: mockVideoPosts[index] },
 ]).flat().sort((a, b) => new Date(b.post.createdAt).getTime() - new Date(a.post.createdAt).getTime());
 
-const demoUsersById = new Map(demoUsers.map((user) => [user.id, user]));
+const demoUsersById = new Map<string, User>(demoUsers.map((user): [string, User] => [user.id, user]));
 
 /** Resolve author profiles at the data boundary; feed records themselves stay normalized. */
 export function hydrateFeedPost(record: FeedPostRecord): FeedPost {
