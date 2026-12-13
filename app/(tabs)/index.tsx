@@ -2,9 +2,9 @@ import { ScrollView, View } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
 import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/components/post';
-import { currentUser, mockImagePost, mockTextPost, mockVideoPosts } from '@/data/mock-data';
-import { useTheme } from '@/theme';
+import { currentUser, mockFeedPosts, mockVideoPosts } from '@/data/mock-data';
 import { pauseActiveVideoPlayback } from '@/features/feed/video-playback-registry';
+import { useTheme } from '@/theme';
 
 export default function HomeScreen() {
   const { theme } = useTheme();
@@ -19,11 +19,16 @@ export default function HomeScreen() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         onScroll={pauseActiveVideoPlayback}>
-        <TextOnlyPost post={mockTextPost} currentUser={currentUser} />
-        <ImageOnlyPost post={mockImagePost} currentUser={currentUser} />
-        {mockVideoPosts.map((post) => (
-          <VideoOnlyPost key={post.id} post={post} currentUser={currentUser} />
-        ))}
+        {mockFeedPosts.map((item) =>
+          item.type === 'text' ? (
+            <TextOnlyPost key={item.post.id} post={item.post} currentUser={currentUser} />
+          ) : item.type === 'image' ? (
+            <ImageOnlyPost key={item.post.id} post={item.post} currentUser={currentUser} />
+          ) : (
+            <VideoOnlyPost key={item.post.id} post={item.post} currentUser={currentUser} />
+          ),
+        )}
+        {mockVideoPosts.length === 0 ? null : null}
       </ScrollView>
     </View>
   );
