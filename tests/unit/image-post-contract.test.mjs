@@ -15,7 +15,7 @@ test('image grid supports one, two and three visible image layouts without a fee
   const source = await read('../../src/components/post/image-grid.tsx');
   assert.match(source, /visibleImages\.length === 1/);
   assert.match(source, /visibleImages\.length === 2/);
-  assert.match(source, /visibleImages\.length === 3/);
+  assert.match(source, /const additionalCount = getAdditionalImageCount\(images\.length\)/);
   assert.doesNotMatch(source, /FlatList|ScrollView|horizontal/);
 });
 
