@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Bookmark, Heart, MessageCircle, Repeat2, Share2 } from 'lucide-react-native';
 import { Pressable, Text, View } from 'react-native';
 
@@ -31,7 +32,6 @@ function ActionButton({
   children: ReactNode;
 }) {
   const { theme } = useTheme();
-  const color = active ? theme.colors.textPrimary : theme.colors.icon;
   return (
     <Pressable
       className="min-h-11 flex-row items-center justify-center"
