@@ -1,211 +1,107 @@
-# MeetU Mobile: Stories Section Technical Specification
+# MeetU Mobile — Stories Specification
 
-**Status:** Proposed, pending approval
-**Feature:** Home screen stories
+**Status:** Approved product behaviour
 **Platform:** Expo / React Native
 **Language:** TypeScript
-**Styling:** NativeWind / Tailwind CSS
+**Styling:** NativeWind utilities with centralised MeetU theme tokens
 
----
+## 1. Placement and hierarchy
 
-## 1. Purpose
+The Stories section is part of the Home feed and appears immediately below the custom MeetU Home header. Posts begin immediately after the Stories section.
 
-The Stories section lets users view temporary visual content shared by people they follow.
+The Home content order is:
 
-It appears near the top of the MeetU Home screen, directly below the Home Header and above the Feed Navigation. It is a horizontally scrollable collection of user stories.
+1. Home header (MeetU logo on the left; Create and profile actions on the right).
+2. Horizontal Stories row.
+3. Post feed.
 
-## 2. Layout and Structure
+There are no Following or Discover feed-navigation tabs between Stories and posts. Discover remains a separate destination in the app's primary navigation.
 
-The Stories section contains:
+## 2. Story row
 
-- An Add Story item.
-- Followed users' profile pictures.
-- Usernames displayed below profile pictures.
-- Visual indicators distinguishing viewed and unseen stories.
+- Add Story is always the first item.
+- Other stories follow Add Story in the existing feed-provided order.
+- The row scrolls horizontally when its content exceeds the available width.
+- Hide the horizontal scroll indicator.
+- Use stable story IDs as list keys.
+- Keep profile imagery circular and usernames below each avatar.
+- Use React Native's horizontal FlatList for native virtualised scrolling.
 
-### Display order
+## 3. Story status
 
-1. Add Story always appears first.
-2. Followed users' stories appear after Add Story.
-3. Stories follow a consistent ordering rule, to be finalised when feed behaviour is implemented.
+Unseen and muted are independent states. A story can be unseen and muted at the same time.
 
-### Visual requirements
+### Unseen
 
-- Circular profile pictures.
-- Consistent profile image dimensions.
-- Usernames centred underneath profile pictures.
-- Consistent spacing between story items.
-- Monochrome styling in both light and dark modes.
-- Horizontal scrolling when stories exceed the available screen width.
-- No permanently visible horizontal scrollbar.
+- Show a clearly distinguishable, high-contrast ring around the avatar.
+- The ring must remain visually distinct in both light and dark themes.
+- Do not rely on colour alone; expose the unseen state to assistive technology.
 
-## 3. Horizontal Scrolling Implementation
+### Muted
 
-Use React Native's built-in `FlatList` with horizontal scrolling enabled.
+- Group muted stories after all unmuted stories, at the end of the row.
+- Show a subtle muted-speaker icon on muted story items.
+- The muted icon communicates mute state independently of the unseen ring.
 
-Recommended configuration:
+Muted status must not replace, suppress, or change the unseen indicator.
 
-- `horizontal: true`
-- `showsHorizontalScrollIndicator: false`
-- `keyExtractor`: a stable story ID.
-- `renderItem`: a reusable `StoryItem` component.
-- `contentContainerStyle`: consistent horizontal padding and item spacing.
+## 4. Component guidance
 
-Use NativeWind classes for component styling wherever practical.
+Keep the implementation reusable and focused. Suggested boundaries:
 
-No additional carousel or gesture library is required for the initial implementation.
+- **StoriesList**: horizontal list, ordering and Add Story placement.
+- **StoryItem**: avatar, username, unseen ring and muted indicator.
+- **AddStoryItem**: accessible Add Story action.
 
-## 4. Proposed Component Architecture
+Use existing feature conventions and avoid creating duplicate abstractions if equivalent components already exist.
 
-```
-src/
-└── features/
-    └── stories/
-        ├── components/
-        │   ├── StoriesList.tsx
-        │   └── StoryItem.tsx
-        ├── hooks/
-        │   └── useStories.ts
-        └── types/
-            └── story.types.ts
-```
+## 5. Theme and styling
 
-### StoriesList.tsx
+- Use the central theme provider and useTheme hook for runtime theme values.
+- Use central semantic tokens for colours, typography, spacing, dimensions and radius.
+- Use NativeWind className for straightforward layout, spacing and sizing.
+- Use dynamic styles for theme-dependent values and state-driven ring/icon styling.
+- Do not define a feature-specific colour palette or duplicate theme tokens.
+- Follow the approved Palette 6 monochrome identity.
 
-- Render the horizontal story collection.
-- Display Add Story as the first item.
-- Render followed users' stories.
-- Handle story item selection.
-- Support horizontal scrolling.
-- Provide consistent spacing and layout.
+## 6. Accessibility
 
-### StoryItem.tsx
+- Provide a descriptive accessible label containing the username and story state.
+- Expose muted state separately from unseen state.
+- Ensure Add Story and each story item have accessible names and appropriate button roles.
+- Maintain at least the platform-recommended 44 pt touch target.
+- Ensure status remains understandable without colour alone.
+- Support screen readers and both light and dark appearance.
 
-- Display the user's profile picture.
-- Display the username.
-- Show the appropriate story status indicator.
-- Handle story selection.
-- Adapt to the active theme.
+Example labels:
+- "Add to your story"
+- "Sarah's story, unseen"
+- "Sarah's story, unseen, muted"
 
-### useStories.ts
+## 7. Scrolling and performance
 
-- Provide story data.
-- Manage loading and empty states.
-- Expose story status information.
-- Prepare the feature for future backend integration.
+- Use a horizontal FlatList with showsHorizontalScrollIndicator={false}.
+- Use stable IDs for keys.
+- Keep horizontal story scrolling independent of the vertical post feed.
+- Avoid nesting a vertical ScrollView inside the vertical feed.
+- Size profile images appropriately and avoid unnecessary re-renders.
+- Preserve native gesture behaviour on Android and iOS.
 
-### story.types.ts
+## 8. Out of scope
 
-Define TypeScript types for story data and story status.
+This specification does not add unapproved story features, story ranking rules, viewer behaviour, expiry rules, backend integration, or new creation flows. Those are separate product and implementation decisions.
 
-## 5. Story Status Indicators
+## 9. Acceptance criteria
 
-Stories must visually distinguish viewed content from unseen content. Both indicators must work in light and dark modes.
-
-### Unseen stories
-
-- Monochrome double-ring indicator.
-- Sufficient contrast against the active theme.
-- Consistent with the approved MeetU visual identity.
-
-### Viewed stories
-
-- Single muted border.
-- Reduced visual emphasis compared with unseen stories.
-
-## 6. Story Interactions
-
-| Interaction         | Expected behaviour                 |
-| ------------------- | ---------------------------------- |
-| Select Add Story    | Open the story creation flow       |
-| Select unseen story | Open the story viewer              |
-| Select viewed story | Open the story viewer              |
-| Swipe horizontally  | Scroll through available stories   |
-
-The story viewer and creation flow are developed separately.
-
-## 7. Home Screen Integration
-
-The Stories section must integrate into the main Home feed without conflicting vertical scrolling behaviour.
-
-```
-HomeScreen
-│
-└── Vertical FlatList
-    │
-    ├── ListHeaderComponent
-    │   ├── HomeHeader
-    │   ├── StoriesList
-    │   └── FeedNavigation
-    │
-    └── Feed Posts
-        ├── PostCard
-        ├── PostCard
-        └── PostCard
-```
-
-- The main feed uses a vertical `FlatList`.
-- The Stories section uses its own horizontal `FlatList`.
-- Do not wrap the main vertical feed in another vertical `ScrollView`, and do not introduce unnecessary nested vertical scrolling.
-- The horizontal Stories list scrolls independently from the vertical feed.
-
-## 8. Performance Requirements
-
-- Stable keys for story items.
-- Appropriately sized profile images.
-- Avoid unnecessary re-rendering.
-- Use `FlatList` virtualised rendering.
-- Smooth scrolling on Android and iOS.
-- Handle empty and loading states.
-- Gestures must not interfere with vertical feed scrolling.
-
-## 9. Accessibility Requirements
-
-- Accessible labels for story items.
-- The username is included in each accessibility label.
-- Each label states whether the story has been viewed.
-- Touch targets are sufficiently large.
-- Appropriate contrast in both themes.
-- Screen reader support.
-
-Example accessibility label: "Sarah's story, unseen."
-
-## 10. Design System Requirements
-
-The Stories section follows the approved MeetU design system:
-
-- Icon library: Lucide.
-- Icon appearance: mixed, with outline icons by default and filled icons for appropriate active states.
-- Font family: Inter.
-- Visual identity: Palette 6 monochrome.
-- Theme support: light and dark.
-- Styling: NativeWind.
-- Profile images: circular.
-- Story indicators: monochrome.
-
-All colours, typography, spacing and dimensions use centralised theme tokens.
-
-## 11. Acceptance Criteria
-
-- [ ] Stories appear below the Home Header.
-- [ ] Add Story always appears first.
-- [ ] Followed users' stories appear horizontally.
-- [ ] Usernames appear below profile pictures.
-- [ ] Horizontal scrolling works smoothly.
-- [ ] Horizontal scrollbar is hidden.
-- [ ] Unseen stories have a double-ring indicator.
-- [ ] Viewed stories have a muted single-border indicator.
-- [ ] Selecting a story opens the story viewer flow.
-- [ ] Selecting Add Story opens the creation flow.
-- [ ] The component supports light and dark themes.
-- [ ] The component follows the MeetU design system.
-- [ ] Accessibility labels are provided.
-- [ ] The component works on Android and iOS.
-
-## 12. Final Technical Recommendation
-
-Implement the Stories section using React Native's built-in horizontal `FlatList`. This gives native scrolling, virtualised rendering, efficient performance and straightforward integration with the Home feed.
-
-Avoid adding unnecessary dependencies for the initial release. The Stories section should remain a reusable, independent feature that can later integrate with the backend, story viewer and content creation systems.
-
-**Next milestone:** finalise the Stories visual design, approve the story indicators, then implement the component within the existing MeetU architecture.
+- [ ] Add Story is the first item.
+- [ ] Stories appear immediately below the Home header.
+- [ ] Posts appear immediately after Stories.
+- [ ] No Following or Discover feed tabs appear between Stories and posts.
+- [ ] Stories scroll horizontally and hide the scroll indicator.
+- [ ] Unseen stories have a distinct, high-contrast ring.
+- [ ] Muted stories are grouped at the end.
+- [ ] Muted stories display a subtle muted-speaker icon.
+- [ ] Muted and unseen states can be shown simultaneously.
+- [ ] Components use central theme tokens and reusable boundaries.
+- [ ] Accessible labels communicate username, unseen state and muted state.
+- [ ] Light and dark appearance are supported.
