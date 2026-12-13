@@ -67,7 +67,15 @@ export function VideoPlayer({ uri, accessibilityLabel }: VideoPlayerProps) {
 
   const seekTo = (position: number) => {
     if (duration <= 0 || status !== 'readyToPlay') return;
+    // expo-video documents currentTime assignment as its absolute-seek API.
+    // eslint-disable-next-line react-hooks/immutability
     player.currentTime = Math.min(duration, Math.max(0, position));
+  };
+
+  const toggleMuted = () => {
+    // expo-video exposes mute control through this imperative player property.
+    // eslint-disable-next-line react-hooks/immutability
+    player.muted = !muted;
   };
 
   const handleProgressPress = (event: GestureResponderEvent) => {
@@ -167,7 +175,7 @@ export function VideoPlayer({ uri, accessibilityLabel }: VideoPlayerProps) {
                     accessibilityRole="button"
                     accessibilityLabel={muted ? 'Unmute video' : 'Mute video'}
                     accessibilityState={{ selected: !muted }}
-                    onPress={() => { player.muted = !muted; }}>
+                    onPress={toggleMuted}>
                     {muted ? <VolumeX size={dimensions.iconLg} color={theme.colors.surface} /> : <Volume2 size={dimensions.iconLg} color={theme.colors.surface} />}
                   </Pressable>
                   <Pressable

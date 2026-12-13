@@ -41,7 +41,7 @@ export function ImageGridItem({ image, onPress, aspectRatio = 1, fill = false, o
           contentFit="cover"
           transition={150}
           onLoad={() => setLoading(false)}
-          onError={() => { setLoading(false); setFailed(true); }}
+          onError={() => setFailed(true)}
           style={{ width: '100%', height: '100%' }}
         />
       )}
