@@ -51,14 +51,15 @@ test('only one feed video can be active and players are released on unmount', as
 });
 
 test('Home renders video fixtures and demo data includes captioned and uncaptioned posts', async () => {
-  const [screen, data] = await Promise.all([
+  const [screen, data, videos] = await Promise.all([
     read('../../app/(tabs)/index.tsx'),
     read('../../src/data/mock-data.ts'),
+    read('../../src/data/dummy/video-posts.json'),
   ]);
   assert.match(screen, /<VideoOnlyPost/);
   assert.match(data, /export const mockVideoPosts/);
   assert.match(data, /const videoCaptions = \[/);
-  assert.match(data, /null,/);
+  assert.match(videos, /bun33s\\.mp4/);
   assert.match(data, /BigBuckBunny\.mp4/);
   assert.match(data, /ElephantsDream\.mp4/);
 });
