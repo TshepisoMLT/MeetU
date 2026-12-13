@@ -1,11 +1,11 @@
-import { useCallback, useMemo } from 'react';
-import { ActivityIndicator, FlatList, RefreshControl, Text, View } from 'react-native';
+import { useCallback, useMemo, useRef } from 'react';
+import { ActivityIndicator, FlatList, RefreshControl, Text, View, type ViewToken } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
 import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/components/post';
 import { StoriesSection } from '@/components/story/stories-section';
 import { currentUser } from '@/data/mock-data';
-import { pauseActiveVideoPlayback } from '@/features/feed/video-playback-registry';
+import { pauseVideoPlaybackIfNotVisible } from '@/features/feed/video-playback-registry';
 import { useHomeFeed } from '@/features/feed/use-home-feed';
 import type { FeedPost } from '@/features/feed/types';
 import { spacing, typography, useTheme } from '@/theme';
@@ -42,7 +42,14 @@ export default function HomeScreen() {
   }, []);
 
   const keyExtractor = useCallback((item: FeedPost) => item.post.id, []);
-  const handleScroll = useCallback(() => pauseActiveVideoPlayback(), []);
+  const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 50 }).current;
+  const handleViewableItemsChanged = useCallback(
+    ({ viewableItems }: { viewableItems: ViewToken<FeedPost>[] }) => {
+      const visiblePostIds = new Set(viewableItems.map(({ item }) => item.post.id));
+      pauseVideoPlaybackIfNotVisible(visiblePostIds);
+    },
+    [],
+  );
   const storiesHeader = useMemo(() => <StoriesSection />, []);
 
   const emptyState = useMemo(() => {
@@ -123,8 +130,8 @@ export default function HomeScreen() {
         }
         onEndReached={loadMore}
         onEndReachedThreshold={0.5}
-        onScroll={handleScroll}
-        scrollEventThrottle={16}
+        onViewableItemsChanged={handleViewableItemsChanged}
+        viewabilityConfig={viewabilityConfig}
         initialNumToRender={5}
         maxToRenderPerBatch={5}
         updateCellsBatchingPeriod={50}
