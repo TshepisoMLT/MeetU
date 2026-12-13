@@ -78,7 +78,7 @@ export function VideoOnlyPost({ post, currentUser, onCommentSubmit }: VideoOnlyP
       />
       {post.caption?.trim() ? <TextPostBody text={post.caption.trim()} /> : null}
       <View className="px-0 pb-2">
-        <VideoPlayer uri={post.video.uri} accessibilityLabel={post.video.accessibilityLabel} />
+        <VideoPlayer postId={post.id} uri={post.video.uri} accessibilityLabel={post.video.accessibilityLabel} />
       </View>
       <PostActions
         likeCount={likeCount}

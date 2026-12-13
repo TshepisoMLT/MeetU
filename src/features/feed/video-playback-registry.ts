@@ -1,21 +1,30 @@
 import type { VideoPlayer } from 'expo-video';
 
-let activePlayer: VideoPlayer | null = null;
+type ActiveVideo = { player: VideoPlayer; postId: string };
 
-export function claimVideoPlayback(player: VideoPlayer) {
-  if (activePlayer && activePlayer !== player) {
-    activePlayer.pause();
+let activeVideo: ActiveVideo | null = null;
+
+export function claimVideoPlayback(player: VideoPlayer, postId: string) {
+  if (activeVideo && activeVideo.player !== player) {
+    activeVideo.player.pause();
   }
-  activePlayer = player;
+  activeVideo = { player, postId };
 }
 
 export function releaseVideoPlayback(player: VideoPlayer) {
-  if (activePlayer === player) {
-    activePlayer.pause();
-    activePlayer = null;
+  if (activeVideo?.player === player) {
+    activeVideo.player.pause();
+    activeVideo = null;
   }
 }
 
 export function pauseActiveVideoPlayback() {
-  activePlayer?.pause();
+  activeVideo?.player.pause();
+}
+
+/** Pause the active player only after its feed item leaves the visible set. */
+export function pauseVideoPlaybackIfNotVisible(visiblePostIds: ReadonlySet<string>) {
+  if (activeVideo && !visiblePostIds.has(activeVideo.postId)) {
+    activeVideo.player.pause();
+  }
 }

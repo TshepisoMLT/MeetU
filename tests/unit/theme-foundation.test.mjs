@@ -24,6 +24,7 @@ test('light and dark themes share the same semantic colour contract', async () =
     'disabled',
     'input',
     'navigation',
+    'storyUnseenRing',
   ]) {
     assert.match(light, new RegExp('\\b' + role + ':'));
     assert.match(dark, new RegExp('\\b' + role + ':'));

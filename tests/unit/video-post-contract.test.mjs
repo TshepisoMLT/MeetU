@@ -16,7 +16,7 @@ test('video player is a landscape contained player with explicit user playback',
   assert.match(source, /aspectRatio: 16 \/ 9/);
   assert.match(source, /contentFit="contain"/);
   assert.match(source, /nativeControls={false}/);
-  assert.match(source, /claimVideoPlayback\(player\)/);
+  assert.match(source, /claimVideoPlayback\(player, postId\)/);
   assert.doesNotMatch(source, /\.play\(\);\s*\}\s*\);/);
 });
 
@@ -44,22 +44,23 @@ test('only one feed video can be active and players are released on unmount', as
     read('../../src/features/feed/video-playback-registry.ts'),
     read('../../src/components/post/video-player.tsx'),
   ]);
-  assert.match(registry, /activePlayer\.pause\(\)/);
+  assert.match(registry, /activeVideo\.player\.pause\(\)/);
+  assert.match(registry, /pauseVideoPlaybackIfNotVisible/);
   assert.match(player, /releaseVideoPlayback\(player\)/);
   assert.match(player, /state !== 'active'/);
 });
 
-test('Home renders video fixtures and demo data includes captioned and uncaptioned posts', async () => {
-  const [screen, data] = await Promise.all([
+test('Home renders video fixtures from the centralized dataset', async () => {
+  const [screen, adapter, videos] = await Promise.all([
     read('../../app/(tabs)/index.tsx'),
     read('../../src/data/mock-data.ts'),
+    read('../../src/data/dummy/video-posts.json'),
   ]);
   assert.match(screen, /<VideoOnlyPost/);
-  assert.match(data, /export const mockVideoPosts/);
-  assert.match(data, /caption: 'A little reminder/);
-  assert.match(data, /caption: null/);
-  assert.match(data, /BigBuckBunny\.mp4/);
-  assert.match(data, /ElephantsDream\.mp4/);
+  assert.match(adapter, /export const mockVideoPosts/);
+  assert.match(videos, /720p-5s\.mp4/);
+  assert.match(videos, /bun33s\.mp4/);
+  assert.match(videos, /sintel1m720p\.mp4/);
 });
 
 test('video dependency matches the current Expo SDK 58 recommendation', async () => {
