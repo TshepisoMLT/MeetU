@@ -26,6 +26,7 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'Home',
+          headerShown: false,
           tabBarIcon: ({ focused }) => (
             <House
               size={dimensions.iconLg}
@@ -33,13 +34,13 @@ export default function TabLayout() {
               fill={tabIconFill(focused)}
             />
           ),
-          headerShown:true
         }}
       />
       <Tabs.Screen
         name="discover"
         options={{
           title: 'Discover',
+          headerShown: false,
           tabBarIcon: ({ focused }) => (
             <Compass
               size={dimensions.iconLg}
@@ -53,6 +54,7 @@ export default function TabLayout() {
         name="messages"
         options={{
           title: 'Messages',
+          headerShown: false,
           tabBarIcon: ({ focused }) => (
             <MessageCircle
               size={dimensions.iconLg}
@@ -66,6 +68,7 @@ export default function TabLayout() {
         name="settings"
         options={{
           title: 'Settings',
+          headerShown: false,
           tabBarIcon: ({ focused }) => (
             <Settings size={dimensions.iconLg} color={tabIconColor(focused)} />
           ),
