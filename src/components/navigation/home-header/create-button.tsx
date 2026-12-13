@@ -1,9 +1,9 @@
 import { router } from 'expo-router';
 import { Plus } from 'lucide-react-native';
-import { Pressable } from 'react-native';
 import { useState } from 'react';
+import { Pressable } from 'react-native';
 
-import { dimensions, useTheme } from '@/theme';
+import { dimensions, radius, useTheme } from '@/theme';
 
 export function CreateButton() {
   const { theme } = useTheme();
@@ -22,7 +22,7 @@ export function CreateButton() {
       style={({ pressed }) => ({
         width: dimensions.createButton,
         height: dimensions.createButton,
-        borderRadius: dimensions.createButton / 2,
+        borderRadius: radius.full,
         backgroundColor: theme.colors.textPrimary,
         opacity: pressed ? 0.78 : 1,
         borderWidth: focused ? 2 : 0,
