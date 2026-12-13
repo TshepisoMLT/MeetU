@@ -1,10 +1,10 @@
-import { View, Text } from 'react-native';
+import { Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CreateButton } from './create-button';
 import { ProfileAvatar } from './profile-avatar';
 
-import { spacing, typography, useTheme } from '@/theme';
+import { radius, spacing, typography, useTheme } from '@/theme';
 
 type HomeHeaderProps = {
   profileImageUri?: string | null;
@@ -17,10 +17,12 @@ export function HomeHeader({ profileImageUri = null }: HomeHeaderProps) {
   return (
     <View
       accessibilityRole="header"
-      className="w-full flex-row items-center justify-between px-4 pb-2"
+      className="w-full flex-row items-center justify-between pb-2"
       style={{
         backgroundColor: theme.colors.background,
+        paddingHorizontal: spacing.three,
         paddingTop: insets.top + spacing.two,
+        borderRadius: radius.full,
       }}>
       <Text
         accessibilityRole="header"
