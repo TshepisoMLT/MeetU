@@ -10,10 +10,11 @@ type ImageGridItemProps = {
   image: PostImage;
   onPress: () => void;
   aspectRatio?: number;
+  fill?: boolean;
   overlayCount?: number;
 };
 
-export function ImageGridItem({ image, onPress, aspectRatio = 1, overlayCount }: ImageGridItemProps) {
+export function ImageGridItem({ image, onPress, aspectRatio = 1, fill = false, overlayCount }: ImageGridItemProps) {
   const { theme } = useTheme();
   const [failed, setFailed] = useState(false);
 
@@ -22,8 +23,13 @@ export function ImageGridItem({ image, onPress, aspectRatio = 1, overlayCount }:
       accessibilityRole="imagebutton"
       accessibilityLabel={overlayCount ? `View gallery, ${overlayCount} more images` : image.accessibilityLabel ?? 'Open image gallery'}
       onPress={onPress}
-      className="h-full w-full overflow-hidden"
-      style={{ backgroundColor: theme.colors.surfaceElevated, aspectRatio }}>
+      className="w-full overflow-hidden"
+      style={{
+        width: '100%',
+        height: fill ? '100%' : undefined,
+        aspectRatio: fill ? undefined : aspectRatio,
+        backgroundColor: theme.colors.surfaceElevated,
+      }}>
       {failed ? (
         <View className="flex-1 items-center justify-center">
           <ImageOff size={dimensions.iconXl} color={theme.colors.icon} />
