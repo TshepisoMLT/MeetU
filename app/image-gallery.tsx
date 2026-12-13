@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { FlatList, Pressable, Text, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, Text, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { ImageOff, X } from 'lucide-react-native';
@@ -93,18 +93,23 @@ export default function ImageGalleryScreen() {
 function GalleryImage({ image, width, height }: { image: PostImage; width: number; height: number }) {
   const { theme } = useTheme();
   const [failed, setFailed] = useState(false);
+  const [loading, setLoading] = useState(true);
   return failed ? (
     <View className="items-center justify-center" style={{ width, height }}>
       <ImageOff size={dimensions.iconXl} color={theme.colors.icon} />
     </View>
   ) : (
-    <Image
+    <View className="items-center justify-center" style={{ width, height }}>
+      <Image
       source={{ uri: image.uri }}
       contentFit="contain"
       transition={150}
-      onError={() => setFailed(true)}
+      onLoad={() => setLoading(false)}
+      onError={() => { setLoading(false); setFailed(true); }}
       style={{ width, height }}
-    />
+      />
+      {loading && <ActivityIndicator className="absolute" color={theme.colors.icon} />}
+    </View>
   );
 }
 
