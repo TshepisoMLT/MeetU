@@ -21,7 +21,7 @@ export function ImageGrid({ images, onImagePress }: ImageGridProps) {
   if (visibleImages.length === 1) {
     const image = visibleImages[0];
     const aspectRatio = image.width && image.height
-      ? Math.min(1.5, Math.max(0.72, image.width / image.height))
+      ? image.width / image.height
       : 1;
 
     return (
