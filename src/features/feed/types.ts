@@ -44,6 +44,7 @@ export type ImagePostData = PostEngagementData & {
   images: PostImage[];
 };
 
+ 
 export type VideoPostData = PostEngagementData & {
   caption?: string | null;
   video: {
