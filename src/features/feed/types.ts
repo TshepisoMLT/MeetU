@@ -1,13 +1,8 @@
+import type { CommentRecord } from '@/types/comment';
+import type { ImagePostRecord, Post, TextPostRecord, VideoPostRecord } from '@/types/post';
 import type { User } from '@/types/models';
 
-export type PostComment = {
-  id: string;
-  author: User;
-  text: string;
-  createdAt: string;
-  likeCount: number;
-  likedByCurrentUser?: boolean;
-};
+export type PostComment = Omit<CommentRecord, 'authorId' | 'postId'> & { author: User };
 
 export type PostLike = {
   id: string;
@@ -15,10 +10,9 @@ export type PostLike = {
   avatarUrl: string | null;
 };
 
-/** Canonical feed record: author identity is stored as an ID, not a copied profile. */
-export type PostEngagementRecord = {
+export type PostEngagementData = {
   id: string;
-  authorId: string;
+  author: User;
   createdAt: string;
   likeCount: number;
   repostCount: number;
@@ -27,51 +21,33 @@ export type PostEngagementRecord = {
   repostedByCurrentUser: boolean;
   bookmarkedByCurrentUser: boolean;
   likes: PostLike[];
+  comments: PostComment[];
   latestComment: PostComment | null;
 };
 
-/** Hydrated view model passed to the existing post presentation components. */
-export type PostEngagementData = PostEngagementRecord & { author: User };
-
-export type TextPostRecord = PostEngagementRecord & { text: string };
 export type TextPostData = PostEngagementData & { text: string };
-
-export type PostImage = {
-  id: string;
-  uri: string;
-  width?: number;
-  height?: number;
-  accessibilityLabel?: string;
-};
-
-export type ImagePostRecord = PostEngagementRecord & {
-  caption?: string | null;
-  images: PostImage[];
-};
 export type ImagePostData = PostEngagementData & {
-  caption?: string | null;
-  images: PostImage[];
-};
-
-export type VideoPostRecord = PostEngagementRecord & {
-  caption?: string | null;
-  video: {
+  caption: string;
+  images: {
+    id: string;
     uri: string;
+    width: number;
+    height: number;
     accessibilityLabel: string;
-    duration: number;
-  };
+  }[];
 };
 export type VideoPostData = PostEngagementData & {
-  caption?: string | null;
+  caption: string;
   video: {
+    id: string;
     uri: string;
-    accessibilityLabel: string;
     duration: number;
+    accessibilityLabel: string;
   };
 };
 
 export type FeedPostRecord =
-  | { type: 'text'; post: TextPostRecord }
+  | { type: 'text'; post: Extract<Post, { type: 'text' }> }
   | { type: 'image'; post: ImagePostRecord }
   | { type: 'video'; post: VideoPostRecord };
 
@@ -94,3 +70,5 @@ export type FeedPageRequest = {
 export interface FeedDataSource {
   getPage(request: FeedPageRequest): Promise<FeedPage>;
 }
+
+export type { ImagePostRecord, TextPostRecord, VideoPostRecord };
