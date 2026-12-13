@@ -4,6 +4,7 @@ export type User = {
   displayName: string;
   avatarUrl: string | null;
   bio?: string;
+  location?: string;
 };
 
 export type Post = {
