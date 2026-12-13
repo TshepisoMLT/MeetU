@@ -102,7 +102,7 @@ export default function HomeScreen() {
         </Text>
       );
     }
-    return null;
+    return undefined;
   }, [error, hasMore, isLoadingMore, posts.length, retry, theme]);
 
   return (
