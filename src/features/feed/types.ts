@@ -17,6 +17,7 @@ export type PostLike = {
 
 export type PostEngagementData = {
   id: string;
+  authorId: string;
   author: User;
   createdAt: string;
   likeCount: number;
@@ -44,11 +45,32 @@ export type ImagePostData = PostEngagementData & {
   images: PostImage[];
 };
 
- 
 export type VideoPostData = PostEngagementData & {
   caption?: string | null;
   video: {
     uri: string;
     accessibilityLabel: string;
+    /** Duration in seconds from the verified demo asset metadata. */
+    duration: number;
   };
 };
+
+export type FeedPost =
+  | { type: 'text'; post: TextPostData }
+  | { type: 'image'; post: ImagePostData }
+  | { type: 'video'; post: VideoPostData };
+
+export type FeedPage = {
+  items: FeedPost[];
+  nextCursor: string | null;
+  hasMore: boolean;
+};
+
+export type FeedPageRequest = {
+  cursor?: string | null;
+  pageSize: number;
+};
+
+export interface FeedDataSource {
+  getPage(request: FeedPageRequest): Promise<FeedPage>;
+}
