@@ -58,10 +58,11 @@ test('Home renders video fixtures from the centralized dataset', async () => {
   ]);
   assert.match(screen, /<VideoOnlyPost/);
   assert.match(adapter, /export const mockVideoPosts/);
-  assert.match(videos, /720p-5s\\.mp4/);
-  assert.match(videos, /bun33s\\.mp4/);
-  assert.match(videos, /sintel1m720p\\.mp4/);
+  assert.match(videos, /720p-5s\.mp4/);
+  assert.match(videos, /bun33s\.mp4/);
+  assert.match(videos, /sintel1m720p\.mp4/);
 });
+
 test('video dependency matches the current Expo SDK 58 recommendation', async () => {
   const packageJson = JSON.parse(await read('../../package.json'));
   assert.equal(packageJson.dependencies['expo-video'], '~58.0.14');
