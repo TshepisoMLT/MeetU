@@ -1,4 +1,4 @@
-import type { ImagePostData, TextPostData } from '@/features/feed/types';
+import type { ImagePostData, TextPostData, VideoPostData } from '@/features/feed/types';
 import type { User } from '@/types/models';
 
 export const currentUser: User = {
@@ -65,3 +65,56 @@ export const mockImagePost: ImagePostData = {
   likes: mockTextPost.likes,
   latestComment: mockTextPost.latestComment,
 };
+
+export const mockVideoPosts: VideoPostData[] = [
+  {
+    id: 'post-video-1',
+    author: {
+      id: 'user-kamo',
+      username: 'kamo.creates',
+      displayName: 'Kamo Molefe',
+      avatarUrl: 'https://i.pravatar.cc/160?img=25',
+    },
+    createdAt: '2026-12-13T07:10:00.000Z',
+    caption: 'A little reminder that there is beauty in the details. 🎬',
+    video: {
+      uri: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+      accessibilityLabel: 'Big Buck Bunny animated short film',
+    },
+    likeCount: 186,
+    repostCount: 24,
+    commentCount: 31,
+    likedByCurrentUser: false,
+    repostedByCurrentUser: false,
+    bookmarkedByCurrentUser: false,
+    likes: [
+      { id: 'video-like-1', username: 'Thabo_97', avatarUrl: users[3].avatarUrl },
+      { id: 'video-like-2', username: 'neo_kay', avatarUrl: users[1].avatarUrl },
+      { id: 'video-like-3', username: 'lerato.d', avatarUrl: users[2].avatarUrl },
+    ],
+    latestComment: comment('video-comment-1', users[1], 'The animation is still so good 😂', '24m ago', 3),
+  },
+  {
+    id: 'post-video-2',
+    author: {
+      id: 'user-amara',
+      username: 'amara.jpg',
+      displayName: 'Amara Nkosi',
+      avatarUrl: users[4].avatarUrl,
+    },
+    createdAt: '2026-12-12T15:25:00.000Z',
+    caption: null,
+    video: {
+      uri: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+      accessibilityLabel: 'Elephants Dream animated short film',
+    },
+    likeCount: 74,
+    repostCount: 8,
+    commentCount: 12,
+    likedByCurrentUser: true,
+    repostedByCurrentUser: false,
+    bookmarkedByCurrentUser: false,
+    likes: demoLikes,
+    latestComment: comment('video-comment-2', users[5], 'No caption needed for this one. 👏', '1h ago', 1),
+  },
+];
