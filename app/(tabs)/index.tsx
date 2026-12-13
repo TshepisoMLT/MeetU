@@ -8,7 +8,7 @@ import { currentUser } from '@/data/mock-data';
 import { pauseVideoPlaybackIfNotVisible } from '@/features/feed/video-playback-registry';
 import { useHomeFeed } from '@/features/feed/use-home-feed';
 import type { FeedPost } from '@/features/feed/types';
-import { spacing, typography, useTheme } from '@/theme';
+import { typography, useTheme } from '@/theme';
 
 function FeedSeparator() {
   return <View className="h-4" />;
