@@ -9,6 +9,7 @@ import { claimVideoPlayback, releaseVideoPlayback } from '@/features/feed/video-
 
 type VideoPlayerProps = {
   uri: string;
+  postId: string;
   accessibilityLabel: string;
 };
 
@@ -19,7 +20,7 @@ function formatTime(seconds: number) {
   return `${minutes}:${String(wholeSeconds % 60).padStart(2, '0')}`;
 }
 
-export function VideoPlayer({ uri, accessibilityLabel }: VideoPlayerProps) {
+export function VideoPlayer({ uri, postId, accessibilityLabel }: VideoPlayerProps) {
   const { theme } = useTheme();
   const videoViewRef = useRef<VideoView>(null);
   const [progressWidth, setProgressWidth] = useState(0);
@@ -61,7 +62,7 @@ export function VideoPlayer({ uri, accessibilityLabel }: VideoPlayerProps) {
       return;
     }
     if (isCompleted) player.replay();
-    claimVideoPlayback(player);
+    claimVideoPlayback(player, postId);
     player.play();
   };
 
