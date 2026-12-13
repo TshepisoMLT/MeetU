@@ -65,13 +65,15 @@ test('post components consume central theme tokens instead of local color values
   }
 });
 
-test('Home feed renders the text-only post fixture', async () => {
-  const [screen, fixture] = await Promise.all([
+test('Home feed renders text fixtures from the centralized dataset', async () => {
+  const [screen, posts, users, comments] = await Promise.all([
     read('../../app/(tabs)/index.tsx'),
-    read('../../src/data/mock-data.ts'),
+    read('../../src/data/dummy/text-posts.json'),
+    read('../../src/data/dummy/users.json'),
+    read('../../src/data/dummy/comments.json'),
   ]);
   assert.match(screen, /<TextOnlyPost/);
-  assert.match(fixture, /A reminder that progress is still progress/);
-  assert.match(fixture, /thabo_97/);
-  assert.match(fixture, /This is exactly what I needed/);
+  assert.match(posts, /A reminder that progress is still progress/);
+  assert.match(users, /thabo_97/);
+  assert.match(comments, /This is exactly what I needed/);
 });
