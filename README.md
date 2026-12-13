@@ -1,56 +1,135 @@
-# Welcome to your Expo app 👋
+# MeetU Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+MeetU is a cross-platform social application built with Expo and React Native. This repository contains the mobile client and its frontend foundation.
 
-## Get started
+## Current scope
 
-1. Install dependencies
+The current milestone focuses on the mobile UI foundation: navigation, reusable components, the central theme system, and NativeWind integration. Authentication providers, database clients, backend services and API integrations are intentionally deferred.
 
-   ```bash
-   npm install
-   ```
+## Technology stack
 
-2. Start the app
+- Expo SDK 58
+- React Native 0.88
+- React 19
+- TypeScript 6
+- Expo Router (file-based navigation)
+- NativeWind 5 release candidate with Tailwind CSS 4
+- React Native Reanimated and Worklets
+- Lucide React Native icons
+- Inter font family
+- pnpm
 
-   ```bash
-   npx expo start
-   ```
+> NativeWind 5 is currently a release candidate. The project pins the release-candidate package pair compatible with the Expo SDK 58 / React Native 0.88 toolchain; review the NativeWind release notes before upgrading.
 
-In the output, you'll find options to open the app in a
+## Repository structure
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+~~~text
+app/
+  (tabs)/
+    _layout.tsx       # Primary tab navigation
+    index.tsx         # Home
+    discover.tsx
+    messages.tsx
+    settings.tsx
+  _layout.tsx         # Root providers and stack
+  compose.tsx
+  conversation.tsx
+  create.tsx
+  message-requests.tsx
+  profile.tsx
+assets/
+  images/             # App icons and image assets
+docs/
+  STORIES_SPEC.md
+  ...                 # Product and architecture documentation
+src/
+  components/
+    navigation/
+    ui/
+  features/
+    settings/
+  theme/
+    ThemeProvider.tsx
+    useTheme.ts
+    themes/
+    tokens/
+  data/
+  lib/
+  types/
+  utils/
+tests/
+  unit/
+  integration/
+  e2e/
+~~~
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Prerequisites
 
-## Get a fresh project
+- Node.js 22 LTS or a version supported by the installed Expo SDK.
+- pnpm (use the version configured by the repository's package manager metadata when available).
+- Expo Go on a compatible Android or iOS device, or an Android/iOS development environment.
 
-When you're ready, run:
+## Installation
 
-```bash
-npm run reset-project
-```
+~~~bash
+pnpm install
+~~~
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Development
 
-### Other setup steps
+Start the Expo development server:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+~~~bash
+pnpm start
+~~~
 
-## Learn more
+Platform shortcuts:
 
-To learn more about developing your project with Expo, look at the following resources:
+~~~bash
+pnpm android
+pnpm ios
+pnpm web
+~~~
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+For Expo Go, install Expo Go on the device, run pnpm start, then scan the QR code. Keep the phone and development machine on the same network, or use the Expo CLI tunnel option when local-network discovery is unavailable.
 
-## Join the community
+NativeWind and native dependency changes require a fresh Metro start. Use npx expo start --clear after changing bundler or CSS configuration. Rebuild a development client when native dependencies or native app configuration change; Expo Go cannot load arbitrary native modules.
 
-Join our community of developers creating universal apps.
+## NativeWind conventions
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Use className for straightforward layout, spacing, sizing and flexbox.
+- Use the central theme provider for runtime light/dark colours.
+- Use dynamic style values for theme-dependent colours, calculated values and complex state.
+- Do not introduce feature-local colour palettes or duplicate semantic tokens.
+- Keep the root stylesheet imported once from app/_layout.tsx.
+
+## Theme architecture
+
+The theme foundation lives in src/theme:
+
+- ThemeProvider persists the user's System / Light / Dark preference.
+- useTheme exposes the selected preference and resolved theme.
+- themes/light.ts and themes/dark.ts map the shared Palette 6 palette to semantic colour roles.
+- tokens/ centralises colours, typography, spacing, radius, dimensions and elevation.
+- Inter is the application font family; Lucide React Native is the approved icon library.
+
+Use semantic roles such as background, surface, textPrimary, textSecondary, border and icon rather than hard-coded colours in feature components.
+
+## Quality checks
+
+~~~bash
+pnpm typecheck
+pnpm lint
+pnpm test
+npx expo-doctor
+~~~
+
+Run the checks before opening a pull request. Android and iOS runtime behaviour still needs verification in Expo Go or a development build on real devices/simulators.
+
+## Environment files
+
+Local environment files are ignored by Git. If a future feature requires local configuration, copy .env.example to .env and use placeholder variable names only in the example file. Never commit API keys, access tokens, signing credentials or other secrets.
+
+## Backend integrations
+
+Supabase, Clerk, authentication providers, database clients, backend services and backend-dependent functionality are not part of this foundation milestone.

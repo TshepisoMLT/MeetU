@@ -1,27 +1,32 @@
-import { Ionicons } from '@expo/vector-icons';
-import type { ComponentProps } from 'react';
+import type { LucideIcon } from 'lucide-react-native';
 import { StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { type Edge, SafeAreaView } from 'react-native-safe-area-context';
 
-import { Spacing } from '@/theme/theme';
-import { useThemeColors } from '@/hooks/use-theme-colors';
+import { dimensions, radius, spacing, typography, useTheme } from '@/theme';
 
 type PlaceholderScreenProps = {
   title: string;
   description: string;
-  icon: ComponentProps<typeof Ionicons>['name'];
+  icon: LucideIcon;
+  edges?: Edge[];
 };
 
-export function PlaceholderScreen({ title, description, icon }: PlaceholderScreenProps) {
-  const colors = useThemeColors();
+export function PlaceholderScreen({
+  title,
+  description,
+  icon: Icon,
+  edges = ['top'],
+}: PlaceholderScreenProps) {
+  const { theme } = useTheme();
+  const { colors } = theme;
 
   return (
-    <SafeAreaView edges={['top']} style={[styles.screen, { backgroundColor: colors.background }]}>
+    <SafeAreaView edges={edges} style={[styles.screen, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
-        <View style={[styles.iconWrap, { backgroundColor: colors.backgroundElement }]}>
-          <Ionicons name={icon} size={32} color={colors.accent} />
+        <View style={[styles.iconWrap, { backgroundColor: colors.surfaceElevated }]}>
+          <Icon size={dimensions.iconXl} color={colors.icon} />
         </View>
-        <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>
+        <Text accessibilityRole="header" style={[styles.title, { color: colors.textPrimary }]}>
           {title}
         </Text>
         <Text style={[styles.description, { color: colors.textSecondary }]}>{description}</Text>
@@ -38,25 +43,27 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.three,
-    paddingHorizontal: Spacing.four,
+    gap: spacing.three,
+    paddingHorizontal: spacing.four,
   },
   iconWrap: {
-    width: 72,
-    height: 72,
-    borderRadius: 24,
+    width: dimensions.iconContainerLg,
+    height: dimensions.iconContainerLg,
+    borderRadius: radius.xl,
     alignItems: 'center',
     justifyContent: 'center',
   },
   title: {
-    fontSize: 28,
-    fontWeight: '700',
+    fontSize: typography.fontSize.display,
+    lineHeight: typography.lineHeight.display,
+    fontFamily: typography.fontFamily.bold,
     textAlign: 'center',
   },
   description: {
-    fontSize: 16,
-    lineHeight: 24,
+    fontFamily: typography.fontFamily.regular,
+    fontSize: typography.fontSize.body,
+    lineHeight: typography.lineHeight.body,
     textAlign: 'center',
-    maxWidth: 320,
+    maxWidth: dimensions.contentMaxWidth,
   },
 });

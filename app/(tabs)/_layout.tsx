@@ -1,31 +1,37 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
+import { Compass, House, MessageCircle, Settings } from 'lucide-react-native';
 
-import { useThemeColors } from '@/hooks/use-theme-colors';
+import { dimensions, typography, useTheme } from '@/theme';
 
 export default function TabLayout() {
-  const colors = useThemeColors();
+  const { theme } = useTheme();
+  const { colors } = theme;
+
+  const tabIconColor = (focused: boolean) => (focused ? colors.textPrimary : colors.textSecondary);
+  const tabIconFill = (focused: boolean) => (focused ? colors.textPrimary : 'none');
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.accent,
+        tabBarActiveTintColor: colors.textPrimary,
         tabBarInactiveTintColor: colors.textSecondary,
+        tabBarLabelStyle: { fontFamily: typography.fontFamily.medium },
         tabBarStyle: {
-          backgroundColor: colors.background,
-          borderTopColor: colors.border,
+          backgroundColor: colors.navigation,
+          borderTopColor: colors.divider,
         },
       }}>
       <Tabs.Screen
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? 'home' : 'home-outline'}
-              size={24}
-              color={focused ? colors.accent : colors.textSecondary}
+          headerShown: false,
+          tabBarIcon: ({ focused }) => (
+            <House
+              size={dimensions.iconLg}
+              color={tabIconColor(focused)}
+              fill={tabIconFill(focused)}
             />
           ),
         }}
@@ -34,11 +40,12 @@ export default function TabLayout() {
         name="discover"
         options={{
           title: 'Discover',
-          tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? 'compass' : 'compass-outline'}
-              size={24}
-              color={focused ? colors.accent : colors.textSecondary}
+          headerShown: false,
+          tabBarIcon: ({ focused }) => (
+            <Compass
+              size={dimensions.iconLg}
+              color={tabIconColor(focused)}
+              fill={tabIconFill(focused)}
             />
           ),
         }}
@@ -47,11 +54,12 @@ export default function TabLayout() {
         name="messages"
         options={{
           title: 'Messages',
-          tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? 'chatbubbles' : 'chatbubbles-outline'}
-              size={24}
-              color={focused ? colors.accent : colors.textSecondary}
+          headerShown: false,
+          tabBarIcon: ({ focused }) => (
+            <MessageCircle
+              size={dimensions.iconLg}
+              color={tabIconColor(focused)}
+              fill={tabIconFill(focused)}
             />
           ),
         }}
@@ -60,12 +68,9 @@ export default function TabLayout() {
         name="settings"
         options={{
           title: 'Settings',
-          tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? 'settings' : 'settings-outline'}
-              size={24}
-              color={focused ? colors.accent : colors.textSecondary}
-            />
+          headerShown: false,
+          tabBarIcon: ({ focused }) => (
+            <Settings size={dimensions.iconLg} color={tabIconColor(focused)} />
           ),
         }}
       />
