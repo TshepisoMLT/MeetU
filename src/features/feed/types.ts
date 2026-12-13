@@ -15,10 +15,10 @@ export type PostLike = {
   avatarUrl: string | null;
 };
 
-export type PostEngagementData = {
+/** Canonical feed record: author identity is stored as an ID, not a copied profile. */
+export type PostEngagementRecord = {
   id: string;
   authorId: string;
-  author: User;
   createdAt: string;
   likeCount: number;
   repostCount: number;
@@ -30,6 +30,10 @@ export type PostEngagementData = {
   latestComment: PostComment | null;
 };
 
+/** Hydrated view model passed to the existing post presentation components. */
+export type PostEngagementData = PostEngagementRecord & { author: User };
+
+export type TextPostRecord = PostEngagementRecord & { text: string };
 export type TextPostData = PostEngagementData & { text: string };
 
 export type PostImage = {
@@ -40,20 +44,36 @@ export type PostImage = {
   accessibilityLabel?: string;
 };
 
+export type ImagePostRecord = PostEngagementRecord & {
+  caption?: string | null;
+  images: PostImage[];
+};
 export type ImagePostData = PostEngagementData & {
   caption?: string | null;
   images: PostImage[];
 };
 
+export type VideoPostRecord = PostEngagementRecord & {
+  caption?: string | null;
+  video: {
+    uri: string;
+    accessibilityLabel: string;
+    duration: number;
+  };
+};
 export type VideoPostData = PostEngagementData & {
   caption?: string | null;
   video: {
     uri: string;
     accessibilityLabel: string;
-    /** Duration in seconds from the verified demo asset metadata. */
     duration: number;
   };
 };
+
+export type FeedPostRecord =
+  | { type: 'text'; post: TextPostRecord }
+  | { type: 'image'; post: ImagePostRecord }
+  | { type: 'video'; post: VideoPostRecord };
 
 export type FeedPost =
   | { type: 'text'; post: TextPostData }
