@@ -18,7 +18,6 @@ type TextOnlyPostProps = {
     username: string;
     avatarUrl: string | null;
   };
-  onProfilePress?: (userId: string) => void;
   onCommentSubmit?: (text: string) => Promise<void>;
 };
 
@@ -35,17 +34,13 @@ export function TextOnlyPost({ post, currentUser, onCommentSubmit }: TextOnlyPos
   const [commentLiked, setCommentLiked] = useState(Boolean(post.latestComment?.likedByCurrentUser));
 
   const handleLike = () => {
-    setLiked((previous) => {
-      setLikeCount((count) => Math.max(0, count + (previous ? -1 : 1)));
-      return !previous;
-    });
+    setLiked((previous) => !previous);
+    setLikeCount((count) => Math.max(0, count + (liked ? -1 : 1)));
   };
 
   const handleRepost = () => {
-    setReposted((previous) => {
-      setRepostCount((count) => Math.max(0, count + (previous ? -1 : 1)));
-      return !previous;
-    });
+    setReposted((previous) => !previous);
+    setRepostCount((count) => Math.max(0, count + (reposted ? -1 : 1)));
   };
 
   const handleCommentSubmit = async (text: string) => {
