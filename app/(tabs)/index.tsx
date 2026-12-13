@@ -2,7 +2,7 @@ import { ScrollView, View } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
 import { ImageOnlyPost, TextOnlyPost } from '@/components/post';
-import { currentUser, mockImagePost, mockTextPost } from '@/data/mock-data';
+import { currentUser, mockFeedPosts } from '@/data/mock-data';
 import { useTheme } from '@/theme';
 
 export default function HomeScreen() {
@@ -17,8 +17,13 @@ export default function HomeScreen() {
         contentContainerStyle={{ gap: theme.spacing.three }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}>
-        <TextOnlyPost post={mockTextPost} currentUser={currentUser} />
-        <ImageOnlyPost post={mockImagePost} currentUser={currentUser} />
+        {mockFeedPosts.map((item) =>
+          item.type === 'text' ? (
+            <TextOnlyPost key={item.post.id} post={item.post} currentUser={currentUser} />
+          ) : (
+            <ImageOnlyPost key={item.post.id} post={item.post} currentUser={currentUser} />
+          ),
+        )}
       </ScrollView>
     </View>
   );
