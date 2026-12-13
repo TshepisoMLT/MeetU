@@ -17,6 +17,7 @@
     "**/*.d.ts",
     ".expo/types/**/*.ts",
     "expo-env.d.ts",
-    "global.css"
+    "global.css",
+    "nativewind-env.d.ts"
   ]
 }
