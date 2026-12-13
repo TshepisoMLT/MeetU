@@ -44,7 +44,8 @@ test('only one feed video can be active and players are released on unmount', as
     read('../../src/features/feed/video-playback-registry.ts'),
     read('../../src/components/post/video-player.tsx'),
   ]);
-  assert.match(registry, /activeVideo\.player\.pause\(\)/);\n  assert.match(registry, /pauseVideoPlaybackIfNotVisible/);
+  assert.match(registry, /activeVideo\.player\.pause\(\)/);
+  assert.match(registry, /pauseVideoPlaybackIfNotVisible/);
   assert.match(player, /releaseVideoPlayback\(player\)/);
   assert.match(player, /state !== 'active'/);
 });
