@@ -1,4 +1,4 @@
-import type { ImagePostData, PostComment, PostLike, TextPostData, VideoPostData, FeedPost } from '@/features/feed/types';
+import type { FeedPost, FeedPostRecord, ImagePostRecord, PostComment, PostLike, TextPostRecord, VideoPostRecord } from '@/features/feed/types';
 import type { User } from '@/types/models';
 
 /** Fictional South African demo accounts. Profiles remain separate from the feed records. */
@@ -154,7 +154,6 @@ function makeEngagement(id: string, authorIndex: number, index: number, typeOffs
 
   return {
     id,
-    author,
     authorId: author.id,
     createdAt: createdAt(index, typeOffset),
     likeCount: likeCounts[(index * 3 + typeOffset) % likeCounts.length],
@@ -168,14 +167,14 @@ function makeEngagement(id: string, authorIndex: number, index: number, typeOffs
   };
 }
 
-export const mockTextPosts: TextPostData[] = Array.from({ length: 20 }, (_, index) => ({
+export const mockTextPosts: TextPostRecord[] = Array.from({ length: 20 }, (_, index) => ({
   ...makeEngagement(`post-text-${index + 1}`, index % demoUsers.length, index, 0),
   text: textContent[index],
 }));
 
 const imageCounts = [1, 2, 3, 4, 5, 1, 2, 3, 4, 1, 2, 3, 5, 4, 1, 2, 3, 4, 5, 2];
 
-export const mockImagePosts: ImagePostData[] = Array.from({ length: 20 }, (_, index) => ({
+export const mockImagePosts: ImagePostRecord[] = Array.from({ length: 20 }, (_, index) => ({
   ...makeEngagement(`post-image-${index + 1}`, (index + 4) % demoUsers.length, index, 1),
   caption: imageCaptions[index],
   images: Array.from({ length: imageCounts[index] }, (_, imageIndex) => {
@@ -196,7 +195,7 @@ const videoAssets = [
   { uri: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', accessibilityLabel: 'Elephants Dream animated short film', duration: 653 },
 ];
 
-export const mockVideoPosts: VideoPostData[] = Array.from({ length: 20 }, (_, index) => {
+export const mockVideoPosts: VideoPostRecord[] = Array.from({ length: 20 }, (_, index) => {
   const video = videoAssets[index % videoAssets.length];
   return {
     ...makeEngagement(`post-video-${index + 1}`, (index + 8) % demoUsers.length, index, 2),
@@ -206,8 +205,27 @@ export const mockVideoPosts: VideoPostData[] = Array.from({ length: 20 }, (_, in
 });
 
 /** Discriminated feed records keep rendering independent from the list implementation. */
-export const mockFeedPosts: FeedPost[] = Array.from({ length: 20 }, (_, index) => [
+export const mockFeedPosts: FeedPostRecord[] = Array.from({ length: 20 }, (_, index) => [
   { type: 'text' as const, post: mockTextPosts[index] },
   { type: 'image' as const, post: mockImagePosts[index] },
   { type: 'video' as const, post: mockVideoPosts[index] },
 ]).flat().sort((a, b) => new Date(b.post.createdAt).getTime() - new Date(a.post.createdAt).getTime());
+
+const demoUsersById = new Map(demoUsers.map((user) => [user.id, user]));
+
+/** Resolve author profiles at the data boundary; feed records themselves stay normalized. */
+export function hydrateFeedPost(record: FeedPostRecord): FeedPost {
+  const author = demoUsersById.get(record.post.authorId);
+  if (!author) {
+    throw new Error(`Missing demo author profile: ${record.post.authorId}`);
+  }
+
+  switch (record.type) {
+    case 'text':
+      return { type: 'text', post: { ...record.post, author } };
+    case 'image':
+      return { type: 'image', post: { ...record.post, author } };
+    case 'video':
+      return { type: 'video', post: { ...record.post, author } };
+  }
+}
