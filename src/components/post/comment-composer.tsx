@@ -1,5 +1,5 @@
 import { useState, type RefObject } from 'react';
-import { Alert, Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, Text, TextInput, View } from 'react-native';
 import { Send, Smile } from 'lucide-react-native';
 
 import { dimensions, typography, useTheme } from '@/theme';
