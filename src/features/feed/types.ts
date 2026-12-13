@@ -43,3 +43,12 @@ export type ImagePostData = PostEngagementData & {
   caption?: string | null;
   images: PostImage[];
 };
+
+ 
+export type VideoPostData = PostEngagementData & {
+  caption?: string | null;
+  video: {
+    uri: string;
+    accessibilityLabel: string;
+  };
+};
