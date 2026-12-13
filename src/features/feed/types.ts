@@ -15,10 +15,9 @@ export type PostLike = {
   avatarUrl: string | null;
 };
 
-export type TextPostData = {
+export type PostEngagementData = {
   id: string;
   author: User;
-  text: string;
   createdAt: string;
   likeCount: number;
   repostCount: number;
@@ -28,4 +27,19 @@ export type TextPostData = {
   bookmarkedByCurrentUser: boolean;
   likes: PostLike[];
   latestComment: PostComment | null;
+};
+
+export type TextPostData = PostEngagementData & { text: string };
+
+export type PostImage = {
+  id: string;
+  uri: string;
+  width?: number;
+  height?: number;
+  accessibilityLabel?: string;
+};
+
+export type ImagePostData = PostEngagementData & {
+  caption?: string | null;
+  images: PostImage[];
 };
