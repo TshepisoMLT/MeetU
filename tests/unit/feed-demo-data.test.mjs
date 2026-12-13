@@ -47,7 +47,7 @@ test('dummy profiles have unique identities, bios, image references and South Af
 });
 
 test('text fixtures include short, medium and long-form posts', () => {
-  const sentenceCounts = textPosts.map((post) => (post.text.match(/[.!?](?=\\s|$)/g) ?? []).length);
+  const sentenceCounts = textPosts.map((post) => (post.text.match(/[.!?](?=\s|$)/g) ?? []).length);
   assert.ok(sentenceCounts.some((count) => count >= 1 && count <= 2));
   assert.ok(sentenceCounts.some((count) => count >= 3 && count <= 5));
   assert.ok(sentenceCounts.some((count) => count >= 6 && count <= 10));
