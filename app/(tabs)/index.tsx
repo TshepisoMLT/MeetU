@@ -1,12 +1,12 @@
 import { House } from 'lucide-react-native';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
 import { PlaceholderScreen } from '@/components/ui/placeholder-screen';
 
 export default function HomeScreen() {
   return (
-    <View style={styles.screen}>
+    <View className="flex-1">
       <HomeHeader />
       <PlaceholderScreen
         edges={[]}
@@ -17,9 +17,3 @@ export default function HomeScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-  },
-});
