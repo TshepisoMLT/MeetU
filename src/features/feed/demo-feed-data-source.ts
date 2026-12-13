@@ -1,4 +1,4 @@
-import { mockFeedPosts } from '@/data/mock-data';
+import { hydrateFeedPost, mockFeedPosts } from '@/data/mock-data';
 import type { FeedDataSource, FeedPageRequest } from './types';
 
 /**
@@ -8,7 +8,7 @@ import type { FeedDataSource, FeedPageRequest } from './types';
 export const demoFeedDataSource: FeedDataSource = {
   async getPage({ cursor, pageSize }: FeedPageRequest) {
     const start = Math.max(0, Number.parseInt(cursor ?? '0', 10) || 0);
-    const items = mockFeedPosts.slice(start, start + pageSize);
+    const items = mockFeedPosts.slice(start, start + pageSize).map(hydrateFeedPost);
     const nextIndex = start + items.length;
     return {
       items,
