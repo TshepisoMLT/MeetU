@@ -25,9 +25,9 @@ test('light and dark themes share the same semantic colour contract', async () =
     'input',
     'navigation',
   ]) {
-    assert.match(light, new RegExp(String.raw\`\\b${role}:\\b\`));
-    assert.match(dark, new RegExp(String.raw\`\\b${role}:\\b\`));
-    assert.match(types, new RegExp(String.raw\`\\b${role}: string\`));
+    assert.match(light, new RegExp('\\b' + role + ':'));
+    assert.match(dark, new RegExp('\\b' + role + ':'));
+    assert.match(types, new RegExp('\\b' + role + ': string'));
   }
 });
 
