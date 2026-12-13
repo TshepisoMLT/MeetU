@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CreateButton } from './create-button';
 import { ProfileAvatar } from './profile-avatar';
 
-import { radius, spacing, typography, useTheme } from '@/theme';
+import { spacing, typography, useTheme } from '@/theme';
 
 type HomeHeaderProps = {
   profileImageUri?: string | null;
@@ -22,7 +22,6 @@ export function HomeHeader({ profileImageUri = null }: HomeHeaderProps) {
         backgroundColor: theme.colors.background,
         paddingHorizontal: spacing.three,
         paddingTop: insets.top + spacing.two,
-        borderRadius: radius.full,
       }}>
       <Text
         accessibilityRole="header"
