@@ -71,7 +71,7 @@ test('Home feed renders the text-only post fixture', async () => {
     read('../../src/data/mock-data.ts'),
   ]);
   assert.match(screen, /<TextOnlyPost/);
-  assert.match(fixture, /Beautiful afternoon exploring new places/);
-  assert.match(fixture, /Thabo_97/);
-  assert.match(fixture, /This view is beautiful/);
+  assert.match(fixture, /A reminder that progress is still progress/);
+  assert.match(fixture, /thabo_97/);
+  assert.match(fixture, /This is exactly what I needed/);
 });
