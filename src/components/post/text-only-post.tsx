@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Alert, Share, TextInput, View } from 'react-native';
 
-import { typography, useTheme } from '@/theme';
+import { useTheme } from '@/theme';
 import type { PostComment, TextPostData } from '@/features/feed/types';
 
 import { CommentComposer } from './comment-composer';
