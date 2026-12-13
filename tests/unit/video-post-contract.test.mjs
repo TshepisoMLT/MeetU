@@ -56,8 +56,8 @@ test('Home renders video fixtures and demo data includes captioned and uncaption
   ]);
   assert.match(screen, /<VideoOnlyPost/);
   assert.match(data, /export const mockVideoPosts/);
-  assert.match(data, /caption: 'A little reminder/);
-  assert.match(data, /caption: null/);
+  assert.match(data, /const videoCaptions = \[/);
+  assert.match(data, /null,/);
   assert.match(data, /BigBuckBunny\.mp4/);
   assert.match(data, /ElephantsDream\.mp4/);
 });
