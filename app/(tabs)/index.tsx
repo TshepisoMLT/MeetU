@@ -1,8 +1,9 @@
 import { ScrollView, View } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
-import { ImageOnlyPost, TextOnlyPost } from '@/components/post';
+import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/components/post';
 import { currentUser, mockFeedPosts } from '@/data/mock-data';
+import { pauseActiveVideoPlayback } from '@/features/feed/video-playback-registry';
 import { useTheme } from '@/theme';
 
 export default function HomeScreen() {
@@ -16,12 +17,15 @@ export default function HomeScreen() {
         contentContainerClassName="pb-6 pt-2"
         contentContainerStyle={{ gap: theme.spacing.three }}
         keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}>
+        showsVerticalScrollIndicator={false}
+        onScroll={pauseActiveVideoPlayback}>
         {mockFeedPosts.map((item) =>
           item.type === 'text' ? (
             <TextOnlyPost key={item.post.id} post={item.post} currentUser={currentUser} />
-          ) : (
+          ) : item.type === 'image' ? (
             <ImageOnlyPost key={item.post.id} post={item.post} currentUser={currentUser} />
+          ) : (
+            <VideoOnlyPost key={item.post.id} post={item.post} currentUser={currentUser} />
           ),
         )}
       </ScrollView>

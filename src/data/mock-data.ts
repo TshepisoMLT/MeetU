@@ -1,4 +1,4 @@
-import type { ImagePostData, PostComment, PostEngagementData, PostLike, TextPostData } from '@/features/feed/types';
+import type { ImagePostData, PostComment, PostEngagementData, PostLike, TextPostData, VideoPostData } from '@/features/feed/types';
 import type { User } from '@/types/models';
 
 export const currentUser: User = {
@@ -118,13 +118,52 @@ const imagePosts: ImagePostData[] = [
   },
 ];
 
+
+export const mockVideoPosts: VideoPostData[] = [
+  {
+    ...engagement(
+      'post-video-1',
+      users[5],
+      '2026-12-13T07:10:00.000Z',
+      186,
+      24,
+      31,
+      comment('video-comment-1', users[1], 'The animation is still so good 😂', '24m ago', 3),
+    ),
+    caption: 'A little reminder that there is beauty in the details. 🎬',
+    video: {
+      uri: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+      accessibilityLabel: 'Big Buck Bunny animated short film',
+    },
+  },
+  {
+    ...engagement(
+      'post-video-2',
+      users[4],
+      '2026-12-12T15:25:00.000Z',
+      74,
+      8,
+      12,
+      comment('video-comment-2', users[5], 'No caption needed for this one. 👏', '1h ago', 1),
+    ),
+    likedByCurrentUser: true,
+    caption: null,
+    video: {
+      uri: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4',
+      accessibilityLabel: 'Elephants Dream animated short film',
+    },
+  },
+];
+
 export type DemoFeedPost =
   | { type: 'text'; post: TextPostData }
-  | { type: 'image'; post: ImagePostData };
+  | { type: 'image'; post: ImagePostData }
+  | { type: 'video'; post: VideoPostData };
 
 export const mockFeedPosts: DemoFeedPost[] = [
   { type: 'text', post: mockTextPost },
   { type: 'image', post: mockImagePost },
   ...textPosts.map((post) => ({ type: 'text' as const, post })),
   ...imagePosts.map((post) => ({ type: 'image' as const, post })),
+  ...mockVideoPosts.map((post) => ({ type: 'video' as const, post })),
 ];

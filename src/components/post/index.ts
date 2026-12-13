@@ -9,3 +9,4 @@ export { PostAvatar } from './post-avatar';
 export { PostCard } from './post-card';
 export { PostHeader } from './post-header';
 export { TextOnlyPost } from './text-only-post';
+export { VideoOnlyPost } from './video-only-post';
