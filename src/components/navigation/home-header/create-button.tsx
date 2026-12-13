@@ -1,33 +1,34 @@
 import { router } from 'expo-router';
 import { Plus } from 'lucide-react-native';
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable } from 'react-native';
+import { useState } from 'react';
 
-import { dimensions, radius, useTheme } from '@/theme';
+import { dimensions, useTheme } from '@/theme';
 
 export function CreateButton() {
   const { theme } = useTheme();
-  const { colors } = theme;
+  const [focused, setFocused] = useState(false);
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Create post"
+      accessibilityLabel="Create"
+      accessibilityHint="Opens the content creation screen"
+      hitSlop={8}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
       onPress={() => router.push('/create')}
-      style={({ pressed }) => [
-        styles.button,
-        { backgroundColor: colors.surfaceElevated, opacity: pressed ? 0.7 : 1 },
-      ]}>
-      <Plus size={dimensions.headerIcon} color={colors.textPrimary} strokeWidth={2} />
+      className="items-center justify-center rounded-full"
+      style={({ pressed }) => ({
+        width: dimensions.createButton,
+        height: dimensions.createButton,
+        borderRadius: dimensions.createButton / 2,
+        backgroundColor: theme.colors.textPrimary,
+        opacity: pressed ? 0.78 : 1,
+        borderWidth: focused ? 2 : 0,
+        borderColor: theme.colors.textSecondary,
+      })}>
+      <Plus size={dimensions.headerIcon} color={theme.colors.surface} strokeWidth={2.5} />
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  button: {
-    width: dimensions.createButton,
-    height: dimensions.createButton,
-    borderRadius: radius.full,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
