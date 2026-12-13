@@ -37,8 +37,28 @@ export function useHomeFeed(source: FeedDataSource = demoFeedDataSource) {
   }, [source]);
 
   useEffect(() => {
-    void loadInitial();
-  }, [loadInitial]);
+    let isActive = true;
+
+    source.getPage({ cursor: null, pageSize: PAGE_SIZE })
+      .then((page) => {
+        if (!isActive) return;
+        setPosts(page.items);
+        setCursor(page.nextCursor);
+        setHasMore(page.hasMore);
+      })
+      .catch(() => {
+        if (!isActive) return;
+        setError('Your feed could not be loaded. Please try again.');
+        setErrorKind('initial');
+      })
+      .finally(() => {
+        if (isActive) setIsInitialLoading(false);
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [source]);
 
   const refresh = useCallback(async () => {
     if (refreshingRef.current) return;
