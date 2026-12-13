@@ -1,4 +1,4 @@
-import { useState, type RefObject } from 'react';
+import { useState, type ComponentRef, type RefObject } from 'react';
 import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native';
 import { Send, Smile } from 'lucide-react-native';
 
@@ -11,7 +11,7 @@ const EMOJI_OPTIONS = ['😊', '😍', '❤️', '😂', '🔥', '👏'];
 type CommentComposerProps = {
   currentUserAvatar?: string | null;
   currentUsername: string;
-  inputRef?: RefObject<TextInput | null>;
+  inputRef?: RefObject<ComponentRef<typeof TextInput> | null>;
   onSubmit: (text: string) => Promise<void>;
 };
 
