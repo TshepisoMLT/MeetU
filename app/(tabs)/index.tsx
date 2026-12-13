@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef } from 'react';
-import { ActivityIndicator, FlatList, RefreshControl, Text, View, type ViewToken } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, Text, View, type ViewToken } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
 import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/components/post';
@@ -69,9 +69,9 @@ export default function HomeScreen() {
           <Text className="text-center" style={{ color: theme.colors.textPrimary, fontFamily: typography.fontFamily.medium }}>
             {error}
           </Text>
-          <Text accessibilityRole="button" onPress={retry} className="mt-3 underline" style={{ color: theme.colors.textSecondary }}>
-            Try again
-          </Text>
+          <Pressable accessibilityRole="button" accessibilityLabel="Retry loading feed" onPress={retry} className="mt-3 min-h-11 justify-center px-4">
+            <Text className="underline" style={{ color: theme.colors.textSecondary }}>Try again</Text>
+          </Pressable>
         </View>
       );
     }
@@ -90,9 +90,9 @@ export default function HomeScreen() {
     }
     if (error && posts.length > 0) {
       return (
-        <Text accessibilityRole="button" onPress={retry} className="py-5 text-center underline" style={{ color: theme.colors.textSecondary }}>
-          {error} Tap to retry.
-        </Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="Retry loading more posts" onPress={retry} className="min-h-11 justify-center py-3">
+          <Text className="text-center underline" style={{ color: theme.colors.textSecondary }}>{error} Tap to retry.</Text>
+        </Pressable>
       );
     }
     if (!hasMore && posts.length > 0) {
