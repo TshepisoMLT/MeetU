@@ -1,7 +1,7 @@
 import type { PropsWithChildren } from 'react';
 import { View } from 'react-native';
 
-import { radius, useTheme } from '@/theme';
+import { useTheme } from '@/theme';
 
 type PostCardProps = PropsWithChildren;
 
