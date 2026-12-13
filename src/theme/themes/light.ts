@@ -15,6 +15,7 @@ const colors: ThemeColors = {
   disabled: palette.gray300,
   input: palette.gray50,
   navigation: palette.white,
+  scrim: 'rgba(0, 0, 0, 0.58)',
 };
 
 export const lightTheme = createTheme('light', colors);

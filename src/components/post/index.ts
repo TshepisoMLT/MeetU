@@ -1,5 +1,8 @@
 export { CommentComposer } from './comment-composer';
 export { CommentPreview } from './comment-preview';
+export { ImageGrid } from './image-grid';
+export { ImageOnlyPost } from './image-only-post';
+export { ImagePostContent } from './image-post-content';
 export { LikesSummary } from './likes-summary';
 export { PostActions } from './post-actions';
 export { PostAvatar } from './post-avatar';

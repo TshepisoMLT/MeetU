@@ -5,7 +5,6 @@ import type { spacing } from './tokens/spacing';
 import type { typography } from './tokens/typography';
 
 export type ThemePreference = 'system' | 'light' | 'dark';
-
 export type ResolvedTheme = 'light' | 'dark';
 
 export type ThemeColors = {
@@ -21,6 +20,7 @@ export type ThemeColors = {
   disabled: string;
   input: string;
   navigation: string;
+  scrim: string;
 };
 
 export type Theme = {
