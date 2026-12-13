@@ -4,24 +4,35 @@ import test from 'node:test';
 
 const source = await readFile(new URL('../../src/data/mock-data.ts', import.meta.url), 'utf8');
 
-test('demo feed includes both text and image post variants', () => {
-  assert.match(source, /export const mockFeedPosts: DemoFeedPost\[\]/);
-  assert.match(source, /type: 'text'/);
-  assert.match(source, /type: 'image'/);
+test('demo dataset declares twenty text, image and video records', () => {
+  assert.match(source, /Array\.from\(\{ length: 20 \}/);
+  assert.match(source, /export const mockTextPosts: TextPostData\[\]/);
+  assert.match(source, /export const mockImagePosts: ImagePostData\[\]/);
+  assert.match(source, /export const mockVideoPosts: VideoPostData\[\]/);
+  assert.match(source, /export const mockFeedPosts: FeedPost\[\]/);
 });
 
-test('demo image data covers one, two, three and five-image galleries', () => {
-  assert.match(source, /engagement\('post-image-2'[\s\S]*?id: 'image-6'/);
-  assert.match(source, /engagement\('post-image-3'[\s\S]*?id: 'image-8'/);
-  assert.match(source, /engagement\('post-image-4'[\s\S]*?id: 'image-11'/);
-  assert.match(source, /engagement\('post-image-1'[\s\S]*?id: 'image-5'/);
+test('demo data contains twenty fictional South African profiles and author references', () => {
+  assert.match(source, /export const demoUsers: User\[\]/);
+  assert.match(source, /authorId: author\.id/);
+  assert.match(source, /username:/);
+  assert.match(source, /avatarUrl:/);
 });
 
-test('demo posts include captions, multi-paragraph text and engagement previews', () => {
-  assert.match(source, /Sunday thoughts/);
-  assert.match(source, /\\n\\n/);
-  assert.match(source, /latestComment/);
-  assert.match(source, /likeCount:/);
-  assert.match(source, /repostCount:/);
-  assert.match(source, /commentCount:/);
+test('image fixtures cover one, two, three and four-or-more image galleries', () => {
+  assert.match(source, /const imageCounts = \[1, 2, 3, 4, 5/);
+});
+
+test('engagement fixtures vary likes, reposts and comment counts including zero and one', () => {
+  assert.match(source, /const likeCounts = \[0, 1/);
+  assert.match(source, /const repostCounts = \[0, 0, 1/);
+  assert.match(source, /const commentCounts = \[0, 1, 4, 0/);
+  assert.match(source, /latestComment: PostComment \| null/);
+});
+
+test('video posts use verified project sample assets and carry duration metadata', () => {
+  assert.match(source, /BigBuckBunny\.mp4/);
+  assert.match(source, /ElephantsDream\.mp4/);
+  assert.match(source, /duration: 596/);
+  assert.match(source, /duration: 653/);
 });
