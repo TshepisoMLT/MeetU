@@ -2,7 +2,7 @@ import { ScrollView, View } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
 import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/components/post';
-import { currentUser, mockFeedPosts, mockVideoPosts } from '@/data/mock-data';
+import { currentUser, mockFeedPosts } from '@/data/mock-data';
 import { pauseActiveVideoPlayback } from '@/features/feed/video-playback-registry';
 import { useTheme } from '@/theme';
 
@@ -28,7 +28,6 @@ export default function HomeScreen() {
             <VideoOnlyPost key={item.post.id} post={item.post} currentUser={currentUser} />
           ),
         )}
-        {mockVideoPosts.length === 0 ? null : null}
       </ScrollView>
     </View>
   );
