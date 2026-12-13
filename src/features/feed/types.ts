@@ -26,6 +26,7 @@ export type PostEngagementData = {
 };
 
 export type TextPostData = PostEngagementData & { text: string };
+export type PostImage = ImagePostData['images'][number];
 export type ImagePostData = PostEngagementData & {
   caption: string;
   images: {
