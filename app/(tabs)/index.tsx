@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef } from 'react';
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, Text, View, type ViewToken } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, Text, View, type FlatListProps } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
 import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/components/post';
@@ -43,8 +43,8 @@ export default function HomeScreen() {
 
   const keyExtractor = useCallback((item: FeedPost) => item.post.id, []);
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 50 }).current;
-  const handleViewableItemsChanged = useCallback(
-    ({ viewableItems }: { viewableItems: ViewToken<FeedPost>[] }) => {
+  const handleViewableItemsChanged = useCallback<NonNullable<FlatListProps<FeedPost>['onViewableItemsChanged']>>(
+    ({ viewableItems }) => {
       const visiblePostIds = new Set(viewableItems.map(({ item }) => item.post.id));
       pauseVideoPlaybackIfNotVisible(visiblePostIds);
     },
