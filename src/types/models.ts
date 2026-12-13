@@ -3,6 +3,7 @@ export type User = {
   username: string;
   displayName: string;
   avatarUrl: string | null;
+  bio?: string;
 };
 
 export type Post = {
