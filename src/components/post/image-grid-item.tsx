@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { ImageOff } from 'lucide-react-native';
 
@@ -17,6 +17,7 @@ type ImageGridItemProps = {
 export function ImageGridItem({ image, onPress, aspectRatio = 1, fill = false, overlayCount }: ImageGridItemProps) {
   const { theme } = useTheme();
   const [failed, setFailed] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   return (
     <Pressable
@@ -39,9 +40,15 @@ export function ImageGridItem({ image, onPress, aspectRatio = 1, fill = false, o
           source={{ uri: image.uri }}
           contentFit="cover"
           transition={150}
-          onError={() => setFailed(true)}
+          onLoad={() => setLoading(false)}
+          onError={() => { setLoading(false); setFailed(true); }}
           style={{ width: '100%', height: '100%' }}
         />
+      )}
+      {loading && !failed && (
+        <View pointerEvents="none" className="absolute inset-0 items-center justify-center">
+          <ActivityIndicator color={theme.colors.icon} />
+        </View>
       )}
       {overlayCount !== undefined && (
         <View pointerEvents="none" className="absolute inset-0 items-center justify-center" style={{ backgroundColor: theme.colors.scrim }}>
