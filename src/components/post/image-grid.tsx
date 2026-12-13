@@ -35,7 +35,7 @@ export function ImageGrid({ images, onImagePress }: ImageGridProps) {
     return (
       <View className="w-full flex-row" style={{ gap: spacing.one }}>
         {visibleImages.map((image, index) => (
-          <View key={image.id} className="min-w-0 flex-1 overflow-hidden">
+          <View key={image.id} className="min-w-0 flex-1 overflow-hidden" style={{ aspectRatio: 1 }}>
             <ImageGridItem image={image} fill onPress={() => onImagePress(index)} />
           </View>
         ))}
