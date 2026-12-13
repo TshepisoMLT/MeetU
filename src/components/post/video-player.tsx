@@ -67,7 +67,9 @@ export function VideoPlayer({ uri, accessibilityLabel }: VideoPlayerProps) {
 
   const seekTo = (position: number) => {
     if (duration <= 0 || status !== 'readyToPlay') return;
-    player.seekTo(Math.min(duration, Math.max(0, position)));
+    // expo-video documents currentTime assignment as its absolute-seek API.
+    // eslint-disable-next-line react-hooks/immutability
+    player.currentTime = Math.min(duration, Math.max(0, position));
   };
 
   const toggleMuted = () => {
