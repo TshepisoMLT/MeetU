@@ -4,6 +4,7 @@ import { HomeHeader } from '@/components/navigation/home-header';
 import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/components/post';
 import { currentUser, mockImagePost, mockTextPost, mockVideoPosts } from '@/data/mock-data';
 import { useTheme } from '@/theme';
+import { pauseActiveVideoPlayback } from '@/features/feed/video-playback-registry';
 
 export default function HomeScreen() {
   const { theme } = useTheme();
@@ -16,7 +17,7 @@ export default function HomeScreen() {
         contentContainerClassName="pb-6 pt-2"
         contentContainerStyle={{ gap: theme.spacing.three }}
         keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}>
+        showsVerticalScrollIndicator={false}\n        onScroll={pauseActiveVideoPlayback}>
         <TextOnlyPost post={mockTextPost} currentUser={currentUser} />
         <ImageOnlyPost post={mockImagePost} currentUser={currentUser} />
         {mockVideoPosts.map((post) => (
