@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CreateButton } from './create-button';
@@ -6,44 +6,39 @@ import { ProfileAvatar } from './profile-avatar';
 
 import { spacing, typography, useTheme } from '@/theme';
 
-export function HomeHeader() {
+type HomeHeaderProps = {
+  profileImageUri?: string | null;
+};
+
+export function HomeHeader({ profileImageUri = null }: HomeHeaderProps) {
   const { theme } = useTheme();
-  const { colors } = theme;
   const insets = useSafeAreaInsets();
 
   return (
     <View
-      style={[
-        styles.header,
-        { backgroundColor: colors.background, paddingTop: insets.top + spacing.two },
-      ]}>
-      <Text accessibilityRole="header" style={[styles.logo, { color: colors.textPrimary }]}>
+      accessibilityRole="header"
+      className="w-full flex-row items-center justify-between pb-2"
+      style={{
+        backgroundColor: theme.colors.background,
+        paddingHorizontal: spacing.three,
+        paddingTop: insets.top + spacing.two,
+      }}>
+      <Text
+        accessibilityRole="header"
+        numberOfLines={1}
+        style={{
+          color: theme.colors.textPrimary,
+          fontFamily: typography.fontFamily.bold,
+          fontSize: typography.fontSize.display,
+          lineHeight: typography.lineHeight.display,
+        }}>
         MeetU
       </Text>
-      <View style={styles.actions}>
+
+      <View className="flex-row items-center" style={{ gap: spacing.three }}>
         <CreateButton />
-        <ProfileAvatar />
+        <ProfileAvatar imageUri={profileImageUri} />
       </View>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.three,
-    paddingBottom: spacing.two,
-  },
-  logo: {
-    fontFamily: typography.fontFamily.bold,
-    fontSize: typography.fontSize.display,
-    lineHeight: typography.lineHeight.display,
-  },
-  actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.three,
-  },
-});

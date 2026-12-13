@@ -10,7 +10,7 @@ export default function HomeScreen() {
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.colors.background }}>
-      <HomeHeader />
+      <HomeHeader profileImageUri={currentUser.avatarUrl} />
       <ScrollView
         className="flex-1"
         contentContainerClassName="px-3 pb-6 pt-2"
