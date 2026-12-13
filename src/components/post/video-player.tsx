@@ -34,11 +34,11 @@ export function VideoPlayer({ uri, accessibilityLabel }: VideoPlayerProps) {
   const { status, error } = useEvent(player, 'statusChange', { status: player.status });
   const { isPlaying } = useEvent(player, 'playingChange', { isPlaying: player.playing });
   const { muted } = useEvent(player, 'mutedChange', { muted: player.muted });
-  const { currentTime, bufferedPosition } = useEvent(player, 'timeUpdate', {
-    currentTime: player.currentTime,
-    bufferedPosition: player.bufferedPosition,
-  });
-  const { duration } = useEvent(player, 'sourceLoad', { duration: player.duration });
+  const timeUpdate = useEvent(player, 'timeUpdate');
+  const sourceLoad = useEvent(player, 'sourceLoad');
+  const currentTime = timeUpdate?.currentTime ?? player.currentTime;
+  const bufferedPosition = timeUpdate?.bufferedPosition ?? player.bufferedPosition;
+  const duration = sourceLoad?.duration ?? player.duration;
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (state) => {
