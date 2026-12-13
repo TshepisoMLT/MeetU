@@ -16,7 +16,7 @@ test('video player is a landscape contained player with explicit user playback',
   assert.match(source, /aspectRatio: 16 \/ 9/);
   assert.match(source, /contentFit="contain"/);
   assert.match(source, /nativeControls={false}/);
-  assert.match(source, /claimVideoPlayback\(player\)/);
+  assert.match(source, /claimVideoPlayback\(player, postId\)/);
   assert.doesNotMatch(source, /\.play\(\);\s*\}\s*\);/);
 });
 
@@ -44,7 +44,7 @@ test('only one feed video can be active and players are released on unmount', as
     read('../../src/features/feed/video-playback-registry.ts'),
     read('../../src/components/post/video-player.tsx'),
   ]);
-  assert.match(registry, /activePlayer\.pause\(\)/);
+  assert.match(registry, /activeVideo\.player\.pause\(\)/);\n  assert.match(registry, /pauseVideoPlaybackIfNotVisible/);
   assert.match(player, /releaseVideoPlayback\(player\)/);
   assert.match(player, /state !== 'active'/);
 });
