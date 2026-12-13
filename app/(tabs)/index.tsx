@@ -1,19 +1,24 @@
-import { House } from 'lucide-react-native';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
-import { PlaceholderScreen } from '@/components/ui/placeholder-screen';
+import { TextOnlyPost } from '@/components/post';
+import { currentUser, mockTextPost } from '@/data/mock-data';
+import { useTheme } from '@/theme';
 
 export default function HomeScreen() {
+  const { theme } = useTheme();
+
   return (
-    <View className="flex-1">
+    <View className="flex-1" style={{ backgroundColor: theme.colors.background }}>
       <HomeHeader />
-      <PlaceholderScreen
-        edges={[]}
-        icon={House}
-        title="Home"
-        description="Your MeetU feed will show up here."
-      />
+      <ScrollView
+        className="flex-1"
+        contentContainerClassName="px-3 pb-6 pt-2"
+        contentContainerStyle={{ gap: theme.spacing.three }}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}>
+        <TextOnlyPost post={mockTextPost} currentUser={currentUser} />
+      </ScrollView>
     </View>
   );
 }
