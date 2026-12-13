@@ -3,7 +3,7 @@ import { User } from 'lucide-react-native';
 import { useState } from 'react';
 import { Image, Pressable } from 'react-native';
 
-import { dimensions, useTheme } from '@/theme';
+import { dimensions, radius, useTheme } from '@/theme';
 
 type ProfileAvatarProps = {
   imageUri?: string | null;
@@ -28,7 +28,7 @@ export function ProfileAvatar({ imageUri }: ProfileAvatarProps) {
       style={({ pressed }) => ({
         width: dimensions.avatarHeader,
         height: dimensions.avatarHeader,
-        borderRadius: dimensions.avatarHeader / 2,
+        borderRadius: radius.full,
         backgroundColor: theme.colors.surfaceElevated,
         opacity: pressed ? 0.78 : 1,
         borderWidth: focused ? 2 : 0,
