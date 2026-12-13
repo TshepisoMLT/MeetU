@@ -1,7 +1,7 @@
 import { useEvent } from 'expo';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Pressable, Text, View, type NativeSyntheticEvent, type AccessibilityActionEvent } from 'react-native';
+import { ActivityIndicator, AppState, Pressable, Text, View, type GestureResponderEvent, type AccessibilityActionEvent } from 'react-native';
 import { Maximize, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react-native';
 
 import { dimensions, typography, useTheme } from '@/theme';
@@ -70,7 +70,7 @@ export function VideoPlayer({ uri, accessibilityLabel }: VideoPlayerProps) {
     player.currentTime = Math.min(duration, Math.max(0, position));
   };
 
-  const handleProgressPress = (event: NativeSyntheticEvent<{ locationX: number }>) => {
+  const handleProgressPress = (event: GestureResponderEvent) => {
     if (progressWidth <= 0) return;
     seekTo((event.nativeEvent.locationX / progressWidth) * duration);
   };
