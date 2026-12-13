@@ -55,7 +55,7 @@ export function PostActions(props: PostActionsProps) {
   const { theme } = useTheme();
   return (
     <View className="flex-row items-center justify-between px-4 py-3">
-      <View className="flex-row items-center" style={{ gap: theme.spacing.four }}>
+      <View className="flex-row items-center" style={{ gap: theme.spacing.two }}>
         <ActionButton label={props.liked ? 'Unlike post' : 'Like post'} count={props.likeCount} active={props.liked} onPress={props.onLike}>
           <Heart size={dimensions.iconXl} color={props.liked ? theme.colors.textPrimary : theme.colors.icon} fill={props.liked ? theme.colors.textPrimary : 'none'} strokeWidth={2} />
         </ActionButton>
