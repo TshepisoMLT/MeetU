@@ -17,7 +17,8 @@ export default function HomeScreen() {
         contentContainerClassName="pb-6 pt-2"
         contentContainerStyle={{ gap: theme.spacing.three }}
         keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}\n        onScroll={pauseActiveVideoPlayback}>
+        showsVerticalScrollIndicator={false}
+        onScroll={pauseActiveVideoPlayback}>
         <TextOnlyPost post={mockTextPost} currentUser={currentUser} />
         <ImageOnlyPost post={mockImagePost} currentUser={currentUser} />
         {mockVideoPosts.map((post) => (
