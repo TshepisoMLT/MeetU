@@ -6,10 +6,10 @@ const source = await readFile(new URL('../../src/data/mock-data.ts', import.meta
 
 test('demo dataset declares twenty text, image and video records', () => {
   assert.match(source, /Array\.from\(\{ length: 20 \}/);
-  assert.match(source, /export const mockTextPosts: TextPostData\[\]/);
-  assert.match(source, /export const mockImagePosts: ImagePostData\[\]/);
-  assert.match(source, /export const mockVideoPosts: VideoPostData\[\]/);
-  assert.match(source, /export const mockFeedPosts: FeedPost\[\]/);
+  assert.match(source, /export const mockTextPosts: TextPostRecord\[\]/);
+  assert.match(source, /export const mockImagePosts: ImagePostRecord\[\]/);
+  assert.match(source, /export const mockVideoPosts: VideoPostRecord\[\]/);
+  assert.match(source, /export const mockFeedPosts: FeedPostRecord\[\]/);
 });
 
 test('demo data contains twenty fictional South African profiles and author references', () => {
