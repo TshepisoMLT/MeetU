@@ -39,3 +39,56 @@ A FlashList migration should be limited to the Home route's list adapter:
 5. Re-profile render-window size, memory, image decode work and scroll responsiveness on representative devices before choosing FlashList-specific tuning.
 
 Keep the Stories horizontal list independent. Do not migrate merely because the feed has 60 demo records; consider it only if profiling with production-like data identifies a real FlatList limitation.
+
+
+# MeetU dummy feed dataset
+
+## Public API
+
+Import demo fixtures from `@/data/dummy`:
+
+- `dummyUsers`, `getDummyUserById(userId)`
+- `dummyComments`, `getDummyCommentById(commentId)`, `getDummyCommentsByPostId(postId)`
+- `dummyTextPosts`, `dummyImagePosts`, `dummyVideoPosts`
+- `dummyPosts`, `getDummyPostById(postId)`
+
+The dataset is fixture-only. It is not queried by Supabase and must never be written to a production table.
+
+## Structure
+
+- `users.json`: fictional South African profiles, stored independently.
+- `comments.json`: comment records reference users and posts by ID.
+- `text-posts.json`, `image-posts.json`, `video-posts.json`: typed post fixtures. Each post stores comment IDs, not duplicated comment records.
+- `users.ts`, `comments.ts`, `posts.ts`: typed loaders and lookup functions. `posts.ts` resolves comment IDs once and exports the combined, newest-first collection.
+- `src/data/mock-data.ts`: compatibility adapter that hydrates the normalized records into the view models consumed by existing post components. Keep UI components independent of fixture storage.
+
+Add new demo content by adding records to the relevant JSON fixture. Keep IDs unique, ensure all author/comment references resolve, and keep `engagement.comments` equal to the number of referenced comments. The Home Feed does not need to change.
+
+## Media references
+
+No post gallery or video files are currently bundled in the repository. Image fixtures therefore use fixed, sized HTTPS image CDN references from the existing Unsplash image set; profile avatars use fixed Unsplash CDN portrait references. They are not generated per render.
+
+Video fixtures use three fixed sample resources:
+- 5-second H.264 test clip: `https://loremfile.dev/mp4/720p-5s.mp4`
+- 33.04-second Big Buck Bunny trailer: `https://docs.evostream.com/sample_content/assets/bun33s.mp4`
+- 52.21-second Sintel trailer: `https://docs.evostream.com/sample_content/assets/sintel1m720p.mp4`
+
+Durations are taken from the sample media documentation. These are remote demo assets, not locally bundled media; runtime availability still depends on the upstream hosts. Replace them with approved, licensed local assets before production use.
+
+## Data model and UI adapter
+
+Canonical records use shared discriminated models from `src/types/post.ts`. Each record stores `authorId`, nested engagement counts, bookmark/interaction flags, and a real `comments` array after loading. Image and video records add their own media properties.
+
+The adapter hydrates authors and comment authors at the data boundary and maps the canonical model into the existing flat props expected by Text, Image and Video post components. This preserves the approved UI without embedding fixture data in components.
+
+## Validation
+
+Run:
+
+```sh
+pnpm typecheck
+pnpm lint
+pnpm test
+```
+
+The dataset integrity tests inspect the actual JSON fixtures for counts, uniqueness, references, comment consistency, gallery coverage, media metadata, engagement values and ISO timestamps. They validate URL shape and documented metadata; they do not perform live CDN availability checks or device playback tests.
