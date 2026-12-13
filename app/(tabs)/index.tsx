@@ -1,8 +1,8 @@
 import { ScrollView, View } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
-import { ImageOnlyPost, TextOnlyPost } from '@/components/post';
-import { currentUser, mockImagePost, mockTextPost } from '@/data/mock-data';
+import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/components/post';
+import { currentUser, mockImagePost, mockTextPost, mockVideoPosts } from '@/data/mock-data';
 import { useTheme } from '@/theme';
 
 export default function HomeScreen() {
@@ -19,6 +19,9 @@ export default function HomeScreen() {
         showsVerticalScrollIndicator={false}>
         <TextOnlyPost post={mockTextPost} currentUser={currentUser} />
         <ImageOnlyPost post={mockImagePost} currentUser={currentUser} />
+        {mockVideoPosts.map((post) => (
+          <VideoOnlyPost key={post.id} post={post} currentUser={currentUser} />
+        ))}
       </ScrollView>
     </View>
   );
