@@ -63,7 +63,7 @@ function StoryItem({ item }: { item: StoryListItem }) {
         className="mt-1 w-full text-center"
         numberOfLines={1}
         style={{ color: theme.colors.textSecondary, fontFamily: typography.fontFamily.medium, fontSize: typography.fontSize.caption }}>
-        {isAddStory ? 'Your story' : story?.author.username}
+        {isAddStory ? 'Add Story' : story?.author.username}
       </Text>
     </Pressable>
   );
