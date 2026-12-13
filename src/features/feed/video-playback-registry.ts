@@ -15,3 +15,7 @@ export function releaseVideoPlayback(player: VideoPlayer) {
     activePlayer = null;
   }
 }
+
+export function pauseActiveVideoPlayback() {
+  activePlayer?.pause();
+}
