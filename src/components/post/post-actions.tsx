@@ -28,7 +28,7 @@ function ActionButton({
   count?: number;
   active?: boolean;
   onPress: () => void;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   const { theme } = useTheme();
   const color = active ? theme.colors.textPrimary : theme.colors.icon;
