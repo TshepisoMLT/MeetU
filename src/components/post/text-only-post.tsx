@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ComponentRef } from 'react';
 import { Alert, Share, TextInput, View } from 'react-native';
 
 import { useTheme } from '@/theme';
@@ -24,7 +24,7 @@ type TextOnlyPostProps = {
 
 export function TextOnlyPost({ post, currentUser, onCommentSubmit }: TextOnlyPostProps) {
   const { theme } = useTheme();
-  const composerRef = useRef<TextInput>(null);
+  const composerRef = useRef<ComponentRef<typeof TextInput>>(null);
   const [liked, setLiked] = useState(post.likedByCurrentUser);
   const [reposted, setReposted] = useState(post.repostedByCurrentUser);
   const [bookmarked, setBookmarked] = useState(post.bookmarkedByCurrentUser);
