@@ -1,5 +1,5 @@
 import { useState, type RefObject } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native';
 import { Send, Smile } from 'lucide-react-native';
 
 import { dimensions, typography, useTheme } from '@/theme';
@@ -94,7 +94,11 @@ export function CommentComposer({
             accessibilityState={{ disabled: !value.trim() || isSubmitting, busy: isSubmitting }}
             disabled={!value.trim() || isSubmitting}
             onPress={submit}>
-            <Send size={dimensions.iconLg} color={theme.colors.textPrimary} />
+            {isSubmitting ? (
+              <ActivityIndicator size="small" color={theme.colors.textPrimary} />
+            ) : (
+              <Send size={dimensions.iconLg} color={theme.colors.textPrimary} />
+            )}
           </Pressable>
         </View>
       </View>
