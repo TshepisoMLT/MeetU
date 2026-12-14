@@ -74,7 +74,7 @@ export function StoryHeader({
           accessibilityState={{ selected: !isMuted }}
           className="h-11 w-11 items-center justify-center"
           onPress={onToggleMute}>
-          {isMuted ? <VolumeX size={dimensions.iconLg} color="#FFFFFF" /> : <Volume2 size={dimensions.iconLg} color="#FFFFFF" />}
+          {isMuted ? <VolumeX size={dimensions.iconLg} color={theme.colors.overlayText} /> : <Volume2 size={dimensions.iconLg} color="#FFFFFF" />}
         </Pressable>
       ) : null}
       <Pressable accessibilityRole="button" accessibilityLabel="Story options" className="h-11 w-10 items-center justify-center" onPress={showUnavailableMenu}>
