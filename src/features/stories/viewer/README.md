@@ -4,7 +4,7 @@ The viewer is a full-screen Expo Router route at `/story-viewer`, opened from th
 
 ## Playback
 
-- Image and text items use a five-second elapsed-time timer.
+- Image and text items use a five-second elapsed-time timer, refreshed at 10 Hz to keep the progress indicator smooth without an unnecessarily tight render loop.
 - The timer stores elapsed time across pause, app backgrounding, keyboard presentation and route focus loss.
 - Video items use the installed Expo SDK 58 `expo-video` player. Playback progress comes from `timeUpdate`, and navigation waits for `playToEnd`.
 - Each video player is keyed to its story item and released by `useVideoPlayer` when the item leaves the viewer.
