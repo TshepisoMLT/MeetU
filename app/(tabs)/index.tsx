@@ -1,21 +1,31 @@
-import { useCallback, useMemo } from 'react';
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, Text, View, type FlatListProps } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, Text, View, type FlatListProps } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
 import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/components/post';
-import { StoriesSection } from '@/components/story/stories-section';
-import { currentUser } from '@/data/mock-data';
+import { mockCurrentUserStoryPreview, mockStories } from '@/data/mock-stories';
+import { StoryCreationSheet } from '@/features/stories/creation/story-creation-sheet';
+import { StoriesSection } from '@/features/stories/components/stories-section';
+import type { StoryCreationAction } from '@/features/stories/types';
 import { pauseVideoPlaybackIfNotVisible } from '@/features/feed/video-playback-registry';
 import { useHomeFeed } from '@/features/feed/use-home-feed';
 import type { FeedPost } from '@/features/feed/types';
+import { currentUser } from '@/data/mock-data';
 import { typography, useTheme } from '@/theme';
 
 function FeedSeparator() {
   return <View className="h-4" />;
 }
 
+const creationActionLabels: Record<StoryCreationAction, string> = {
+  camera: 'Camera',
+  gallery: 'Gallery',
+  text: 'Text Story',
+};
+
 export default function HomeScreen() {
   const { theme } = useTheme();
+  const [isStoryCreationVisible, setIsStoryCreationVisible] = useState(false);
   const {
     posts,
     hasMore,
@@ -50,7 +60,27 @@ export default function HomeScreen() {
     },
     [],
   );
-  const storiesHeader = useMemo(() => <StoriesSection />, []);
+
+  const openStoryCreation = useCallback(() => setIsStoryCreationVisible(true), []);
+  const handleStoryCreationDismiss = useCallback(() => setIsStoryCreationVisible(false), []);
+  const handleStoryCreationSelect = useCallback((action: StoryCreationAction) => {
+    Alert.alert(
+      `${creationActionLabels[action]} unavailable`,
+      'This story creation destination has not been implemented yet.',
+    );
+  }, []);
+
+  const storiesHeader = useMemo(
+    () => (
+      <StoriesSection
+        currentUser={mockCurrentUserStoryPreview.author}
+        ownStory={mockCurrentUserStoryPreview.activeItemCount > 0 ? mockCurrentUserStoryPreview : undefined}
+        stories={mockStories}
+        onAddStory={openStoryCreation}
+      />
+    ),
+    [openStoryCreation],
+  );
 
   const emptyState = useMemo(() => {
     if (isInitialLoading) {
@@ -137,6 +167,11 @@ export default function HomeScreen() {
         updateCellsBatchingPeriod={50}
         windowSize={7}
         removeClippedSubviews={false}
+      />
+      <StoryCreationSheet
+        visible={isStoryCreationVisible}
+        onDismiss={handleStoryCreationDismiss}
+        onSelect={handleStoryCreationSelect}
       />
     </View>
   );
