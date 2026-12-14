@@ -14,6 +14,8 @@ type StoryHeaderProps = {
   isMuted: boolean;
   onTogglePause: () => void;
   onToggleMute: () => void;
+  onReportStory: () => void;
+  onMuteAuthor: () => void;
   onClose: () => void;
 };
 
@@ -37,16 +39,21 @@ export function StoryHeader({
   isMuted,
   onTogglePause,
   onToggleMute,
+  onReportStory,
+  onMuteAuthor,
   onClose,
 }: StoryHeaderProps) {
   const { theme } = useTheme();
-  const showUnavailableMenu = () => {
-    Alert.alert(
-      'Story options unavailable',
-      isOwner
-        ? 'Story insights and management actions will be available when story services are connected.'
-        : 'Report and mute actions will be available when moderation and social-graph services are connected.',
-    );
+  const showStoryOptions = () => {
+    if (isOwner) {
+      Alert.alert('Story options unavailable', 'Story insights and management actions will be available when story services are connected.');
+      return;
+    }
+    Alert.alert('Story options', `Options for ${entry.author.displayName}`, [
+      { text: 'Report story', style: 'destructive', onPress: onReportStory },
+      { text: 'Mute user', onPress: onMuteAuthor },
+      { text: 'Cancel', style: 'cancel' },
+    ]);
   };
 
   return (
@@ -77,7 +84,7 @@ export function StoryHeader({
           {isMuted ? <VolumeX size={dimensions.iconLg} color={theme.colors.overlayText} /> : <Volume2 size={dimensions.iconLg} color="#FFFFFF" />}
         </Pressable>
       ) : null}
-      <Pressable accessibilityRole="button" accessibilityLabel="Story options" className="h-11 w-10 items-center justify-center" onPress={showUnavailableMenu}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Story options" className="h-11 w-10 items-center justify-center" onPress={showStoryOptions}>
         <MoreHorizontal size={dimensions.iconLg} color="#FFFFFF" />
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel="Close story viewer" className="h-11 w-10 items-center justify-center" onPress={onClose}>
