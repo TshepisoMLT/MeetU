@@ -46,9 +46,10 @@ test('viewer navigation supports adjacent people, boundary item navigation and e
   assert.match(navigation, /previousPerson/);
   assert.match(navigation, /setInterval\(\(\) => setNow/);
   assert.match(utils, /getActiveStoryItems/);
-  assert.match(utils, /getNextStoryPosition/);
-  assert.match(utils, /getPreviousStoryPosition/);
-  assert.match(utils, /getAdjacentPersonPosition/);
+  assert.match(navigation, /const next = activeItems\[currentIndex \+ 1\]/);
+  assert.match(navigation, /const previous = activeItems\[currentIndex - 1\]/);
+  assert.match(navigation, /nextPerson/);
+  assert.match(navigation, /previousPerson/);
 });
 
 test('story likes are item-scoped and owner likers are exposed through a separate sheet', async () => {
