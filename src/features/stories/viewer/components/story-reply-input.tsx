@@ -40,7 +40,7 @@ export function StoryReplyInput({ disabled = false, onSubmit }: StoryReplyInputP
             if (error) setError(null);
           }}
           placeholder="Reply to story…"
-          placeholderTextColor="rgba(255,255,255,0.72)"
+          placeholderTextColor={theme.colors.overlayTextMuted}
           editable={!disabled && !isSubmitting}
           maxLength={1000}
           returnKeyType="send"
@@ -56,7 +56,7 @@ export function StoryReplyInput({ disabled = false, onSubmit }: StoryReplyInputP
           disabled={!value.trim() || disabled || isSubmitting}
           onPress={submit}
           className="h-11 w-11 items-center justify-center">
-          {isSubmitting ? <ActivityIndicator color="#FFFFFF" /> : <Send size={dimensions.iconLg} color="#FFFFFF" />}
+          {isSubmitting ? <ActivityIndicator color={theme.colors.overlayText} /> : <Send size={dimensions.iconLg} color={theme.colors.overlayText} />}
         </Pressable>
       </View>
       {error ? <Text accessibilityRole="alert" className="mt-1 px-3" style={{ color: '#FFFFFF', fontSize: typography.fontSize.caption }}>{error}</Text> : null}
