@@ -48,7 +48,7 @@ export function StoryControls({
           accessibilityLabel={`View ${likeCount} story likes`}
           className="h-12 min-w-11 items-center justify-center"
           onPress={onViewLikers}>
-          <Users size={dimensions.iconLg} color="#FFFFFF" />
+          <Users size={dimensions.iconLg} color={theme.colors.overlayText} />
           <Text style={{ color: theme.colors.overlayText, fontFamily: typography.fontFamily.medium, fontSize: typography.fontSize.caption }}>{likeCount}</Text>
         </Pressable>
       ) : null}
