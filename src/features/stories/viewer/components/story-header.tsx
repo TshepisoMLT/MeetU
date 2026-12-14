@@ -53,10 +53,10 @@ export function StoryHeader({
     <View className="flex-row items-center px-4 pb-2 pt-2">
       <PostAvatar uri={entry.author.avatarUrl} name={entry.author.displayName} size={dimensions.avatarMd} />
       <View className="ml-3 flex-1">
-        <Text numberOfLines={1} style={{ color: '#FFFFFF', fontFamily: typography.fontFamily.semibold, fontSize: typography.fontSize.body }}>
+        <Text numberOfLines={1} style={{ color: theme.colors.overlayText, fontFamily: typography.fontFamily.semibold, fontSize: typography.fontSize.body }}>
           {entry.author.displayName}
         </Text>
-        <Text style={{ color: 'rgba(255,255,255,0.78)', fontFamily: typography.fontFamily.regular, fontSize: typography.fontSize.caption }}>
+        <Text style={{ color: theme.colors.overlayTextMuted, fontFamily: typography.fontFamily.regular, fontSize: typography.fontSize.caption }}>
           {formatPublishedTime(publishedAt)}
         </Text>
       </View>
@@ -65,7 +65,7 @@ export function StoryHeader({
         accessibilityLabel={isPaused ? 'Resume story playback' : 'Pause story playback'}
         className="h-11 w-11 items-center justify-center"
         onPress={onTogglePause}>
-        {isPaused ? <Play size={dimensions.iconLg} color={theme.colors.overlayText} /> : <Pause size={dimensions.iconLg} color="#FFFFFF" />}
+        {isPaused ? <Play size={dimensions.iconLg} color={theme.colors.overlayText} /> : <Pause size={dimensions.iconLg} color={theme.colors.overlayText} />}
       </Pressable>
       {isVideo ? (
         <Pressable
