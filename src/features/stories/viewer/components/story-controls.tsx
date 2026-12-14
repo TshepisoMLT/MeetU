@@ -33,14 +33,14 @@ export function StoryControls({
         accessibilityState={{ selected: liked }}
         className="h-12 w-12 items-center justify-center"
         onPress={onLike}>
-        <Heart size={dimensions.iconXl} color={theme.colors.overlayText} fill={liked ? '#FFFFFF' : 'none'} />
+        <Heart size={dimensions.iconXl} color={theme.colors.overlayText} fill={liked ? theme.colors.overlayText : 'none'} />
       </Pressable>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Share story"
         className="h-12 w-12 items-center justify-center"
         onPress={onShare}>
-        <Share2 size={dimensions.iconXl} color="#FFFFFF" />
+        <Share2 size={dimensions.iconXl} color={theme.colors.overlayText} />
       </Pressable>
       {canViewLikers ? (
         <Pressable
@@ -49,7 +49,7 @@ export function StoryControls({
           className="h-12 min-w-11 items-center justify-center"
           onPress={onViewLikers}>
           <Users size={dimensions.iconLg} color="#FFFFFF" />
-          <Text style={{ color: '#FFFFFF', fontFamily: typography.fontFamily.medium, fontSize: typography.fontSize.caption }}>{likeCount}</Text>
+          <Text style={{ color: theme.colors.overlayText, fontFamily: typography.fontFamily.medium, fontSize: typography.fontSize.caption }}>{likeCount}</Text>
         </Pressable>
       ) : null}
     </View>
