@@ -29,7 +29,7 @@ function ImageStory({ item }: { item: Extract<StoryItem, { type: 'image' }> }) {
           <Text className="mb-3 text-center" style={{ color: theme.colors.textPrimary, fontFamily: typography.fontFamily.medium }}>This story image is unavailable.</Text>
           <Pressable accessibilityRole="button" accessibilityLabel="Retry story image" className="min-h-11 flex-row items-center px-4" onPress={() => { setHasError(false); setIsLoading(true); setRetryKey((value) => value + 1); }}>
             <RotateCcw size={dimensions.iconMd} color={theme.colors.icon} />
-            <Text className="ml-2" style={{ color: theme.colors.surface }}>Retry</Text>
+            <Text className="ml-2" style={{ color: theme.colors.textPrimary }}>Retry</Text>
           </Pressable>
         </View>
       ) : (
@@ -111,11 +111,11 @@ function VideoStory({
   if (status === 'error') {
     return (
       <View className="flex-1 items-center justify-center px-8" style={{ backgroundColor: theme.colors.background }}>
-        <Text accessibilityRole="alert" className="mb-3 text-center" style={{ color: theme.colors.surface, fontFamily: typography.fontFamily.medium }}>
+        <Text accessibilityRole="alert" className="mb-3 text-center" style={{ color: theme.colors.textPrimary, fontFamily: typography.fontFamily.medium }}>
           {error?.message ? 'This video could not be played.' : 'This story video is unavailable.'}
         </Text>
         <Pressable accessibilityRole="button" accessibilityLabel="Retry story video" onPress={retry} className="min-h-11 flex-row items-center px-4">
-          <RotateCcw size={dimensions.iconMd} color={theme.colors.surface} />
+          <RotateCcw size={dimensions.iconMd} color={theme.colors.icon} />
           <Text className="ml-2" style={{ color: theme.colors.surface }}>Retry</Text>
         </Pressable>
       </View>
