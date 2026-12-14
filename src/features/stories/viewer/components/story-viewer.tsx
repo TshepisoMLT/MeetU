@@ -43,7 +43,8 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
 
   const handleClose = useCallback(() => onClose(), [onClose]);
   const navigation = useStoryNavigation({ entries, initialSequenceId, onClose: handleClose });
-  const { currentEntry, currentItem, activeItems, position } = navigation;
+  const { currentEntry, currentItem, activeItems } = navigation;
+  const currentIndex = currentItem ? activeItems.findIndex((item) => item.id === currentItem.id) : 0;
   const itemId = currentItem?.id ?? '';
 
   const handleNextItem = useCallback(() => {
@@ -157,7 +158,7 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
 
           <View pointerEvents="box-none" className="absolute inset-x-0 top-0" style={{ backgroundColor: 'rgba(0,0,0,0.34)' }}>
             <View className="px-3 pt-2">
-              <StoryProgress itemIds={activeItems.map((item) => item.id)} currentIndex={position.itemIndex} progress={progress} />
+              <StoryProgress itemIds={activeItems.map((item) => item.id)} currentIndex={currentIndex} progress={progress} />
             </View>
             <StoryHeader
               entry={currentEntry}
