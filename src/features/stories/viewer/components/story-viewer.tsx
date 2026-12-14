@@ -25,6 +25,7 @@ import { StoryLikersSheet } from './story-likers-sheet';
 import { StoryMedia } from './story-media';
 import { StoryProgress } from './story-progress';
 import type { StoryViewerEntry } from '../types';
+import { useTheme } from '@/theme';
 
 type StoryViewerProps = {
   entries: StoryViewerEntry[];
@@ -33,6 +34,7 @@ type StoryViewerProps = {
 };
 
 export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewerProps) {
+  const { theme } = useTheme();
   const isFocused = useIsFocused();
   const [isPaused, setIsPaused] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -120,18 +122,18 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
 
   if (!currentEntry || !currentItem) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center px-8" style={{ backgroundColor: '#171717' }}>
+      <SafeAreaView className="flex-1 items-center justify-center px-8" style={{ backgroundColor: theme.colors.background }}>
         <StatusBar hidden />
-        <Text className="mb-4 text-center" style={{ color: '#FFFFFF' }}>This story is no longer available.</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel="Close story viewer" onPress={onClose} className="min-h-12 justify-center rounded-full px-6" style={{ backgroundColor: '#FFFFFF' }}>
-          <Text style={{ color: '#171717' }}>Close</Text>
+        <Text className="mb-4 text-center" style={{ color: theme.colors.textPrimary }}>This story is no longer available.</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close story viewer" onPress={onClose} className="min-h-12 justify-center rounded-full px-6" style={{ backgroundColor: theme.colors.surface }}>
+          <Text style={{ color: theme.colors.textPrimary }}>Close</Text>
         </Pressable>
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView edges={['top', 'bottom']} className="flex-1" style={{ backgroundColor: '#171717' }}>
+    <SafeAreaView edges={['top', 'bottom']} className="flex-1" style={{ backgroundColor: theme.colors.background }}>
       <StatusBar hidden />
       <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <View className="flex-1" {...panResponder.panHandlers}>
@@ -156,7 +158,7 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
             <Pressable accessibilityRole="button" accessibilityLabel="Next story item" className="flex-1" onPress={handleNextItem} />
           </View>
 
-          <View pointerEvents="box-none" className="absolute inset-x-0 top-0" style={{ backgroundColor: 'rgba(0,0,0,0.34)' }}>
+          <View pointerEvents="box-none" className="absolute inset-x-0 top-0" style={{ backgroundColor: theme.colors.scrim }}>
             <View className="px-3 pt-2">
               <StoryProgress itemIds={activeItems.map((item) => item.id)} currentIndex={currentIndex} progress={progress} />
             </View>
@@ -173,7 +175,7 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
             />
           </View>
 
-          <View pointerEvents="box-none" className="absolute inset-x-0 bottom-0" style={{ backgroundColor: 'rgba(0,0,0,0.34)' }}>
+          <View pointerEvents="box-none" className="absolute inset-x-0 bottom-0" style={{ backgroundColor: theme.colors.scrim }}>
             <StoryControls
               liked={interactions.liked}
               likeCount={interactions.likeCount}
