@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { router } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, Text, View, type FlatListProps } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
@@ -26,6 +26,7 @@ const creationActionLabels: Record<StoryCreationAction, string> = {
 };
 
 export default function HomeScreen() {
+  const router = useRouter();
   const { theme } = useTheme();
   const [isStoryCreationVisible, setIsStoryCreationVisible] = useState(false);
   const {
@@ -76,7 +77,7 @@ export default function HomeScreen() {
       pathname: '/story-viewer',
       params: { sequenceId, sequenceIds: storySequenceIds.join(',') },
     });
-  }, [storySequenceIds]);
+  }, [router, storySequenceIds]);
   const handleStoryCreationDismiss = useCallback(() => setIsStoryCreationVisible(false), []);
   const handleStoryCreationSelect = useCallback((action: StoryCreationAction) => {
     Alert.alert(
