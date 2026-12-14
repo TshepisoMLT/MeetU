@@ -1,5 +1,7 @@
 import type { User } from '@/types/models';
 
+export type StoryAuthorPreview = Pick<User, 'id' | 'username' | 'displayName' | 'avatarUrl'>;
+
 export type StoryItemBase = {
   id: string;
   publishedAt: string;
@@ -34,7 +36,7 @@ export type StorySequence = {
 export type StoryPreview = {
   id: string;
   sequenceId: string;
-  author: User;
+  author: StoryAuthorPreview;
   hasUnseen: boolean;
   isMuted: boolean;
   activeItemCount: number;
