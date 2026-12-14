@@ -41,7 +41,7 @@ test('Story Row keeps Add Story first and routes active local sequences to the v
   assert.match(source, /\[\{ type: 'add', id: 'add-story' \}, \.\.\.stories/);
   assert.match(source, /router\.push\('\/story-create'\)/);
   assert.match(source, /PostAvatar uri={currentUser\.avatarUrl}/);
-  assert.match(source, /Plus size={13}/);
+  assert.match(source, /Plus size=\\{13\\}/);
   assert.match(source, /pathname: '\/story-viewer'/);
 });
 
