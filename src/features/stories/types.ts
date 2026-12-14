@@ -35,6 +35,7 @@ export type StorySequence = {
   createdAt: string;
   updatedAt: string;
   items: StoryItem[];
+  publishedDraftIds?: string[];
 };
 
 export type StoryPreview = {

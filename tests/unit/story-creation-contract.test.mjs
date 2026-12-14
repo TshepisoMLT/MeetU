@@ -16,6 +16,7 @@ test('story models use discriminated unions and retain per-item publication expi
 test('story sequence appends items without changing existing item timestamps', async () => {
   const source = await read('../../src/features/stories/creation/services/story-publishing.ts');
   assert.match(source, /items: \[\.\.\.existing\.items, \.\.\.newItems\]/);
+  assert.match(source, /publishedDraftIds\?\.includes\(draft\.id\)/);
   assert.match(source, /persistence: 'local-only'/);
   const limits = await read('../../src/features/stories/creation/types.ts');
   assert.match(limits, /storyLifetimeHours: 24/);

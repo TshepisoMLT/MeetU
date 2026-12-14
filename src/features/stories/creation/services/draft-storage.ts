@@ -9,6 +9,10 @@ const DRAFT_STORAGE_KEY = 'meetu:stories:draft:v1';
 const TEXT_DRAFT_STORAGE_KEY = 'meetu:stories:text-draft:v1';
 const SEQUENCES_STORAGE_KEY = 'meetu:stories:local-sequences:v1';
 
+function createStoryDraftId(): string {
+  return `story-draft-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
 export type StoryTextDraft = { text: string; alignment: StoryTextAlignment; textStyle: StoryTextStyle };
 
 export async function getStoryDraft(): Promise<StoryDraft> {
@@ -50,6 +54,7 @@ export async function appendStoryDraftItems(items: StoryDraftItem[]): Promise<St
 
     const next: StoryDraft = {
       ...current,
+      id: current.items.length === 0 ? createStoryDraftId() : current.id,
       updatedAt: new Date().toISOString(),
       items: [...current.items, ...persistedItems],
     };
@@ -62,11 +67,11 @@ export async function appendStoryDraftItems(items: StoryDraftItem[]): Promise<St
 }
 
 export async function clearStoryDraft(deleteMedia = false): Promise<void> {
-  if (deleteMedia) {
-    const current = await getStoryDraft();
-    await Promise.all(current.items.filter((item) => item.type !== 'text').map((item) => deleteStoryMedia(item.uri)));
-  }
+  const current = deleteMedia ? await getStoryDraft() : null;
   await AsyncStorage.multiRemove([DRAFT_STORAGE_KEY, TEXT_DRAFT_STORAGE_KEY]);
+  if (current) {
+    await Promise.allSettled(current.items.filter((item) => item.type !== 'text').map((item) => deleteStoryMedia(item.uri)));
+  }
 }
 
 export async function getTextStoryDraft(): Promise<StoryTextDraft | null> {
