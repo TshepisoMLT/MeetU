@@ -116,7 +116,7 @@ function VideoStory({
         </Text>
         <Pressable accessibilityRole="button" accessibilityLabel="Retry story video" onPress={retry} className="min-h-11 flex-row items-center px-4">
           <RotateCcw size={dimensions.iconMd} color={theme.colors.icon} />
-          <Text className="ml-2" style={{ color: theme.colors.surface }}>Retry</Text>
+          <Text className="ml-2" style={{ color: theme.colors.textPrimary }}>Retry</Text>
         </Pressable>
       </View>
     );
