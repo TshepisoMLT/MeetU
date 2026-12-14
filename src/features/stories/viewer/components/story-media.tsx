@@ -150,7 +150,7 @@ function TextStory({ item }: { item: Extract<StoryItem, { type: 'text' }> }) {
 export function StoryMedia(props: StoryMediaProps) {
   switch (props.item.type) {
     case 'image':
-      return <ImageStory item={props.item} />;
+      return <ImageStory key={props.item.id} item={props.item} />;
     case 'video':
       return (
         <VideoStory
@@ -163,6 +163,6 @@ export function StoryMedia(props: StoryMediaProps) {
         />
       );
     case 'text':
-      return <TextStory item={props.item} />;
+      return <TextStory key={props.item.id} item={props.item} />;
   }
 }
