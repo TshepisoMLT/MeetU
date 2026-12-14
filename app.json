@@ -16,6 +16,7 @@
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "permissions": ["RECORD_AUDIO"],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -30,6 +31,20 @@
           "backgroundColor": "#171717",
           "image": "./assets/images/icon.png",
           "imageWidth": 120
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow MeetU to use your camera to create stories.",
+          "microphonePermission": "Allow MeetU to use your microphone when recording story videos.",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow MeetU to access photos and videos you choose for stories."
         }
       ]
     ],
