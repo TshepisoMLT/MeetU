@@ -58,7 +58,7 @@ test('selected media is copied to app-owned document storage before draft persis
 
 test('local save validates the draft before persisting a sequence', async () => {
   const source = await read('../../src/features/stories/creation/services/story-publishing.ts');
-  assert.match(source, /validateStoryDraft\(draft\.items\)/);
+  assert.match(source, /validateStoryDraft\(draft\.items, true\)/);
   assert.match(source, /await saveLocalStorySequences\(sequences\)/);
   assert.match(source, /finally \{\s*publishInProgress = false/);
 });
