@@ -26,9 +26,9 @@ function ImageStory({ item }: { item: Extract<StoryItem, { type: 'image' }> }) {
     <View className="flex-1 items-center justify-center" style={{ backgroundColor: theme.colors.background }}>
       {hasError ? (
         <View className="items-center px-8">
-          <Text className="mb-3 text-center" style={{ color: theme.colors.surface, fontFamily: typography.fontFamily.medium }}>This story image is unavailable.</Text>
+          <Text className="mb-3 text-center" style={{ color: theme.colors.textPrimary, fontFamily: typography.fontFamily.medium }}>This story image is unavailable.</Text>
           <Pressable accessibilityRole="button" accessibilityLabel="Retry story image" className="min-h-11 flex-row items-center px-4" onPress={() => { setHasError(false); setIsLoading(true); setRetryKey((value) => value + 1); }}>
-            <RotateCcw size={dimensions.iconMd} color={theme.colors.surface} />
+            <RotateCcw size={dimensions.iconMd} color={theme.colors.icon} />
             <Text className="ml-2" style={{ color: theme.colors.surface }}>Retry</Text>
           </Pressable>
         </View>
@@ -44,7 +44,7 @@ function ImageStory({ item }: { item: Extract<StoryItem, { type: 'image' }> }) {
             onError={() => { setIsLoading(false); setHasError(true); }}
             style={{ width: '100%', height: '100%' }}
           />
-          {isLoading ? <ActivityIndicator className="absolute" size="large" color={theme.colors.surface} /> : null}
+          {isLoading ? <ActivityIndicator className="absolute" size="large" color={theme.colors.icon} /> : null}
         </>
       )}
     </View>
