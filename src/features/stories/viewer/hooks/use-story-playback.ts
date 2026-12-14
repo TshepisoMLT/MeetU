@@ -22,16 +22,16 @@ export function useStoryPlayback({ itemId, isActive, isPaused, onComplete }: Use
   }, [onComplete]);
 
   useEffect(() => {
-    if (!isActive || isPaused || !itemId || completedRef.current) return;
-
+    if (!itemId) return;
     if (elapsedRef.current.itemId !== itemId) {
       elapsedRef.current = { itemId, elapsedMs: 0 };
       completedRef.current = false;
     }
+    if (!isActive || isPaused || completedRef.current) return;
+
     const initialElapsed = elapsedRef.current.elapsedMs;
     const startedAt = Date.now();
-
-    const tick = () => {
+    const interval = setInterval(() => {
       const elapsedMs = Math.min(STORY_DURATION_MS, initialElapsed + Date.now() - startedAt);
       elapsedRef.current = { itemId, elapsedMs };
       setElapsedState({ itemId, elapsedMs });
@@ -39,9 +39,8 @@ export function useStoryPlayback({ itemId, isActive, isPaused, onComplete }: Use
         completedRef.current = true;
         onCompleteRef.current();
       }
-    };
+    }, 50);
 
-    const interval = setInterval(tick, 50);
     return () => {
       clearInterval(interval);
       const elapsedMs = Math.min(STORY_DURATION_MS, initialElapsed + Date.now() - startedAt);
