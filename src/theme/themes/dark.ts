@@ -18,6 +18,9 @@ const colors: ThemeColors = {
   scrim: 'rgba(0, 0, 0, 0.68)',
   overlayText: palette.white,
   overlayTextMuted: 'rgba(255, 255, 255, 0.78)',
+  overlaySurface: 'rgba(255, 255, 255, 0.16)',
+  overlayBorder: 'rgba(255, 255, 255, 0.38)',
+  overlayTrack: 'rgba(255, 255, 255, 0.38)',
   storyUnseenRing: palette.gray100,
 };
 
