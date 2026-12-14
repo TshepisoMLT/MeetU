@@ -84,7 +84,7 @@ export function StoryHeader({
           {isMuted ? <VolumeX size={dimensions.iconLg} color={theme.colors.overlayText} /> : <Volume2 size={dimensions.iconLg} color="#FFFFFF" />}
         </Pressable>
       ) : null}
-      <Pressable accessibilityRole="button" accessibilityLabel="Story options" className="h-11 w-10 items-center justify-center" onPress={showStoryOptions}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Story options" className="h-11 w-11 items-center justify-center" onPress={showStoryOptions}>
         <MoreHorizontal size={dimensions.iconLg} color="#FFFFFF" />
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel="Close story viewer" className="h-11 w-10 items-center justify-center" onPress={onClose}>
