@@ -39,7 +39,7 @@ export function useStoryPlayback({ itemId, isActive, isPaused, onComplete }: Use
         completedRef.current = true;
         onCompleteRef.current();
       }
-    }, 50);
+    }, 100);
 
     return () => {
       clearInterval(interval);
@@ -49,5 +49,5 @@ export function useStoryPlayback({ itemId, isActive, isPaused, onComplete }: Use
   }, [isActive, isPaused, itemId]);
 
   const elapsedMs = elapsedState.itemId === itemId ? elapsedState.elapsedMs : 0;
-  return { progress: Math.min(1, elapsedMs / STORY_DURATION_MS), durationMs: STORY_DURATION_MS };
+  return { progress: Math.min(1, elapsedMs / STORY_DURATION_MS) };
 }
