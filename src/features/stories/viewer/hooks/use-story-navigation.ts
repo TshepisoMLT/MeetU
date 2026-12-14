@@ -27,21 +27,29 @@ export function useStoryNavigation({ entries, initialSequenceId, onClose }: UseS
 
   const availableEntries = useMemo(() => getAvailableViewerEntries(entries, now), [entries, now]);
   const selectedOriginalIndex = entries.findIndex((entry) => entry.sequence.id === position.sequenceId);
-  const currentEntry = availableEntries.find((entry) => entry.sequence.id === position.sequenceId)
-    ?? availableEntries.find((entry) =>
-      entries.findIndex((candidate) => candidate.sequence.id === entry.sequence.id) > selectedOriginalIndex,
-    )
-    ?? null;
-  const activeItems = currentEntry ? getActiveStoryItems(currentEntry.sequence, now) : [];
+  const selectedEntry = availableEntries.find((entry) => entry.sequence.id === position.sequenceId) ?? null;
+  const selectedItems = selectedEntry ? getActiveStoryItems(selectedEntry.sequence, now) : [];
   const originalSequence = entries.find((entry) => entry.sequence.id === position.sequenceId)?.sequence;
   const originalItemIndex = originalSequence?.items.findIndex((item) => item.id === position.itemId) ?? -1;
-  const currentItem = activeItems.find((item) => item.id === position.itemId)
-    ?? activeItems.find((item) => {
-      const itemIndex = currentEntry?.sequence.items.findIndex((candidate) => candidate.id === item.id) ?? -1;
-      return itemIndex > originalItemIndex;
+  const selectedItem = selectedItems.find((item) => item.id === position.itemId)
+    ?? selectedItems.find((item) => {
+      const index = selectedEntry?.sequence.items.findIndex((candidate) => candidate.id === item.id) ?? -1;
+      return index > originalItemIndex;
     })
-    ?? activeItems[0]
     ?? null;
+
+  const nextEntryAfterSelection = availableEntries.find((entry) =>
+    entries.findIndex((candidate) => candidate.sequence.id === entry.sequence.id) > selectedOriginalIndex,
+  ) ?? null;
+  const currentEntry = selectedItem ? selectedEntry : nextEntryAfterSelection;
+  const activeItems = currentEntry
+    ? currentEntry.sequence.id === selectedEntry?.sequence.id
+      ? selectedItems
+      : getActiveStoryItems(currentEntry.sequence, now)
+    : [];
+  const currentItem = selectedItem && currentEntry?.sequence.id === selectedEntry?.sequence.id
+    ? selectedItem
+    : activeItems[0] ?? null;
 
   useEffect(() => {
     if (!currentEntry || !currentItem) onClose();
@@ -63,11 +71,9 @@ export function useStoryNavigation({ entries, initialSequenceId, onClose }: UseS
     const nextEntry = availableEntries.find((entry) =>
       entries.findIndex((candidate) => candidate.sequence.id === entry.sequence.id) > currentOrderIndex,
     );
-    if (nextEntry) {
-      const firstItem = getActiveStoryItems(nextEntry.sequence, now)[0];
-      if (firstItem) openPosition(nextEntry, firstItem.id);
-      else onClose();
-    } else onClose();
+    const firstItem = nextEntry ? getActiveStoryItems(nextEntry.sequence, now)[0] : undefined;
+    if (nextEntry && firstItem) openPosition(nextEntry, firstItem.id);
+    else onClose();
   }, [activeItems, availableEntries, currentEntry, currentItem, entries, now, onClose, openPosition]);
 
   const previousItem = useCallback(() => {
