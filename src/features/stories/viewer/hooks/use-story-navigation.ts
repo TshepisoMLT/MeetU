@@ -1,14 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { getActiveStoryItems } from '../../utils/story-ordering';
-import {
-  findInitialSequenceIndex,
-  getAdjacentPersonPosition,
-  getAvailableViewerEntries,
-  getNextStoryPosition,
-  getPreviousStoryPosition,
-} from '../utils/navigation';
-import type { StoryViewerEntry, StoryViewerPosition } from '../types';
+import { getAvailableViewerEntries } from '../utils/navigation';
+import type { StoryViewerEntry } from '../types';
+
+type StoryPosition = { sequenceId: string; itemId: string };
 
 type UseStoryNavigationOptions = {
   entries: StoryViewerEntry[];
@@ -17,11 +13,12 @@ type UseStoryNavigationOptions = {
 };
 
 export function useStoryNavigation({ entries, initialSequenceId, onClose }: UseStoryNavigationOptions) {
+  const initialEntry = entries.find((entry) => entry.sequence.id === initialSequenceId) ?? entries[0];
+  const [position, setPosition] = useState<StoryPosition>(() => {
+    const firstItem = initialEntry ? getActiveStoryItems(initialEntry.sequence)[0] : undefined;
+    return { sequenceId: initialEntry?.sequence.id ?? '', itemId: firstItem?.id ?? '' };
+  });
   const [now, setNow] = useState(() => new Date());
-  const [position, setPosition] = useState<StoryViewerPosition>(() => ({
-    sequenceIndex: Math.max(0, findInitialSequenceIndex(entries, initialSequenceId)),
-    itemIndex: 0,
-  }));
 
   useEffect(() => {
     const interval = setInterval(() => setNow(new Date()), 1000);
@@ -29,56 +26,94 @@ export function useStoryNavigation({ entries, initialSequenceId, onClose }: UseS
   }, []);
 
   const availableEntries = useMemo(() => getAvailableViewerEntries(entries, now), [entries, now]);
-  const currentEntry = availableEntries[position.sequenceIndex] ?? null;
+  const selectedOriginalIndex = entries.findIndex((entry) => entry.sequence.id === position.sequenceId);
+  const currentEntry = availableEntries.find((entry) => entry.sequence.id === position.sequenceId)
+    ?? availableEntries.find((entry) =>
+      entries.findIndex((candidate) => candidate.sequence.id === entry.sequence.id) > selectedOriginalIndex,
+    )
+    ?? null;
   const activeItems = currentEntry ? getActiveStoryItems(currentEntry.sequence, now) : [];
-  const currentItem = activeItems[position.itemIndex] ?? null;
+  const originalSequence = entries.find((entry) => entry.sequence.id === position.sequenceId)?.sequence;
+  const originalItemIndex = originalSequence?.items.findIndex((item) => item.id === position.itemId) ?? -1;
+  const currentItem = activeItems.find((item) => item.id === position.itemId)
+    ?? activeItems.find((item) => {
+      const itemIndex = currentEntry?.sequence.items.findIndex((candidate) => candidate.id === item.id) ?? -1;
+      return itemIndex > originalItemIndex;
+    })
+    ?? activeItems[0]
+    ?? null;
 
   useEffect(() => {
-    if (!availableEntries.length) {
-      onClose();
-      return;
-    }
-    if (position.sequenceIndex >= availableEntries.length) {
-      setPosition({ sequenceIndex: availableEntries.length - 1, itemIndex: 0 });
-      return;
-    }
-    if (activeItems.length && position.itemIndex >= activeItems.length) {
-      setPosition((current) => ({ ...current, itemIndex: activeItems.length - 1 }));
-    }
-  }, [activeItems.length, availableEntries.length, onClose, position.itemIndex, position.sequenceIndex]);
+    if (!currentEntry || !currentItem) onClose();
+  }, [currentEntry, currentItem, onClose]);
 
-  const moveTo = useCallback((next: StoryViewerPosition | null) => {
-    if (next) setPosition(next);
-    else onClose();
-  }, [onClose]);
+  const openPosition = useCallback((entry: StoryViewerEntry, itemId: string) => {
+    setPosition({ sequenceId: entry.sequence.id, itemId });
+  }, []);
 
   const nextItem = useCallback(() => {
-    moveTo(getNextStoryPosition(availableEntries, position, now));
-  }, [availableEntries, moveTo, now, position]);
+    if (!currentEntry || !currentItem) return;
+    const currentIndex = activeItems.findIndex((item) => item.id === currentItem.id);
+    const next = activeItems[currentIndex + 1];
+    if (next) {
+      openPosition(currentEntry, next.id);
+      return;
+    }
+    const currentOrderIndex = entries.findIndex((entry) => entry.sequence.id === currentEntry.sequence.id);
+    const nextEntry = availableEntries.find((entry) =>
+      entries.findIndex((candidate) => candidate.sequence.id === entry.sequence.id) > currentOrderIndex,
+    );
+    if (nextEntry) {
+      const firstItem = getActiveStoryItems(nextEntry.sequence, now)[0];
+      if (firstItem) openPosition(nextEntry, firstItem.id);
+      else onClose();
+    } else onClose();
+  }, [activeItems, availableEntries, currentEntry, currentItem, entries, now, onClose, openPosition]);
 
   const previousItem = useCallback(() => {
-    const previous = getPreviousStoryPosition(availableEntries, position, now);
-    if (previous) setPosition(previous);
-  }, [availableEntries, now, position]);
+    if (!currentEntry || !currentItem) return;
+    const currentIndex = activeItems.findIndex((item) => item.id === currentItem.id);
+    const previous = activeItems[currentIndex - 1];
+    if (previous) {
+      openPosition(currentEntry, previous.id);
+      return;
+    }
+    const currentOrderIndex = entries.findIndex((entry) => entry.sequence.id === currentEntry.sequence.id);
+    for (let index = currentOrderIndex - 1; index >= 0; index -= 1) {
+      const previousEntry = availableEntries.find((entry) => entry.sequence.id === entries[index].sequence.id);
+      if (!previousEntry) continue;
+      const previousItems = getActiveStoryItems(previousEntry.sequence, now);
+      const lastItem = previousItems[previousItems.length - 1];
+      if (lastItem) {
+        openPosition(previousEntry, lastItem.id);
+        return;
+      }
+    }
+  }, [activeItems, availableEntries, currentEntry, currentItem, entries, now, openPosition]);
 
   const nextPerson = useCallback(() => {
-    moveTo(getAdjacentPersonPosition(availableEntries, position, 'next', now));
-  }, [availableEntries, moveTo, now, position]);
+    if (!currentEntry) return;
+    const currentOrderIndex = entries.findIndex((entry) => entry.sequence.id === currentEntry.sequence.id);
+    const nextEntry = availableEntries.find((entry) =>
+      entries.findIndex((candidate) => candidate.sequence.id === entry.sequence.id) > currentOrderIndex,
+    );
+    const firstItem = nextEntry ? getActiveStoryItems(nextEntry.sequence, now)[0] : undefined;
+    if (nextEntry && firstItem) openPosition(nextEntry, firstItem.id);
+    else onClose();
+  }, [availableEntries, currentEntry, entries, now, onClose, openPosition]);
 
   const previousPerson = useCallback(() => {
-    const previous = getAdjacentPersonPosition(availableEntries, position, 'previous', now);
-    if (previous) setPosition(previous);
-  }, [availableEntries, now, moveTo, position]);
+    if (!currentEntry) return;
+    const currentOrderIndex = entries.findIndex((entry) => entry.sequence.id === currentEntry.sequence.id);
+    for (let index = currentOrderIndex - 1; index >= 0; index -= 1) {
+      const previousEntry = availableEntries.find((entry) => entry.sequence.id === entries[index].sequence.id);
+      const firstItem = previousEntry ? getActiveStoryItems(previousEntry.sequence, now)[0] : undefined;
+      if (previousEntry && firstItem) {
+        openPosition(previousEntry, firstItem.id);
+        return;
+      }
+    }
+  }, [availableEntries, currentEntry, entries, now, openPosition]);
 
-  return {
-    entries: availableEntries,
-    currentEntry,
-    currentItem,
-    activeItems,
-    position,
-    nextItem,
-    previousItem,
-    nextPerson,
-    previousPerson,
-  };
+  return { entries: availableEntries, currentEntry, currentItem, activeItems, nextItem, previousItem, nextPerson, previousPerson };
 }
