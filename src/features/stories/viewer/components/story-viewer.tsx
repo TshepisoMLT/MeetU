@@ -15,6 +15,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useIsFocused } from 'expo-router';
 
 import { currentUser } from '@/data/mock-data';
+import { useTheme } from '@/theme';
 import { unavailableStoryReplyGateway } from '../services/story-reply-service';
 import { useStoryInteractions } from '../hooks/use-story-interactions';
 import { useStoryPlayback } from '../hooks/use-story-playback';
@@ -25,7 +26,6 @@ import { StoryLikersSheet } from './story-likers-sheet';
 import { StoryMedia } from './story-media';
 import { StoryProgress } from './story-progress';
 import type { StoryViewerEntry } from '../types';
-import { useTheme } from '@/theme';
 
 type StoryViewerProps = {
   entries: StoryViewerEntry[];
