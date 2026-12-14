@@ -59,7 +59,7 @@ export function StoryReplyInput({ disabled = false, onSubmit }: StoryReplyInputP
           {isSubmitting ? <ActivityIndicator color={theme.colors.overlayText} /> : <Send size={dimensions.iconLg} color={theme.colors.overlayText} />}
         </Pressable>
       </View>
-      {error ? <Text accessibilityRole="alert" className="mt-1 px-3" style={{ color: '#FFFFFF', fontSize: typography.fontSize.caption }}>{error}</Text> : null}
+      {error ? <Text accessibilityRole="alert" className="mt-1 px-3" style={{ color: theme.colors.overlayText, fontSize: typography.fontSize.caption }}>{error}</Text> : null}
     </View>
   );
 }
