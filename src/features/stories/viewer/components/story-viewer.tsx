@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert,
   AppState,
@@ -47,14 +47,18 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
 
   const handleClose = useCallback(() => onClose(), [onClose]);
   const navigation = useStoryNavigation({ entries, initialSequenceId, onClose: handleClose });
+  const navigationRef = useRef(navigation);
+  useEffect(() => {
+    navigationRef.current = navigation;
+  }, [navigation]);
   const { currentEntry, currentItem, activeItems } = navigation;
   const currentIndex = currentItem ? activeItems.findIndex((item) => item.id === currentItem.id) : 0;
   const itemId = currentItem?.id ?? '';
 
   const handleNextItem = useCallback(() => {
     setIsPaused(false);
-    navigation.nextItem();
-  }, [navigation.nextItem]);
+    navigationRef.current.nextItem();
+  }, []);
 
   const playback = useStoryPlayback({
     itemId,
@@ -130,13 +134,13 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
     onPanResponderRelease: (_, gesture) => {
       if (gesture.dx <= -70) {
         setIsPaused(false);
-        navigation.nextPerson();
+        navigationRef.current.nextPerson();
       } else if (gesture.dx >= 70) {
         setIsPaused(false);
-        navigation.previousPerson();
+        navigationRef.current.previousPerson();
       }
     },
-  }), [navigation.nextPerson, navigation.previousPerson]);
+  }), []);
 
   useEffect(() => {
     const appSubscription = AppState.addEventListener('change', (state) => setIsAppActive(state === 'active'));
