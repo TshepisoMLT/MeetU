@@ -10,7 +10,7 @@ Story creation uses typed local drafts and local sequence persistence. The repos
 2. Camera opens an in-app Expo Camera route. Camera permission is requested from the explanation state; microphone permission is requested only when recording.
 3. Gallery requests media-library access and selects images/videos in picker order.
 4. Text Story creates a typed text item with a live preview.
-5. The editor supports item selection, ordering, removal, caption editing, and draggable text overlays.
+5. The editor supports item selection, ordering, removal, caption editing, and positionable text overlays.
 6. Save validates the draft and appends items to the current author's active local sequence. Each new item receives its own publication and 24-hour expiry timestamps; existing item timestamps are retained.
 7. The Stories Row reads the active local sequence and routes it to a lightweight sequence viewer.
 
@@ -22,6 +22,8 @@ Story creation uses typed local drafts and local sequence persistence. The repos
 - Story item lifetime: 24 hours.
 - Selected media is copied into MeetU's app document directory before the draft is saved, so draft and sequence references do not depend on temporary picker/camera cache files.
 - Media edits are metadata; source files are not destructively modified.
+
+Local sequence saves include a draft idempotency key so retrying after an interrupted local cleanup does not append the same draft twice.
 
 ## Backend work required before production
 
