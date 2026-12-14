@@ -45,8 +45,12 @@ function StoryItem({ item }: { item: StoryListItem }) {
         padding: 3, backgroundColor: theme.colors.surface,
       }}>
         {isAddStory ? (
-          <View className="h-full w-full items-center justify-center rounded-full" style={{ backgroundColor: theme.colors.surfaceElevated }}>
-            <Plus size={dimensions.iconXl} color={theme.colors.icon} />
+          <View className="h-full w-full">
+            <PostAvatar uri={currentUser.avatarUrl} name={currentUser.displayName} size={dimensions.avatarLg} />
+            <View className="absolute bottom-0 right-0 h-6 w-6 items-center justify-center rounded-full border-2"
+              style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.background }}>
+              <Plus size={13} color={theme.colors.textPrimary} />
+            </View>
           </View>
         ) : (
           <PostAvatar uri={story?.author.avatarUrl} name={story?.author.displayName ?? ''} size={dimensions.avatarLg} />

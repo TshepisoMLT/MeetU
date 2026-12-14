@@ -21,9 +21,9 @@ export function useStoryDraft() {
   }, []));
 
   const commit = useCallback(async (next: StoryDraft): Promise<boolean> => {
+    setDraft(next);
     try {
       await saveStoryDraft(next);
-      setDraft(next);
       setSaveError(null);
       return true;
     } catch {

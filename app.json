@@ -44,7 +44,9 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow MeetU to access photos and videos you choose for stories."
+          "photosPermission": "Allow MeetU to access photos and videos you choose for stories.",
+          "cameraPermission": "Allow MeetU to use your camera to create stories.",
+          "microphonePermission": "Allow MeetU to use your microphone when recording story videos."
         }
       ]
     ],
