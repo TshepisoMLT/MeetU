@@ -93,7 +93,11 @@ function VideoStory({
 
   useEffect(() => {
     // Keep mute state controlled by the viewer header.
-    if (player.muted !== isMuted) player.muted = isMuted;
+    if (player.muted !== isMuted) {
+      // expo-video exposes mute as an imperative player property.
+      // eslint-disable-next-line react-hooks/immutability
+      player.muted = isMuted;
+    }
   }, [isMuted, player]);
 
   const retry = async () => {
