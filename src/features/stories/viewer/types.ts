@@ -1,13 +1,8 @@
-import type { StoryAuthorPreview, StoryItem, StorySequence } from '../types';
+import type { StoryAuthorPreview } from '../types';
 
 export type StoryViewerEntry = {
-  sequence: StorySequence;
+  sequence: import('../../types').StorySequence;
   author: StoryAuthorPreview;
-};
-
-export type StoryViewerPosition = {
-  sequenceIndex: number;
-  itemIndex: number;
 };
 
 export type StoryLiker = Pick<StoryAuthorPreview, 'id' | 'username' | 'displayName' | 'avatarUrl'>;
