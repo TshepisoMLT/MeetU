@@ -11,7 +11,7 @@ import {
 import { Camera, Images, Type, X } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { dimensions, spacing, typography, useTheme } from '@/theme';
+import { dimensions, radius, spacing, typography, useTheme } from '@/theme';
 import type { StoryCreationAction } from '../types';
 
 type StoryCreationSheetProps = {
@@ -79,7 +79,7 @@ export function StoryCreationSheet({ visible, onDismiss, onSelect }: StoryCreati
 
   const panResponder = useMemo(
     () => PanResponder.create({
-      onMoveShouldSetPanResponder: (_, gesture) =>
+      onMoveShouldSetPanResponderCapture: (_, gesture) =>
         gesture.dy > 6 && Math.abs(gesture.dy) > Math.abs(gesture.dx),
       onPanResponderMove: (_, gesture) => {
         if (gesture.dy > 0) translateY.setValue(gesture.dy);
@@ -117,9 +117,11 @@ export function StoryCreationSheet({ visible, onDismiss, onSelect }: StoryCreati
       <Animated.View
         {...panResponder.panHandlers}
         accessibilityViewIsModal
-        className="overflow-hidden rounded-t-3xl px-5 pt-3"
+        className="overflow-hidden px-5 pt-3"
         style={{
           height: sheetHeight,
+          borderTopLeftRadius: radius.xl,
+          borderTopRightRadius: radius.xl,
           paddingBottom: Math.max(insets.bottom, spacing.three),
           backgroundColor: theme.colors.surface,
           transform: [{ translateY }],
