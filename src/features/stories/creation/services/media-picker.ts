@@ -19,6 +19,7 @@ export async function pickStoryMedia(): Promise<StoryMediaPickerResult> {
       allowsMultipleSelection: true,
       selectionLimit: STORY_CREATION_LIMITS.maxItems,
       orderedSelection: true,
+      shouldDownloadFromNetwork: true,
       allowsEditing: false,
       quality: 1,
     });
