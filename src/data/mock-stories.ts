@@ -4,7 +4,7 @@ import { getActiveStoryItems } from '@/features/stories/utils/story-ordering';
 import { currentUser, demoUsers } from './mock-data';
 
 const DAY = 24 * 60 * 60 * 1000;
-const now = Date.parse('2026-12-14T00:00:00.000Z');
+const now = Date.now();
 
 function imageItem(id: string, ageHours: number) {
   const publishedAt = new Date(now - ageHours * 60 * 60 * 1000).toISOString();
