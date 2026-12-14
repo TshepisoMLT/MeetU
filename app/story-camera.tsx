@@ -16,6 +16,7 @@ export default function StoryCameraScreen() {
   const shouldReturnToEditor = returnToEditor === 'true';
   const cameraRef = useRef<CameraView>(null);
   const discardRecording = useRef(false);
+  const isRecordingRef = useRef(false);
   const [cameraPermission, requestCameraPermission] = useCameraPermissions();
   const [microphonePermission, requestMicrophonePermission] = useMicrophonePermissions();
   const [facing, setFacing] = useState<CameraType>('back');
@@ -27,7 +28,7 @@ export default function StoryCameraScreen() {
 
   useEffect(() => () => {
     discardRecording.current = true;
-    cameraRef.current?.stopRecording();
+    if (isRecordingRef.current) cameraRef.current?.stopRecording();
   }, []);
 
   useEffect(() => {
@@ -37,6 +38,7 @@ export default function StoryCameraScreen() {
       if (!active && isRecording) {
         discardRecording.current = true;
         cameraRef.current?.stopRecording();
+        isRecordingRef.current = false;
         setIsRecording(false);
       }
     });
@@ -45,7 +47,8 @@ export default function StoryCameraScreen() {
 
   const close = () => {
     discardRecording.current = true;
-    if (isRecording) cameraRef.current?.stopRecording();
+    if (isRecordingRef.current) cameraRef.current?.stopRecording();
+    isRecordingRef.current = false;
     router.back();
   };
 
@@ -57,9 +60,10 @@ export default function StoryCameraScreen() {
   const takePhoto = async () => {
     const camera = cameraRef.current;
     if (!camera || !isReady || isRecording) return;
+    discardRecording.current = false;
     try {
       const photo = await camera.takePictureAsync({ quality: 0.9 });
-      if (!photo?.uri) throw new Error('Photo was not saved.');
+      if (!photo?.uri || discardRecording.current) return;
       const item: StoryDraftImageItem = {
         id: `camera-image-${Date.now()}`, type: 'image', uri: photo.uri,
         mimeType: 'image/jpeg', fileSize: null, caption: '', textOverlays: [],
@@ -76,6 +80,7 @@ export default function StoryCameraScreen() {
     if (!camera || !isReady) return;
     if (!isRecording) {
       const microphone = microphonePermission?.granted ? microphonePermission : await requestMicrophonePermission();
+      if (discardRecording.current) return;
       if (!microphone.granted) {
         Alert.alert('Microphone permission needed', 'Allow microphone access to record a story with sound.', [
           { text: 'Not now', style: 'cancel' },
@@ -85,6 +90,7 @@ export default function StoryCameraScreen() {
       }
       discardRecording.current = false;
       setRecordedSeconds(0);
+      isRecordingRef.current = true;
       setIsRecording(true);
       try {
         const result = await camera.recordAsync({
@@ -103,6 +109,7 @@ export default function StoryCameraScreen() {
       } catch (error) {
         if (!discardRecording.current) Alert.alert('Recording failed', error instanceof Error ? error.message : 'Your video could not be recorded.');
       } finally {
+        isRecordingRef.current = false;
         setIsRecording(false);
       }
     } else {

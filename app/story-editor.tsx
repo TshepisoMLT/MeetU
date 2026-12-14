@@ -64,7 +64,7 @@ export default function StoryEditorScreen() {
 
   const discard = () => Alert.alert('Close story creation?', 'Your current draft will be removed.', [
     { text: 'Keep editing', style: 'cancel' },
-    { text: 'Discard draft', style: 'destructive', onPress: async () => { await clearStoryDraft(true); router.replace('/'); } },
+    { text: 'Discard draft', style: 'destructive', onPress: async () => { await clearStoryDraft(true); router.back(); } },
   ]);
 
   const addMedia = () => router.push({ pathname: '/story-create', params: { returnToEditor: 'true' } });
@@ -130,7 +130,7 @@ export default function StoryEditorScreen() {
       await saveStorySequenceLocally(draft, currentUser.id);
       await clearStoryDraft();
       Alert.alert('Saved on this device', 'Your story sequence is saved locally for this development build. Account publishing will be enabled when MeetU backend storage and authentication are configured.', [
-        { text: 'OK', onPress: () => router.replace('/') },
+        { text: 'OK', onPress: () => router.back() },
       ]);
     } catch (error) {
       Alert.alert('Could not save story', error instanceof Error ? error.message : 'Please try again. Your draft has been kept.');
