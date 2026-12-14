@@ -10,7 +10,6 @@ import type { StoryCreationAction } from '@/features/stories/types';
 import { pauseVideoPlaybackIfNotVisible } from '@/features/feed/video-playback-registry';
 import { useHomeFeed } from '@/features/feed/use-home-feed';
 import type { FeedPost } from '@/features/feed/types';
-import { currentUser } from '@/data/mock-data';
 import { typography, useTheme } from '@/theme';
 
 function FeedSeparator() {
