@@ -127,20 +127,24 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
     }
   }, [currentEntry]);
 
+  const handleNextPerson = useCallback(() => {
+    setIsPaused(false);
+    navigationRef.current.nextPerson();
+  }, []);
+  const handlePreviousPerson = useCallback(() => {
+    setIsPaused(false);
+    navigationRef.current.previousPerson();
+  }, []);
+
   const panResponder = useMemo(() => PanResponder.create({
     onStartShouldSetPanResponder: () => false,
     onMoveShouldSetPanResponder: (_, gesture) =>
       Math.abs(gesture.dx) > 28 && Math.abs(gesture.dx) > Math.abs(gesture.dy) * 1.25,
     onPanResponderRelease: (_, gesture) => {
-      if (gesture.dx <= -70) {
-        setIsPaused(false);
-        navigationRef.current.nextPerson();
-      } else if (gesture.dx >= 70) {
-        setIsPaused(false);
-        navigationRef.current.previousPerson();
-      }
+      if (gesture.dx <= -70) handleNextPerson();
+      else if (gesture.dx >= 70) handlePreviousPerson();
     },
-  }), []);
+  }), [handleNextPerson, handlePreviousPerson]);
 
   useEffect(() => {
     const appSubscription = AppState.addEventListener('change', (state) => setIsAppActive(state === 'active'));
