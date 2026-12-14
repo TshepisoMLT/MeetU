@@ -1,8 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 
-import { currentUser } from '@/data/mock-data';
-import { demoUsers } from '@/data/mock-data';
+import { currentUser, demoUsers } from '@/data/mock-data';
 import {
   mockCurrentUserStorySequence,
   mockStories,
@@ -11,6 +10,7 @@ import {
 import { StoryViewer } from '@/features/stories/viewer/components/story-viewer';
 import { sortStoryPreviews } from '@/features/stories/utils/story-ordering';
 import type { StoryViewerEntry } from '@/features/stories/viewer/types';
+import type { StorySequence } from '@/features/stories/types';
 
 export default function StoryViewerRoute() {
   const params = useLocalSearchParams<{ sequenceId?: string | string[]; sequenceIds?: string | string[] }>();
@@ -23,9 +23,9 @@ export default function StoryViewerRoute() {
       ...((mockCurrentUserStorySequence.items.length > 0) ? [{ sequenceId: mockCurrentUserStorySequence.id, author: currentUser }] : []),
       ...sortStoryPreviews(mockStories).map((story) => ({ sequenceId: story.sequenceId, author: story.author })),
     ];
-    const sequenceMap = new Map([
+    const sequenceMap = new Map<string, StorySequence>([
       [mockCurrentUserStorySequence.id, mockCurrentUserStorySequence],
-      ...mockStorySequences.map((sequence) => [sequence.id, sequence] as const),
+      ...mockStorySequences.map((sequence): [string, StorySequence] => [sequence.id, sequence]),
     ]);
     const orderedIds = rawSequenceIds
       ? rawSequenceIds.split(',').filter(Boolean)
