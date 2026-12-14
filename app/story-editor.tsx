@@ -76,8 +76,9 @@ export default function StoryEditorScreen() {
   const selectedIndex = draft?.items.findIndex((item) => item.id === selected?.id) ?? -1;
 
   useEffect(() => {
-    setOverlayText(selected && selected.type !== 'text' ? selected.textOverlays[0]?.text ?? '' : '');
-  }, [selected?.id]);
+    const activeItem = draft?.items.find((item) => item.id === selectedId) ?? draft?.items[0] ?? null;
+    setOverlayText(activeItem && activeItem.type !== 'text' ? activeItem.textOverlays[0]?.text ?? '' : '');
+  }, [draft, selectedId]);
 
   const discard = () => Alert.alert('Close story creation?', 'Your current draft will be removed.', [
     { text: 'Keep editing', style: 'cancel' },
