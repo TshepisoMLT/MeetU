@@ -57,7 +57,7 @@ export default function StoryViewerScreen() {
   return (
     <View className="flex-1 items-center justify-center" style={{ backgroundColor: theme.colors.textPrimary }}>
       <View className="absolute left-4 right-4 top-14 z-10 flex-row gap-1">
-        {sequence.items.map((entry, entryIndex) => <View key={entry.id} className="h-1 flex-1 rounded-full" style={{ backgroundColor: entryIndex <= index ? theme.colors.surface : theme.colors.secondary }} />)}
+        {sequence.items.map((entry, entryIndex) => <View key={entry.id} className="h-1 flex-1 rounded-full" style={{ backgroundColor: entryIndex <= index ? theme.colors.surface : theme.colors.textSecondary }} />)}
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel="Close story" onPress={() => router.back()} className="absolute left-4 top-20 z-10 h-11 w-11 items-center justify-center"><ArrowLeft color={theme.colors.surface} size={22} /></Pressable>
       <StoryItemContent item={item} />
