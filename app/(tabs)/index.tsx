@@ -4,6 +4,7 @@ import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, Text, Vi
 import { HomeHeader } from '@/components/navigation/home-header';
 import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/components/post';
 import { mockCurrentUserStoryPreview, mockStories } from '@/data/mock-stories';
+import { currentUser } from '@/data/mock-data';
 import { StoryCreationSheet } from '@/features/stories/creation/story-creation-sheet';
 import { StoriesSection } from '@/features/stories/components/stories-section';
 import type { StoryCreationAction } from '@/features/stories/types';
