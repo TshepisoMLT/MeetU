@@ -16,6 +16,11 @@ const colors: ThemeColors = {
   input: palette.gray50,
   navigation: palette.white,
   scrim: 'rgba(0, 0, 0, 0.58)',
+  overlayText: palette.white,
+  overlayTextMuted: 'rgba(255, 255, 255, 0.78)',
+  overlaySurface: 'rgba(255, 255, 255, 0.16)',
+  overlayBorder: 'rgba(255, 255, 255, 0.38)',
+  overlayTrack: 'rgba(255, 255, 255, 0.38)',
   storyUnseenRing: palette.gray950,
 };
 

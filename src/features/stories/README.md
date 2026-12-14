@@ -23,3 +23,7 @@ Add Story is always first. Your Story is shown separately when the current user'
 The current app does not contain dedicated camera capture, device media picker, Text Story editor or Story Viewer routes. The sheet therefore exposes the typed action callback; the Home integration reports those destinations as not yet available rather than routing to unrelated screens. Implement the destination screens separately and connect them through `StoryCreationAction`.
 
 No backend persistence, media processing, upload or viewer lifecycle is implemented.
+
+## Viewer
+
+The immersive Story Viewer is a separate Expo Router screen at `app/story-viewer.tsx`. It receives the row's ordered sequence IDs and uses the shared expiry utility to exclude unavailable items. Playback and navigation details, including service boundaries and current limitations, are documented in [viewer/README.md](./viewer/README.md).

@@ -21,6 +21,11 @@ export type ThemeColors = {
   input: string;
   navigation: string;
   scrim: string;
+  overlayText: string;
+  overlayTextMuted: string;
+  overlaySurface: string;
+  overlayBorder: string;
+  overlayTrack: string;
   storyUnseenRing: string;
 };
 

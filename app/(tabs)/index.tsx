@@ -1,9 +1,11 @@
 import { useCallback, useMemo, useState } from 'react';
+import { useRouter } from 'expo-router';
 import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, Text, View, type FlatListProps } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
 import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/components/post';
 import { mockCurrentUserStoryPreview, mockStories } from '@/data/mock-stories';
+import { sortStoryPreviews } from '@/features/stories/utils/story-ordering';
 import { currentUser } from '@/data/mock-data';
 import { StoryCreationSheet } from '@/features/stories/creation/story-creation-sheet';
 import { StoriesSection } from '@/features/stories/components/stories-section';
@@ -24,6 +26,7 @@ const creationActionLabels: Record<StoryCreationAction, string> = {
 };
 
 export default function HomeScreen() {
+  const router = useRouter();
   const { theme } = useTheme();
   const [isStoryCreationVisible, setIsStoryCreationVisible] = useState(false);
   const {
@@ -62,6 +65,19 @@ export default function HomeScreen() {
   );
 
   const openStoryCreation = useCallback(() => setIsStoryCreationVisible(true), []);
+  const storySequenceIds = useMemo(
+    () => [
+      ...(mockCurrentUserStoryPreview.activeItemCount > 0 ? [mockCurrentUserStoryPreview.sequenceId] : []),
+      ...sortStoryPreviews(mockStories).map((story) => story.sequenceId),
+    ],
+    [],
+  );
+  const openStoryViewer = useCallback((sequenceId: string) => {
+    router.push({
+      pathname: '/story-viewer',
+      params: { sequenceId, sequenceIds: storySequenceIds.join(',') },
+    });
+  }, [router, storySequenceIds]);
   const handleStoryCreationDismiss = useCallback(() => setIsStoryCreationVisible(false), []);
   const handleStoryCreationSelect = useCallback((action: StoryCreationAction) => {
     Alert.alert(
@@ -77,9 +93,11 @@ export default function HomeScreen() {
         ownStory={mockCurrentUserStoryPreview.activeItemCount > 0 ? mockCurrentUserStoryPreview : undefined}
         stories={mockStories}
         onAddStory={openStoryCreation}
+        onOpenOwnStory={() => openStoryViewer(mockCurrentUserStoryPreview.sequenceId)}
+        onOpenStory={(story) => openStoryViewer(story.sequenceId)}
       />
     ),
-    [openStoryCreation],
+    [openStoryCreation, openStoryViewer],
   );
 
   const emptyState = useMemo(() => {
