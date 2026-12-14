@@ -1,14 +1,14 @@
-import { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { MoreHorizontal, Pause, Play, Volume2, VolumeX, X } from 'lucide-react-native';
 
 import { PostAvatar } from '@/components/post/post-avatar';
-import { dimensions, typography, useTheme } from '@/theme';
+import { dimensions, typography } from '@/theme';
 import type { StoryViewerEntry } from '../types';
 
 type StoryHeaderProps = {
   entry: StoryViewerEntry;
   publishedAt: string;
+  isOwner: boolean;
   isPaused: boolean;
   isVideo: boolean;
   isMuted: boolean;
@@ -31,6 +31,7 @@ function formatPublishedTime(value: string) {
 export function StoryHeader({
   entry,
   publishedAt,
+  isOwner,
   isPaused,
   isVideo,
   isMuted,
@@ -38,12 +39,7 @@ export function StoryHeader({
   onToggleMute,
   onClose,
 }: StoryHeaderProps) {
-  const { theme } = useTheme();
-  const [showMenu, setShowMenu] = useState(false);
-  const isOwner = entry.sequence.userId === 'current-user';
-
   const showUnavailableMenu = () => {
-    setShowMenu(false);
     Alert.alert(
       'Story options unavailable',
       isOwner
@@ -80,21 +76,12 @@ export function StoryHeader({
           {isMuted ? <VolumeX size={dimensions.iconLg} color="#FFFFFF" /> : <Volume2 size={dimensions.iconLg} color="#FFFFFF" />}
         </Pressable>
       ) : null}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Story options"
-        className="h-11 w-10 items-center justify-center"
-        onPress={showUnavailableMenu}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Story options" className="h-11 w-10 items-center justify-center" onPress={showUnavailableMenu}>
         <MoreHorizontal size={dimensions.iconLg} color="#FFFFFF" />
       </Pressable>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Close story viewer"
-        className="h-11 w-10 items-center justify-center"
-        onPress={onClose}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Close story viewer" className="h-11 w-10 items-center justify-center" onPress={onClose}>
         <X size={dimensions.iconLg} color="#FFFFFF" />
       </Pressable>
-      {showMenu ? null : null}
     </View>
   );
 }
