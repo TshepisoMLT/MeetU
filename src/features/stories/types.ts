@@ -41,8 +41,3 @@ export type StoryPreview = {
 };
 
 export type StoryCreationAction = 'camera' | 'gallery' | 'text';
-
-export type StoryCreationDestination =
-  | { action: 'camera'; pathname: '/story/create/camera' }
-  | { action: 'gallery'; pathname: '/story/create/gallery' }
-  | { action: 'text'; pathname: '/story/create/text' };
