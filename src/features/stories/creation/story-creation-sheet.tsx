@@ -24,7 +24,7 @@ const ACTIONS = [
   { id: 'camera', title: 'Camera', description: 'Capture a photo or video', Icon: Camera },
   { id: 'gallery', title: 'Gallery', description: 'Choose photos or videos from your device', Icon: Images },
   { id: 'text', title: 'Text Story', description: 'Create a story using text', Icon: Type },
-] as const satisfies ReadonlyArray<{
+] as const satisfies readonly {
   id: StoryCreationAction;
   title: string;
   description: string;
