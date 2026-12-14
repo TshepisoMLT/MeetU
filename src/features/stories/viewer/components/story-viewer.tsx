@@ -155,7 +155,7 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
             <Pressable accessibilityRole="button" accessibilityLabel="Next story item" className="flex-1" onPress={handleNextItem} />
           </View>
 
-          <View pointerEvents="box-none" className="absolute inset-x-0 top-0">
+          <View pointerEvents="box-none" className="absolute inset-x-0 top-0" style={{ backgroundColor: 'rgba(0,0,0,0.34)' }}>
             <View className="px-3 pt-2">
               <StoryProgress itemIds={activeItems.map((item) => item.id)} currentIndex={position.itemIndex} progress={progress} />
             </View>
@@ -172,7 +172,7 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
             />
           </View>
 
-          <View pointerEvents="box-none" className="absolute inset-x-0 bottom-0">
+          <View pointerEvents="box-none" className="absolute inset-x-0 bottom-0" style={{ backgroundColor: 'rgba(0,0,0,0.34)' }}>
             <StoryControls
               liked={interactions.liked}
               likeCount={interactions.likeCount}
