@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Animated,
   BackHandler,
@@ -29,7 +29,7 @@ const ACTIONS = [
   title: string;
   description: string;
   Icon: typeof Camera;
-}>;
+}[];
 
 export function StoryCreationSheet({ visible, onDismiss, onSelect }: StoryCreationSheetProps) {
   const { theme } = useTheme();
@@ -37,11 +37,11 @@ export function StoryCreationSheet({ visible, onDismiss, onSelect }: StoryCreati
   const { height } = useWindowDimensions();
   const sheetHeight = Math.min(height * 0.54, 420);
   const [translateY] = useState(() => new Animated.Value(sheetHeight));
-  const isClosing = useRef(false);
+  const [isClosing, setIsClosing] = useState(false);
 
   const animateClose = useCallback((afterClose?: () => void) => {
-    if (isClosing.current) return;
-    isClosing.current = true;
+    if (isClosing) return;
+    setIsClosing(true);
     Animated.timing(translateY, {
       toValue: sheetHeight,
       duration: 180,
@@ -51,13 +51,13 @@ export function StoryCreationSheet({ visible, onDismiss, onSelect }: StoryCreati
         onDismiss();
         afterClose?.();
       }
-      isClosing.current = false;
+      setIsClosing(false);
     });
-  }, [onDismiss, sheetHeight, translateY]);
+  }, [isClosing, onDismiss, sheetHeight, translateY]);
 
   useEffect(() => {
     if (!visible) return;
-    isClosing.current = false;
+    setIsClosing(false);
     translateY.setValue(sheetHeight);
     Animated.spring(translateY, {
       toValue: 0,
