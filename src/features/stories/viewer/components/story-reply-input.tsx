@@ -47,7 +47,7 @@ export function StoryReplyInput({ disabled = false, onSubmit }: StoryReplyInputP
           onSubmitEditing={submit}
           accessibilityLabel="Reply to this story"
           className="min-h-11 flex-1 py-2"
-          style={{ color: '#FFFFFF', fontFamily: typography.fontFamily.regular, fontSize: typography.fontSize.body }}
+          style={{ color: theme.colors.overlayText, fontFamily: typography.fontFamily.regular, fontSize: typography.fontSize.body }}
         />
         <Pressable
           accessibilityRole="button"
