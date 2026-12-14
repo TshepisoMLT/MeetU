@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Alert,
   AppState,
@@ -47,18 +47,14 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
 
   const handleClose = useCallback(() => onClose(), [onClose]);
   const navigation = useStoryNavigation({ entries, initialSequenceId, onClose: handleClose });
-  const navigationRef = useRef(navigation);
-  useEffect(() => {
-    navigationRef.current = navigation;
-  }, [navigation]);
   const { currentEntry, currentItem, activeItems } = navigation;
   const currentIndex = currentItem ? activeItems.findIndex((item) => item.id === currentItem.id) : 0;
   const itemId = currentItem?.id ?? '';
 
   const handleNextItem = useCallback(() => {
     setIsPaused(false);
-    navigationRef.current.nextItem();
-  }, []);
+    navigation.nextItem();
+  }, [navigation.nextItem]);
 
   const playback = useStoryPlayback({
     itemId,
@@ -129,12 +125,12 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
 
   const handleNextPerson = useCallback(() => {
     setIsPaused(false);
-    navigationRef.current.nextPerson();
-  }, []);
+    navigation.nextPerson();
+  }, [navigation.nextPerson]);
   const handlePreviousPerson = useCallback(() => {
     setIsPaused(false);
-    navigationRef.current.previousPerson();
-  }, []);
+    navigation.previousPerson();
+  }, [navigation.previousPerson]);
 
   const panResponder = useMemo(() => PanResponder.create({
     onStartShouldSetPanResponder: () => false,
