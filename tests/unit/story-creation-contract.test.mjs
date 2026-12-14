@@ -56,6 +56,12 @@ test('selected media is copied to app-owned document storage before draft persis
   assert.match(draftStorage, /persistStoryMedia\(/);
 });
 
+test('story viewer advances on tap and changes authors on horizontal swipe', async () => {
+  const source = await read('../../app/story-viewer.tsx');
+  assert.match(source, /goItem\(index \+ 1\)/);
+  assert.match(source, /goPerson\(deltaX < 0 \? 1 : -1\)/);
+});
+
 test('local save validates the draft before persisting a sequence', async () => {
   const source = await read('../../src/features/stories/creation/services/story-publishing.ts');
   assert.match(source, /validateStoryDraft\(draft\.items, true\)/);
