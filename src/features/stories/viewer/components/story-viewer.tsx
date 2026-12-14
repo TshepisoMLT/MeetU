@@ -17,6 +17,8 @@ import { useIsFocused } from 'expo-router';
 import { currentUser } from '@/data/mock-data';
 import { useTheme } from '@/theme';
 import { unavailableStoryReplyGateway } from '../services/story-reply-service';
+import { unavailableStoryShareGateway } from '../services/story-share-service';
+import { unavailableStoryModerationGateway } from '../services/story-moderation-service';
 import { useStoryInteractions } from '../hooks/use-story-interactions';
 import { useStoryPlayback } from '../hooks/use-story-playback';
 import { useStoryNavigation } from '../hooks/use-story-navigation';
@@ -90,9 +92,36 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
     });
   }, [currentEntry, currentItem]);
 
-  const handleShare = useCallback(() => {
-    Alert.alert('Story sharing unavailable', 'This app does not yet provide a story link or a privacy-aware sharing destination.');
-  }, []);
+  const handleShare = useCallback(async () => {
+    if (!currentEntry || !currentItem) return;
+    try {
+      await unavailableStoryShareGateway.shareStory({ sequenceId: currentEntry.sequence.id, storyItemId: currentItem.id });
+    } catch (cause) {
+      Alert.alert('Sharing unavailable', cause instanceof Error ? cause.message : 'This story could not be shared.');
+    }
+  }, [currentEntry, currentItem]);
+
+  const handleReportStory = useCallback(async () => {
+    if (!currentEntry || !currentItem) return;
+    try {
+      await unavailableStoryModerationGateway.reportStory({
+        sequenceId: currentEntry.sequence.id,
+        storyItemId: currentItem.id,
+        authorId: currentEntry.sequence.userId,
+      });
+    } catch (cause) {
+      Alert.alert('Reporting unavailable', cause instanceof Error ? cause.message : 'This story could not be reported.');
+    }
+  }, [currentEntry, currentItem]);
+
+  const handleMuteAuthor = useCallback(async () => {
+    if (!currentEntry) return;
+    try {
+      await unavailableStoryModerationGateway.muteAuthor(currentEntry.sequence.userId);
+    } catch (cause) {
+      Alert.alert('Muting unavailable', cause instanceof Error ? cause.message : 'This user could not be muted.');
+    }
+  }, [currentEntry]);
 
   const panResponder = useMemo(() => PanResponder.create({
     onStartShouldSetPanResponder: () => false,
@@ -171,6 +200,8 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
               isMuted={isMuted}
               onTogglePause={togglePause}
               onToggleMute={toggleMute}
+              onReportStory={handleReportStory}
+              onMuteAuthor={handleMuteAuthor}
               onClose={onClose}
             />
           </View>
