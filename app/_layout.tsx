@@ -36,7 +36,17 @@ function ThemedApp() {
 
   return (
     <NavigationThemeProvider value={toNavigationTheme(theme)}>
-      <Stack screenOptions={{ headerShown: false }} />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen
+          name="story-viewer"
+          options={{
+            headerShown: false,
+            presentation: 'fullScreenModal',
+            animation: 'fade',
+            gestureEnabled: false,
+          }}
+        />
+      </Stack>
       <StatusBar style={theme.mode === 'light' ? 'dark' : 'light'} />
     </NavigationThemeProvider>
   );
