@@ -126,7 +126,7 @@ export default function StoryCameraScreen() {
             ]);
           }
         }} className="mt-6 min-h-12 items-center justify-center rounded-full px-7" style={{ backgroundColor: theme.colors.textPrimary }}>
-          <Text style={{ color: theme.colors.surface, fontFamily: typography.fontFamily.semiBold }}>Allow camera access</Text>
+          <Text style={{ color: theme.colors.surface, fontFamily: typography.fontFamily.semibold }}>Allow camera access</Text>
         </Pressable>
         <Pressable accessibilityRole="button" onPress={close} className="mt-3 min-h-11 justify-center px-5"><Text style={{ color: theme.colors.textSecondary }}>Close</Text></Pressable>
       </View>
@@ -134,29 +134,29 @@ export default function StoryCameraScreen() {
   }
 
   return (
-    <View className="flex-1 bg-black">
+    <View className="flex-1" style={{ backgroundColor: theme.colors.textPrimary }}>
       <CameraView ref={cameraRef} className="flex-1" active={appActive} facing={facing} mirror={facing === 'front'}
         mode={captureMode} onCameraReady={() => setIsReady(true)}
         onMountError={() => Alert.alert('Camera unavailable', 'The camera could not be started on this device.')}
         onRecordingProgress={(event) => setRecordedSeconds(Math.floor(event.duration))} />
       <View className="absolute left-0 right-0 top-0 flex-row items-center justify-between px-5 pt-14">
-        <Pressable accessibilityRole="button" accessibilityLabel="Close camera" onPress={close} className="h-11 w-11 items-center justify-center rounded-full bg-black/40"><ArrowLeft color="white" size={22} /></Pressable>
-        <Text className="text-white" style={{ fontFamily: typography.fontFamily.medium }}>{isRecording ? `Recording · ${recordedSeconds}s / 60s` : 'Story camera'}</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel="Switch camera" disabled={isRecording} onPress={() => setFacing((current) => current === 'back' ? 'front' : 'back')} className="h-11 w-11 items-center justify-center rounded-full bg-black/40"><FlipHorizontal color="white" size={22} /></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close camera" onPress={close} className="h-11 w-11 items-center justify-center rounded-full" style={{ backgroundColor: theme.colors.scrim }}><ArrowLeft color={theme.colors.surface} size={22} /></Pressable>
+        <Text style={{ color: theme.colors.surface, fontFamily: typography.fontFamily.medium }}>{isRecording ? `Recording · ${recordedSeconds}s / 60s` : 'Story camera'}</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="Switch camera" disabled={isRecording} onPress={() => setFacing((current) => current === 'back' ? 'front' : 'back')} className="h-11 w-11 items-center justify-center rounded-full" style={{ backgroundColor: theme.colors.scrim }}><FlipHorizontal color={theme.colors.surface} size={22} /></Pressable>
       </View>
       <View className="absolute bottom-0 left-0 right-0 items-center gap-5 pb-12">
         <View className="flex-row gap-3">
           {(['picture', 'video'] as const).map((mode) => (
             <Pressable key={mode} accessibilityRole="button" accessibilityState={{ selected: captureMode === mode }} disabled={isRecording}
-              onPress={() => setCaptureMode(mode)} className="rounded-full px-5 py-2" style={{ backgroundColor: captureMode === mode ? '#FFFFFF' : '#333333' }}>
-              <Text style={{ color: captureMode === mode ? '#171717' : '#FFFFFF', fontFamily: typography.fontFamily.medium }}>{mode === 'picture' ? 'Photo' : 'Video'}</Text>
+              onPress={() => setCaptureMode(mode)} className="rounded-full px-5 py-2" style={{ backgroundColor: captureMode === mode ? theme.colors.surface : theme.colors.surfaceElevated }}>
+              <Text style={{ color: captureMode === mode ? theme.colors.textPrimary : theme.colors.surface, fontFamily: typography.fontFamily.medium }}>{mode === 'picture' ? 'Photo' : 'Video'}</Text>
             </Pressable>
           ))}
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel={captureMode === 'picture' ? 'Take photo' : isRecording ? 'Stop video recording' : 'Start video recording'}
           disabled={!isReady} onPress={captureMode === 'picture' ? takePhoto : recordVideo}
-          className="h-16 w-16 items-center justify-center rounded-full border-4 border-white">
-          {captureMode === 'picture' ? <Circle size={42} color="white" fill="white" /> : isRecording ? <View className="h-6 w-6 rounded-sm bg-white" /> : <Video size={28} color="white" />}
+          className="h-16 w-16 items-center justify-center rounded-full border-4" style={{ borderColor: theme.colors.surface }}>
+          {captureMode === 'picture' ? <Circle size={42} color={theme.colors.surface} fill={theme.colors.surface} /> : isRecording ? <View className="h-6 w-6 rounded-sm" style={{ backgroundColor: theme.colors.surface }} /> : <Video size={28} color={theme.colors.surface} />}
         </Pressable>
       </View>
     </View>

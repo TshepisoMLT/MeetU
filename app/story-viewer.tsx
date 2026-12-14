@@ -15,11 +15,12 @@ function StoryVideo({ uri }: { uri: string }) {
 }
 
 function StoryItemContent({ item }: { item: StoryItem }) {
+  const { theme } = useTheme();
   if (item.type === 'image') return <Image source={{ uri: item.mediaUri }} contentFit="contain" className="h-full w-full" />;
   if (item.type === 'video') return <StoryVideo uri={item.mediaUri} />;
   return (
-    <View className="h-full w-full items-center justify-center px-8" style={{ backgroundColor: '#FFFFFF' }}>
-      <Text className="text-3xl" style={{ color: '#303030', textAlign: item.alignment, fontFamily: typography.fontFamily[item.textStyle] }}>{item.text}</Text>
+    <View className="h-full w-full items-center justify-center px-8" style={{ backgroundColor: theme.colors.surface }}>
+      <Text className="text-3xl" style={{ color: theme.colors.textPrimary, textAlign: item.alignment, fontFamily: typography.fontFamily[item.textStyle] }}>{item.text}</Text>
     </View>
   );
 }
@@ -54,21 +55,21 @@ export default function StoryViewerScreen() {
   }
 
   return (
-    <View className="flex-1 items-center justify-center" style={{ backgroundColor: '#171717' }}>
+    <View className="flex-1 items-center justify-center" style={{ backgroundColor: theme.colors.textPrimary }}>
       <View className="absolute left-4 right-4 top-14 z-10 flex-row gap-1">
-        {sequence.items.map((entry, entryIndex) => <View key={entry.id} className="h-1 flex-1 rounded-full" style={{ backgroundColor: entryIndex <= index ? '#FFFFFF' : '#777777' }} />)}
+        {sequence.items.map((entry, entryIndex) => <View key={entry.id} className="h-1 flex-1 rounded-full" style={{ backgroundColor: entryIndex <= index ? theme.colors.surface : theme.colors.secondary }} />)}
       </View>
-      <Pressable accessibilityRole="button" accessibilityLabel="Close story" onPress={() => router.back()} className="absolute left-4 top-20 z-10 h-11 w-11 items-center justify-center"><ArrowLeft color="#FFFFFF" size={22} /></Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel="Close story" onPress={() => router.back()} className="absolute left-4 top-20 z-10 h-11 w-11 items-center justify-center"><ArrowLeft color={theme.colors.surface} size={22} /></Pressable>
       <StoryItemContent item={item} />
       {item.type !== 'text' ? item.textOverlays?.map((overlay) => (
         <View key={overlay.id} className="absolute" style={{ left: `${overlay.x}%`, top: `${overlay.y}%`, maxWidth: '85%' }}>
-          <Text style={{ color: overlay.color === 'light' ? theme.colors.surface : theme.colors.textPrimary, textAlign: overlay.alignment, fontFamily: typography.fontFamily[overlay.style], textShadowColor: '#000000', textShadowRadius: 5 }}>{overlay.text}</Text>
+          <Text style={{ color: overlay.color === 'light' ? theme.colors.surface : theme.colors.textPrimary, textAlign: overlay.alignment, fontFamily: typography.fontFamily[overlay.style], textShadowColor: theme.colors.scrim, textShadowRadius: 5 }}>{overlay.text}</Text>
         </View>
       )) : null}
       <View className="absolute bottom-8 left-5 right-5 flex-row justify-between">
-        <Pressable accessibilityRole="button" accessibilityLabel="Previous story item" disabled={index === 0} onPress={() => go(index - 1)} className="h-12 w-12 items-center justify-center rounded-full bg-white/20"><ChevronLeft color="#FFFFFF" size={24} /></Pressable>
-        <Text className="self-center text-white" style={{ fontFamily: typography.fontFamily.medium }}>{index + 1} / {sequence.items.length}</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel="Next story item" disabled={index === sequence.items.length - 1} onPress={() => go(index + 1)} className="h-12 w-12 items-center justify-center rounded-full bg-white/20"><ChevronRight color="#FFFFFF" size={24} /></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel="Previous story item" disabled={index === 0} onPress={() => go(index - 1)} className="h-12 w-12 items-center justify-center rounded-full" style={{ backgroundColor: theme.colors.scrim }}><ChevronLeft color={theme.colors.surface} size={24} /></Pressable>
+        <Text className="self-center" style={{ color: theme.colors.surface, fontFamily: typography.fontFamily.medium }}>{index + 1} / {sequence.items.length}</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="Next story item" disabled={index === sequence.items.length - 1} onPress={() => go(index + 1)} className="h-12 w-12 items-center justify-center rounded-full bg-white/20"><ChevronRight color={theme.colors.surface} size={24} /></Pressable>
       </View>
     </View>
   );

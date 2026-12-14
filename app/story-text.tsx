@@ -55,9 +55,9 @@ export default function StoryTextScreen() {
     <View className="flex-1 px-5 pb-8 pt-14" style={{ backgroundColor: theme.colors.background }}>
       <View className="mb-5 flex-row items-center justify-between">
         <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={() => router.back()} className="h-11 w-11 items-center justify-center"><ArrowLeft color={theme.colors.textPrimary} size={22} /></Pressable>
-        <Text style={{ color: theme.colors.textPrimary, fontFamily: typography.fontFamily.semiBold }}>Text Story</Text>
+        <Text style={{ color: theme.colors.textPrimary, fontFamily: typography.fontFamily.semibold }}>Text Story</Text>
         <Pressable accessibilityRole="button" onPress={continueToEditor} className="min-h-11 justify-center rounded-full px-4" style={{ backgroundColor: theme.colors.textPrimary }}>
-          <Text style={{ color: theme.colors.surface, fontFamily: typography.fontFamily.semiBold }}>Next</Text>
+          <Text style={{ color: theme.colors.surface, fontFamily: typography.fontFamily.semibold }}>Next</Text>
         </Pressable>
       </View>
       <View className="min-h-[280px] flex-1 items-center justify-center rounded-3xl p-6" style={{ backgroundColor: theme.colors.surface }}>

@@ -16,7 +16,7 @@ function EntryOption({ label, description, icon: Icon, onPress }: {
       style={({ pressed }) => ({ backgroundColor: pressed ? theme.colors.surfaceElevated : theme.colors.surface })}>
       <View className="h-11 w-11 items-center justify-center rounded-full" style={{ backgroundColor: theme.colors.background }}><Icon size={22} color={theme.colors.textPrimary} /></View>
       <View className="flex-1">
-        <Text style={{ color: theme.colors.textPrimary, fontFamily: typography.fontFamily.semiBold }}>{label}</Text>
+        <Text style={{ color: theme.colors.textPrimary, fontFamily: typography.fontFamily.semibold }}>{label}</Text>
         <Text style={{ color: theme.colors.textSecondary, fontFamily: typography.fontFamily.regular, fontSize: typography.fontSize.caption }}>{description}</Text>
       </View>
     </Pressable>

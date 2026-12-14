@@ -19,6 +19,7 @@ function StoryVideoPreview({ uri }: { uri: string }) {
 }
 
 function DraggableTextOverlay({ overlay, onMove }: { overlay: StoryTextOverlay; onMove: (x: number, y: number) => void }) {
+  const { theme } = useTheme();
   const [position, setPosition] = useState({ x: overlay.x, y: overlay.y });
   const positionRef = useRef(position);
   const startRef = useRef(position);
@@ -44,9 +45,9 @@ function DraggableTextOverlay({ overlay, onMove }: { overlay: StoryTextOverlay; 
   }), [onMove]);
 
   return (
-    <View {...responder.panHandlers} className="absolute rounded-lg border border-dashed border-white/70 px-2 py-1"
-      style={{ left: `${position.x}%`, top: `${position.y}%`, maxWidth: '85%' }}>
-      <Text style={{ color: overlay.color === 'light' ? theme.colors.surface : theme.colors.textPrimary, textAlign: overlay.alignment, fontFamily: typography.fontFamily[overlay.style], textShadowColor: '#000000', textShadowRadius: 5 }}>{overlay.text}</Text>
+    <View {...responder.panHandlers} className="absolute rounded-lg border border-dashed px-2 py-1"
+      style={{ left: `${position.x}%`, top: `${position.y}%`, maxWidth: '85%', borderColor: theme.colors.surface }}>
+      <Text style={{ color: overlay.color === 'light' ? theme.colors.surface : theme.colors.textPrimary, textAlign: overlay.alignment, fontFamily: typography.fontFamily[overlay.style], textShadowColor: theme.colors.scrim, textShadowRadius: 5 }}>{overlay.text}</Text>
     </View>
   );
 }
@@ -134,8 +135,8 @@ export default function StoryEditorScreen() {
   if (!draft || draft.items.length === 0) {
     return (
       <View className="flex-1 items-center justify-center px-6" style={{ backgroundColor: theme.colors.background }}>
-        <Text style={{ color: theme.colors.textPrimary, fontFamily: typography.fontFamily.semiBold }}>Your story is empty</Text>
-        <Pressable onPress={() => router.replace('/story-create')} className="mt-4 min-h-11 justify-center"><Text style={{ color: theme.colors.textSecondary }}>Choose media</Text></Pressable>
+        <Text style={{ color: theme.colors.textPrimary, fontFamily: typography.fontFamily.semibold }}>Your story is empty</Text>
+        <Pressable onPress={() => router.push({ pathname: '/story-create', params: { returnToEditor: 'true' } })} className="mt-4 min-h-11 justify-center"><Text style={{ color: theme.colors.textSecondary }}>Choose media</Text></Pressable>
       </View>
     );
   }
@@ -144,9 +145,9 @@ export default function StoryEditorScreen() {
     <View className="flex-1 px-4 pb-6 pt-14" style={{ backgroundColor: theme.colors.background }}>
       <View className="mb-4 flex-row items-center justify-between">
         <Pressable accessibilityRole="button" accessibilityLabel="Close story editor" onPress={discard} className="h-11 w-11 items-center justify-center"><ArrowLeft color={theme.colors.textPrimary} size={22} /></Pressable>
-        <Text style={{ color: theme.colors.textPrimary, fontFamily: typography.fontFamily.semiBold }}>Edit Story</Text>
+        <Text style={{ color: theme.colors.textPrimary, fontFamily: typography.fontFamily.semibold }}>Edit Story</Text>
         <Pressable accessibilityRole="button" disabled={isPublishing} onPress={publish} className="min-h-11 justify-center rounded-full px-4" style={{ backgroundColor: theme.colors.textPrimary, opacity: isPublishing ? 0.5 : 1 }}>
-          <Text style={{ color: theme.colors.surface, fontFamily: typography.fontFamily.semiBold }}>{isPublishing ? 'Saving…' : 'Save'}</Text>
+          <Text style={{ color: theme.colors.surface, fontFamily: typography.fontFamily.semibold }}>{isPublishing ? 'Saving…' : 'Save'}</Text>
         </Pressable>
       </View>
       {saveError ? <Text accessibilityRole="alert" className="mb-2" style={{ color: theme.colors.textSecondary }}>{saveError}</Text> : null}
