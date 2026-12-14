@@ -1,7 +1,7 @@
-import type { StoryAuthorPreview } from '../types';
+import type { StoryAuthorPreview, StorySequence } from '../types';
 
 export type StoryViewerEntry = {
-  sequence: import('../../types').StorySequence;
+  sequence: StorySequence;
   author: StoryAuthorPreview;
 };
 
