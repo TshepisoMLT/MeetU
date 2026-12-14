@@ -32,7 +32,7 @@ export function StoryReplyInput({ disabled = false, onSubmit }: StoryReplyInputP
 
   return (
     <View className="flex-1">
-      <View className="min-h-12 flex-row items-center rounded-full px-4" style={{ backgroundColor: 'rgba(255,255,255,0.16)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.38)' }}>
+      <View className="min-h-12 flex-row items-center rounded-full px-4" style={{ backgroundColor: theme.colors.overlaySurface, borderWidth: 1, borderColor: theme.colors.overlayBorder }}>
         <TextInput
           value={value}
           onChangeText={(next) => {
