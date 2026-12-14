@@ -23,8 +23,8 @@ The repository currently has no authenticated identity provider, messaging imple
 
 - Likes use an in-memory development store keyed by story item ID and user ID. They are not persisted or shared across devices. The likers sheet is only shown for the current user's sequence. Production must enforce owner authorization in the backend, not in this client gate.
 - Replies pass a typed payload containing recipient, sequence and item IDs to `StoryReplyGateway`. The current adapter intentionally rejects because there is no DM flow to reuse; no messages are created and no message-request/privacy rules are bypassed.
-- Share is visible but reports that sharing is unavailable because the app has no privacy-aware story URL or share integration.
-- The three-dot menu reports that moderation actions are not connected; no report/mute action is simulated.
+- Share calls the typed `StoryShareGateway`; its current adapter rejects because there is no privacy-aware story URL or supported share destination.
+- The three-dot menu offers Report Story and Mute User for other people's stories, calling the typed `StoryModerationGateway`; its current adapter rejects because moderation/social-graph services do not exist. Owner-only story management actions are not shown to other users.
 - The demo current user is used for local interaction testing. Replace it with the authenticated session identity before enabling production interactions.
 
 No new dependencies were added. The existing SDK-compatible `expo-video`, `expo-image`, `react-native-safe-area-context`, Expo Router and React Native responder APIs are reused.
