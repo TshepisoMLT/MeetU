@@ -73,6 +73,21 @@ test('reply integration preserves the story item reference and does not fake a D
   assert.match(service, /message-request\/privacy rules/);
 });
 
+test('sharing and moderation use explicit typed gateways without simulating success', async () => {
+  const share = await read('../../src/features/stories/viewer/services/story-share-service.ts');
+  const moderation = await read('../../src/features/stories/viewer/services/story-moderation-service.ts');
+  const header = await read('../../src/features/stories/viewer/components/story-header.tsx');
+  assert.match(share, /StoryShareGateway/);
+  assert.match(share, /throw new Error/);
+  assert.match(moderation, /StoryModerationGateway/);
+  assert.match(moderation, /reportStory/);
+  assert.match(moderation, /muteAuthor/);
+  assert.match(moderation, /throw new Error/);
+  assert.match(header, /Report story/);
+  assert.match(header, /Mute user/);
+  assert.match(header, /if \(isOwner\)/);
+});
+
 test('no additional video or gesture dependencies were introduced', async () => {
   const pkg = JSON.parse(await read('../../package.json'));
   assert.equal(pkg.dependencies['expo-video'], '~58.0.14');
