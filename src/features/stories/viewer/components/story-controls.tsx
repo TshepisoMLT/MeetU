@@ -25,7 +25,7 @@ export function StoryControls({
 }: StoryControlsProps) {
   const { theme } = useTheme();
   return (
-    <View className="flex-row items-center px-4 pb-2 pt-3" style={{ gap: 10 }}>
+    <View className="flex-row items-center px-4 pb-2 pt-3" style={{ gap: theme.spacing.two }}>
       <StoryReplyInput onSubmit={onReply} />
       <Pressable
         accessibilityRole="button"
