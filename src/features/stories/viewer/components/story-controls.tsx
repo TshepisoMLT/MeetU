@@ -1,0 +1,56 @@
+import { Heart, Share2, Users } from 'lucide-react-native';
+import { Pressable, Text, View } from 'react-native';
+
+import { dimensions, typography } from '@/theme';
+import { StoryReplyInput } from './story-reply-input';
+
+type StoryControlsProps = {
+  liked: boolean;
+  likeCount: number;
+  canViewLikers: boolean;
+  onLike: () => void;
+  onShare: () => void;
+  onViewLikers: () => void;
+  onReply: (text: string) => Promise<void>;
+};
+
+export function StoryControls({
+  liked,
+  likeCount,
+  canViewLikers,
+  onLike,
+  onShare,
+  onViewLikers,
+  onReply,
+}: StoryControlsProps) {
+  return (
+    <View className="flex-row items-center px-4 pb-2 pt-3" style={{ gap: 10 }}>
+      <StoryReplyInput onSubmit={onReply} />
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={liked ? 'Unlike story' : 'Like story'}
+        accessibilityState={{ selected: liked }}
+        className="h-12 w-12 items-center justify-center"
+        onPress={onLike}>
+        <Heart size={dimensions.iconXl} color="#FFFFFF" fill={liked ? '#FFFFFF' : 'none'} />
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Share story"
+        className="h-12 w-12 items-center justify-center"
+        onPress={onShare}>
+        <Share2 size={dimensions.iconXl} color="#FFFFFF" />
+      </Pressable>
+      {canViewLikers ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`View ${likeCount} story likes`}
+          className="h-12 min-w-11 items-center justify-center"
+          onPress={onViewLikers}>
+          <Users size={dimensions.iconLg} color="#FFFFFF" />
+          <Text style={{ color: '#FFFFFF', fontFamily: typography.fontFamily.medium, fontSize: typography.fontSize.caption }}>{likeCount}</Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
