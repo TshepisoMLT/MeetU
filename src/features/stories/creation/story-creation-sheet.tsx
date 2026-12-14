@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   BackHandler,
@@ -36,7 +36,7 @@ export function StoryCreationSheet({ visible, onDismiss, onSelect }: StoryCreati
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const sheetHeight = Math.min(height * 0.54, 420);
-  const translateY = useRef(new Animated.Value(sheetHeight)).current;
+  const [translateY] = useState(() => new Animated.Value(sheetHeight));
   const isClosing = useRef(false);
 
   const animateClose = useCallback((afterClose?: () => void) => {
