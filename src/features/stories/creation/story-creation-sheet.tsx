@@ -57,7 +57,6 @@ export function StoryCreationSheet({ visible, onDismiss, onSelect }: StoryCreati
 
   useEffect(() => {
     if (!visible) return;
-    setIsClosing(false);
     translateY.setValue(sheetHeight);
     Animated.spring(translateY, {
       toValue: 0,
