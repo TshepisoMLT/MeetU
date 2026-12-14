@@ -1,7 +1,7 @@
 import { Heart, Share2, Users } from 'lucide-react-native';
 import { Pressable, Text, View } from 'react-native';
 
-import { dimensions, typography } from '@/theme';
+import { dimensions, typography, useTheme } from '@/theme';
 import { StoryReplyInput } from './story-reply-input';
 
 type StoryControlsProps = {
@@ -23,6 +23,7 @@ export function StoryControls({
   onViewLikers,
   onReply,
 }: StoryControlsProps) {
+  const { theme } = useTheme();
   return (
     <View className="flex-row items-center px-4 pb-2 pt-3" style={{ gap: 10 }}>
       <StoryReplyInput onSubmit={onReply} />
@@ -32,7 +33,7 @@ export function StoryControls({
         accessibilityState={{ selected: liked }}
         className="h-12 w-12 items-center justify-center"
         onPress={onLike}>
-        <Heart size={dimensions.iconXl} color="#FFFFFF" fill={liked ? '#FFFFFF' : 'none'} />
+        <Heart size={dimensions.iconXl} color={theme.colors.overlayText} fill={liked ? '#FFFFFF' : 'none'} />
       </Pressable>
       <Pressable
         accessibilityRole="button"
