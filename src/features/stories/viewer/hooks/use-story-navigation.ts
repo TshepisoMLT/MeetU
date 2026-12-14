@@ -121,5 +121,5 @@ export function useStoryNavigation({ entries, initialSequenceId, onClose }: UseS
     }
   }, [availableEntries, currentEntry, entries, now, openPosition]);
 
-  return { entries: availableEntries, currentEntry, currentItem, activeItems, nextItem, previousItem, nextPerson, previousPerson };
+  return { currentEntry, currentItem, activeItems, nextItem, previousItem, nextPerson, previousPerson };
 }
