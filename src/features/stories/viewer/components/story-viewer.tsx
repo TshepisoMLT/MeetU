@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Alert,
   AppState,
@@ -7,10 +7,12 @@ import {
   PanResponder,
   Platform,
   Pressable,
+  Text,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import { useIsFocused } from 'expo-router';
 
 import { currentUser } from '@/data/mock-data';
 import { unavailableStoryReplyGateway } from '../services/story-reply-service';
@@ -31,6 +33,7 @@ type StoryViewerProps = {
 };
 
 export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewerProps) {
+  const isFocused = useIsFocused();
   const [isPaused, setIsPaused] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [isAppActive, setIsAppActive] = useState(AppState.currentState === 'active');
@@ -38,7 +41,8 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
   const [isLikersVisible, setIsLikersVisible] = useState(false);
   const [videoProgress, setVideoProgress] = useState<{ itemId: string; value: number }>({ itemId: '', value: 0 });
 
-  const navigation = useStoryNavigation({ entries, initialSequenceId, onClose });
+  const handleClose = useCallback(() => onClose(), [onClose]);
+  const navigation = useStoryNavigation({ entries, initialSequenceId, onClose: handleClose });
   const { currentEntry, currentItem, activeItems, position } = navigation;
   const itemId = currentItem?.id ?? '';
 
@@ -49,7 +53,7 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
 
   const playback = useStoryPlayback({
     itemId,
-    isActive: Boolean(currentItem && currentItem.type !== 'video'),
+    isActive: Boolean(currentItem && currentItem.type !== 'video' && isFocused),
     isPaused: isPaused || !isAppActive || isKeyboardVisible,
     onComplete: handleNextItem,
   });
@@ -57,7 +61,7 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
   const interactions = useStoryInteractions(currentUser, itemId);
   const isOwner = currentEntry?.sequence.userId === currentUser.id;
   const isVideo = currentItem?.type === 'video';
-  const shouldPlayVideo = Boolean(isVideo && !isPaused && isAppActive && !isKeyboardVisible);
+  const shouldPlayVideo = Boolean(isVideo && isFocused && !isPaused && isAppActive && !isKeyboardVisible);
   const progress = isVideo
     ? videoProgress.itemId === itemId ? videoProgress.value : 0
     : playback.progress;
@@ -84,10 +88,7 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
   }, [currentEntry, currentItem]);
 
   const handleShare = useCallback(() => {
-    Alert.alert(
-      'Story sharing unavailable',
-      'This app does not yet provide a story link or a privacy-aware sharing destination.',
-    );
+    Alert.alert('Story sharing unavailable', 'This app does not yet provide a story link or a privacy-aware sharing destination.');
   }, []);
 
   const panResponder = useMemo(() => PanResponder.create({
@@ -105,12 +106,7 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
     },
   }), [navigation.nextPerson, navigation.previousPerson]);
 
-  // Route focus and app foreground are independent playback gates.
-  const appStateSubscription = useMemo(() => null, []);
-  void appStateSubscription;
-
-  // AppState and keyboard listeners are attached by the focused viewer only.
-  useMemo(() => {
+  useEffect(() => {
     const appSubscription = AppState.addEventListener('change', (state) => setIsAppActive(state === 'active'));
     const showSubscription = Keyboard.addListener('keyboardDidShow', () => setIsKeyboardVisible(true));
     const hideSubscription = Keyboard.addListener('keyboardDidHide', () => setIsKeyboardVisible(false));
@@ -125,28 +121,18 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
     return (
       <SafeAreaView className="flex-1 items-center justify-center px-8" style={{ backgroundColor: '#171717' }}>
         <StatusBar hidden />
-        <View className="items-center">
-          <View className="mb-5 h-2 w-14 rounded-full" style={{ backgroundColor: '#777777' }} />
-          <Pressable accessibilityRole="button" accessibilityLabel="Close story viewer" onPress={onClose} className="min-h-12 justify-center px-6">
-            <View className="rounded-full px-5 py-3" style={{ backgroundColor: '#FFFFFF' }}>
-              <View />
-            </View>
-          </Pressable>
-        </View>
+        <Text className="mb-4 text-center" style={{ color: '#FFFFFF' }}>This story is no longer available.</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close story viewer" onPress={onClose} className="min-h-12 justify-center rounded-full px-6" style={{ backgroundColor: '#FFFFFF' }}>
+          <Text style={{ color: '#171717' }}>Close</Text>
+        </Pressable>
       </SafeAreaView>
     );
   }
 
-  const storyItems = activeItems;
-  const publishedAt = currentItem.publishedAt;
-
   return (
     <SafeAreaView edges={['top', 'bottom']} className="flex-1" style={{ backgroundColor: '#171717' }}>
       <StatusBar hidden />
-      <KeyboardAvoidingView
-        className="flex-1"
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={0}>
+      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <View className="flex-1" {...panResponder.panHandlers}>
           <StoryMedia
             item={currentItem}
@@ -166,25 +152,16 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
                 navigation.previousItem();
               }}
             />
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Next story item"
-              className="flex-1"
-              onPress={handleNextItem}
-            />
+            <Pressable accessibilityRole="button" accessibilityLabel="Next story item" className="flex-1" onPress={handleNextItem} />
           </View>
 
           <View pointerEvents="box-none" className="absolute inset-x-0 top-0">
             <View className="px-3 pt-2">
-              <StoryProgress
-                itemIds={storyItems.map((item) => item.id)}
-                currentIndex={position.itemIndex}
-                progress={progress}
-              />
+              <StoryProgress itemIds={activeItems.map((item) => item.id)} currentIndex={position.itemIndex} progress={progress} />
             </View>
             <StoryHeader
               entry={currentEntry}
-              publishedAt={publishedAt}
+              publishedAt={currentItem.publishedAt}
               isOwner={isOwner}
               isPaused={isPaused}
               isVideo={currentItem.type === 'video'}
@@ -209,11 +186,7 @@ export function StoryViewer({ entries, initialSequenceId, onClose }: StoryViewer
         </View>
       </KeyboardAvoidingView>
 
-      <StoryLikersSheet
-        visible={isLikersVisible && isOwner}
-        likers={interactions.likers}
-        onClose={() => setIsLikersVisible(false)}
-      />
+      <StoryLikersSheet visible={isLikersVisible && isOwner} likers={interactions.likers} onClose={() => setIsLikersVisible(false)} />
     </SafeAreaView>
   );
 }
