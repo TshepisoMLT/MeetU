@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
-const IMAGE_AND_TEXT_DURATION_MS = 5000;
+const STORY_DURATION_MS = 5000;
+
+type ElapsedState = { itemId: string; elapsedMs: number };
 
 type UseStoryPlaybackOptions = {
   itemId: string;
@@ -9,59 +11,44 @@ type UseStoryPlaybackOptions = {
   onComplete: () => void;
 };
 
-export function useStoryPlayback({
-  itemId,
-  isActive,
-  isPaused,
-  onComplete,
-}: UseStoryPlaybackOptions) {
-  const [elapsedMs, setElapsedMs] = useState(0);
-  const elapsedRef = useRef(0);
-  const startedAtRef = useRef<number | null>(null);
+export function useStoryPlayback({ itemId, isActive, isPaused, onComplete }: UseStoryPlaybackOptions) {
+  const [elapsedState, setElapsedState] = useState<ElapsedState>({ itemId: '', elapsedMs: 0 });
+  const elapsedRef = useRef<ElapsedState>({ itemId: '', elapsedMs: 0 });
   const completedRef = useRef(false);
+  const onCompleteRef = useRef(onComplete);
 
   useEffect(() => {
-    elapsedRef.current = 0;
-    startedAtRef.current = null;
-    completedRef.current = false;
-    setElapsedMs(0);
-  }, [itemId]);
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
-    if (!isActive || isPaused || completedRef.current) return;
+    if (!isActive || isPaused || !itemId || completedRef.current) return;
 
-    startedAtRef.current = Date.now();
-    const interval = setInterval(() => {
-      const startedAt = startedAtRef.current;
-      if (startedAt === null) return;
-      const nextElapsed = Math.min(
-        IMAGE_AND_TEXT_DURATION_MS,
-        elapsedRef.current + Date.now() - startedAt,
-      );
-      elapsedRef.current = nextElapsed;
-      startedAtRef.current = Date.now();
-      setElapsedMs(nextElapsed);
-      if (nextElapsed >= IMAGE_AND_TEXT_DURATION_MS && !completedRef.current) {
+    if (elapsedRef.current.itemId !== itemId) {
+      elapsedRef.current = { itemId, elapsedMs: 0 };
+      completedRef.current = false;
+    }
+    const initialElapsed = elapsedRef.current.elapsedMs;
+    const startedAt = Date.now();
+
+    const tick = () => {
+      const elapsedMs = Math.min(STORY_DURATION_MS, initialElapsed + Date.now() - startedAt);
+      elapsedRef.current = { itemId, elapsedMs };
+      setElapsedState({ itemId, elapsedMs });
+      if (elapsedMs >= STORY_DURATION_MS && !completedRef.current) {
         completedRef.current = true;
-        onComplete();
+        onCompleteRef.current();
       }
-    }, 50);
-
-    return () => {
-      const startedAt = startedAtRef.current;
-      if (startedAt !== null) {
-        elapsedRef.current = Math.min(
-          IMAGE_AND_TEXT_DURATION_MS,
-          elapsedRef.current + Date.now() - startedAt,
-        );
-        startedAtRef.current = null;
-      }
-      clearInterval(interval);
     };
-  }, [isActive, isPaused, itemId, onComplete]);
 
-  return {
-    progress: Math.min(1, elapsedMs / IMAGE_AND_TEXT_DURATION_MS),
-    durationMs: IMAGE_AND_TEXT_DURATION_MS,
-  };
+    const interval = setInterval(tick, 50);
+    return () => {
+      clearInterval(interval);
+      const elapsedMs = Math.min(STORY_DURATION_MS, initialElapsed + Date.now() - startedAt);
+      elapsedRef.current = { itemId, elapsedMs };
+    };
+  }, [isActive, isPaused, itemId]);
+
+  const elapsedMs = elapsedState.itemId === itemId ? elapsedState.elapsedMs : 0;
+  return { progress: Math.min(1, elapsedMs / STORY_DURATION_MS), durationMs: STORY_DURATION_MS };
 }
