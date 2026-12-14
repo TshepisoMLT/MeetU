@@ -2,7 +2,7 @@ import { Alert, Pressable, Text, View } from 'react-native';
 import { MoreHorizontal, Pause, Play, Volume2, VolumeX, X } from 'lucide-react-native';
 
 import { PostAvatar } from '@/components/post/post-avatar';
-import { dimensions, typography } from '@/theme';
+import { dimensions, typography, useTheme } from '@/theme';
 import type { StoryViewerEntry } from '../types';
 
 type StoryHeaderProps = {
@@ -39,6 +39,7 @@ export function StoryHeader({
   onToggleMute,
   onClose,
 }: StoryHeaderProps) {
+  const { theme } = useTheme();
   const showUnavailableMenu = () => {
     Alert.alert(
       'Story options unavailable',
@@ -64,7 +65,7 @@ export function StoryHeader({
         accessibilityLabel={isPaused ? 'Resume story playback' : 'Pause story playback'}
         className="h-11 w-11 items-center justify-center"
         onPress={onTogglePause}>
-        {isPaused ? <Play size={dimensions.iconLg} color="#FFFFFF" /> : <Pause size={dimensions.iconLg} color="#FFFFFF" />}
+        {isPaused ? <Play size={dimensions.iconLg} color={theme.colors.overlayText} /> : <Pause size={dimensions.iconLg} color="#FFFFFF" />}
       </Pressable>
       {isVideo ? (
         <Pressable
