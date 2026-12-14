@@ -23,6 +23,9 @@ export type ThemeColors = {
   scrim: string;
   overlayText: string;
   overlayTextMuted: string;
+  overlaySurface: string;
+  overlayBorder: string;
+  overlayTrack: string;
   storyUnseenRing: string;
 };
 
