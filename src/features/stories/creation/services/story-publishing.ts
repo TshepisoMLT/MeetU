@@ -32,11 +32,6 @@ export async function saveStorySequenceLocally(
   publishInProgress = true;
   try {
     const sequences = await getLocalStorySequences<StorySequence>();
-    const duplicate = sequences.find((sequence) =>
-      sequence.authorId === authorId && sequence.publishedDraftIds?.includes(draft.id),
-    );
-    if (duplicate) return { sequence: duplicate, persistence: 'local-only' };
-
     const nowIso = now.toISOString();
     const activeIndex = sequences.findIndex((sequence) =>
       sequence.authorId === authorId &&
@@ -62,10 +57,10 @@ export async function saveStorySequenceLocally(
     let sequence: StorySequence;
     if (activeIndex >= 0) {
       const existing = sequences[activeIndex];
-      sequence = { ...existing, updatedAt: nowIso, publishedDraftIds: [...(existing.publishedDraftIds ?? []), draft.id], items: [...existing.items, ...newItems] };
+      sequence = { ...existing, updatedAt: nowIso, items: [...existing.items, ...newItems] };
       sequences[activeIndex] = sequence;
     } else {
-      sequence = { id: sequenceId, authorId, createdAt: nowIso, updatedAt: nowIso, publishedDraftIds: [draft.id], items: newItems };
+      sequence = { id: sequenceId, authorId, createdAt: nowIso, updatedAt: nowIso, items: newItems };
       sequences.unshift(sequence);
     }
     await saveLocalStorySequences(sequences);
