@@ -26,7 +26,7 @@ test('Home preserves the feed renderer and adds the creation sheet outside the l
 test('Home feed still has one vertical list and story list is independently horizontal', async () => {
   const source = await read('../../app/(tabs)/index.tsx');
   const storyList = await read('../../src/features/stories/components/stories-list.tsx');
-  assert.equal((source.match(/<FlatList\\s/g) ?? []).length, 1);
+  assert.equal((source.match(/<FlatList\s/g) ?? []).length, 1);
   assert.match(storyList, /horizontal/);
   assert.match(storyList, /showsHorizontalScrollIndicator={false}/);
 });
