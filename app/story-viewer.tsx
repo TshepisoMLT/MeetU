@@ -20,7 +20,7 @@ function StoryItemContent({ item }: { item: StoryItem }) {
   if (item.type === 'video') return <StoryVideo uri={item.uri} />;
   return (
     <View className="h-full w-full items-center justify-center px-8" style={{ backgroundColor: theme.colors.surface }}>
-      <Text className="text-3xl" style={{ color: theme.colors.textPrimary, textAlign: item.alignment, fontFamily: typography.fontFamily[item.textStyle] }}>{item.text}</Text>
+      <Text className="text-3xl" style={{ color: theme.colors.textPrimary, textAlign: item.alignment ?? 'center', fontFamily: typography.fontFamily[item.textStyle ?? 'regular'] }}>{item.text}</Text>
     </View>
   );
 }
