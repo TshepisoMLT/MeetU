@@ -18,6 +18,8 @@ test('creation workflow publishes into the canonical Stories sequence model', as
   assert.match(publishing, /durationMs: Math\.round\(item\.duration \* 1000\)/);
   assert.doesNotMatch(publishing, /mediaUri/);
   assert.doesNotMatch(viewer, /mediaUri/);
+  assert.match(viewer, /item\.textStyle \?\? 'regular'/);
+  assert.match(viewer, /item\.alignment \?\? 'center'/);
 });
 
 test('camera and gallery use Expo media APIs and app-owned storage', async () => {
