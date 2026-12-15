@@ -278,48 +278,48 @@ export default function SettingsOverview() {
 
   return (
     <SafeAreaView edges={['top']} className="flex-1" style={{ backgroundColor: colors.background }}>
+      <View className="gap-4 px-5 pb-4 pt-3">
+        <View className="min-h-10 flex-row items-center justify-between">
+          <Text
+            accessibilityRole="header"
+            className="text-[30px]"
+            style={{ color: colors.textPrimary, fontFamily: typography.fontFamily.bold, lineHeight: 38 }}>
+            Settings
+          </Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={isSearchOpen ? 'Close settings search' : 'Search settings'}
+            accessibilityState={{ expanded: isSearchOpen }}
+            onPress={() => {
+              setIsSearchOpen((open) => !open);
+              setSearchQuery('');
+            }}
+            className="h-11 w-11 items-center justify-center rounded-full active:opacity-70"
+            style={{ backgroundColor: colors.surface }}>
+            {isSearchOpen ? (
+              <X size={21} color={colors.icon} />
+            ) : (
+              <Search size={21} color={colors.icon} />
+            )}
+          </Pressable>
+        </View>
+        {isSearchOpen ? (
+          <SettingsSearch
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+            onClose={() => {
+              setIsSearchOpen(false);
+              setSearchQuery('');
+            }}
+          />
+        ) : null}
+      </View>
+
       <ScrollView
         className="flex-1"
-        contentContainerClassName="gap-6 px-5 pb-8 pt-3"
+        contentContainerClassName="gap-6 px-5 pb-8 pt-1"
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}>
-        <View className="gap-4">
-          <View className="min-h-10 flex-row items-center justify-between">
-            <Text
-              accessibilityRole="header"
-              className="text-[30px]"
-              style={{ color: colors.textPrimary, fontFamily: typography.fontFamily.bold, lineHeight: 38 }}>
-              Settings
-            </Text>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={isSearchOpen ? 'Close settings search' : 'Search settings'}
-              accessibilityState={{ expanded: isSearchOpen }}
-              onPress={() => {
-                setIsSearchOpen((open) => !open);
-                setSearchQuery('');
-              }}
-              className="h-11 w-11 items-center justify-center rounded-full active:opacity-70"
-              style={{ backgroundColor: colors.surface }}>
-              {isSearchOpen ? (
-                <X size={21} color={colors.icon} />
-              ) : (
-                <Search size={21} color={colors.icon} />
-              )}
-            </Pressable>
-          </View>
-          {isSearchOpen ? (
-            <SettingsSearch
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-              onClose={() => {
-                setIsSearchOpen(false);
-                setSearchQuery('');
-              }}
-            />
-          ) : null}
-        </View>
-
         <ProfileSummaryCard user={currentUser} />
         <PremiumCard />
 
