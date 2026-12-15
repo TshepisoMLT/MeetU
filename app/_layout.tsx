@@ -20,9 +20,7 @@ export default function RootLayout() {
     Inter_700Bold,
   });
 
-  if (!fontsLoaded) {
-    return null;
-  }
+  if (!fontsLoaded) return null;
 
   return (
     <ThemeProvider>
@@ -36,7 +34,18 @@ function ThemedApp() {
 
   return (
     <NavigationThemeProvider value={toNavigationTheme(theme)}>
-      <Stack screenOptions={{ headerShown: false }} />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="story-create" options={{
+          presentation: 'formSheet',
+          sheetGrabberVisible: true,
+          sheetAllowedDetents: [0.42, 0.62],
+          contentStyle: { backgroundColor: theme.colors.background },
+        }} />
+        <Stack.Screen name="story-camera" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+        <Stack.Screen name="story-editor" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+        <Stack.Screen name="story-text" options={{ presentation: 'fullScreenModal' }} />
+        <Stack.Screen name="story-viewer" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+      </Stack>
       <StatusBar style={theme.mode === 'light' ? 'dark' : 'light'} />
     </NavigationThemeProvider>
   );
