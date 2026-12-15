@@ -29,9 +29,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { currentUser } from '@/data/mock-data';
 import {
-  dimensions,
-  radius,
-  spacing,
   typography,
   useTheme,
   type ThemePreference,
