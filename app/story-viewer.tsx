@@ -16,8 +16,8 @@ function StoryVideo({ uri }: { uri: string }) {
 
 function StoryItemContent({ item }: { item: StoryItem }) {
   const { theme } = useTheme();
-  if (item.type === 'image') return <Image source={{ uri: item.mediaUri }} contentFit="contain" className="h-full w-full" />;
-  if (item.type === 'video') return <StoryVideo uri={item.mediaUri} />;
+  if (item.type === 'image') return <Image source={{ uri: item.uri }} contentFit="contain" className="h-full w-full" />;
+  if (item.type === 'video') return <StoryVideo uri={item.uri} />;
   return (
     <View className="h-full w-full items-center justify-center px-8" style={{ backgroundColor: theme.colors.surface }}>
       <Text className="text-3xl" style={{ color: theme.colors.textPrimary, textAlign: item.alignment, fontFamily: typography.fontFamily[item.textStyle] }}>{item.text}</Text>
@@ -48,7 +48,7 @@ export default function StoryViewerScreen() {
   }, []);
 
   const activeSequences = useMemo(
-    () => [...sequences].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()),
+    () => [...sequences].sort((a, b) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime()),
     [sequences],
   );
   const selectedSequenceId = activeSequenceId ?? sequenceId;

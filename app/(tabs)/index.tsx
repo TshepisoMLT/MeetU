@@ -1,14 +1,22 @@
-import { useCallback, useMemo } from 'react';
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, Text, View, type FlatListProps } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, Text, View, type FlatListProps } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
 import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/components/post';
-import { StoriesSection } from '@/components/story/stories-section';
+import { mockCurrentUserStoryPreview, mockStories } from '@/data/mock-stories';
 import { currentUser } from '@/data/mock-data';
+import { StoryCreationSheet } from '@/features/stories/creation/story-creation-sheet';
+import { appendStoryDraftItems, getLocalStorySequences } from '@/features/stories/creation/services/draft-storage';
+import { pickStoryMedia } from '@/features/stories/creation/services/media-picker';
+import { StoriesSection } from '@/features/stories/components/stories-section';
+import type { StoryCreationAction, StoryPreview, StorySequence } from '@/features/stories/types';
 import { pauseVideoPlaybackIfNotVisible } from '@/features/feed/video-playback-registry';
 import { useHomeFeed } from '@/features/feed/use-home-feed';
 import type { FeedPost } from '@/features/feed/types';
 import { typography, useTheme } from '@/theme';
+
+import { getActiveStoryItems } from '@/features/stories/utils/story-ordering';
 
 function FeedSeparator() {
   return <View className="h-4" />;
@@ -16,6 +24,8 @@ function FeedSeparator() {
 
 export default function HomeScreen() {
   const { theme } = useTheme();
+  const [isStoryCreationVisible, setIsStoryCreationVisible] = useState(false);
+  const [ownStory, setOwnStory] = useState<StoryPreview | undefined>();
   const {
     posts,
     hasMore,
@@ -50,7 +60,65 @@ export default function HomeScreen() {
     },
     [],
   );
-  const storiesHeader = useMemo(() => <StoriesSection />, []);
+
+  const openStoryCreation = useCallback(() => setIsStoryCreationVisible(true), []);
+  const handleStoryCreationDismiss = useCallback(() => setIsStoryCreationVisible(false), []);
+  const handleStoryCreationSelect = useCallback(async (action: StoryCreationAction) => {
+    if (action === 'camera') {
+      router.push('/story-camera');
+      return;
+    }
+    if (action === 'text') {
+      router.push('/story-text');
+      return;
+    }
+
+    const result = await pickStoryMedia();
+    if (result.status === 'selected') {
+      try {
+        await appendStoryDraftItems(result.items);
+        router.push('/story-editor');
+      } catch (error) {
+        Alert.alert('Unable to add media', error instanceof Error ? error.message : 'Please try again.');
+      }
+    } else if (result.status === 'denied') {
+      Alert.alert('Gallery permission needed', 'Allow photo and video access in your device settings to select story media.');
+    } else if (result.status === 'error') {
+      Alert.alert('Unable to select media', result.message);
+    }
+  }, []);
+
+  useFocusEffect(useCallback(() => {
+    let active = true;
+    getLocalStorySequences<StorySequence>().then((sequences) => {
+      if (!active) return;
+      const own = sequences.find((sequence) =>
+        sequence.userId === currentUser.id && getActiveStoryItems(sequence).length > 0,
+      );
+      setOwnStory(own ? {
+        ...mockCurrentUserStoryPreview,
+        id: own.id,
+        sequenceId: own.id,
+        activeItemCount: getActiveStoryItems(own).length,
+      } : undefined);
+    }).catch(() => { if (active) setOwnStory(undefined); });
+    return () => { active = false; };
+  }, []));
+
+  const storiesHeader = useMemo(
+    () => (
+      <StoriesSection
+        currentUser={mockCurrentUserStoryPreview.author}
+        ownStory={ownStory}
+        stories={mockStories}
+        onAddStory={openStoryCreation}
+        onOpenOwnStory={() => {
+          if (ownStory) router.push({ pathname: '/story-viewer', params: { sequenceId: ownStory.sequenceId } });
+        }}
+      />
+    ),
+    [openStoryCreation, ownStory],
+  );
 
   const emptyState = useMemo(() => {
     if (isInitialLoading) {
@@ -137,6 +205,11 @@ export default function HomeScreen() {
         updateCellsBatchingPeriod={50}
         windowSize={7}
         removeClippedSubviews={false}
+      />
+      <StoryCreationSheet
+        visible={isStoryCreationVisible}
+        onDismiss={handleStoryCreationDismiss}
+        onSelect={handleStoryCreationSelect}
       />
     </View>
   );

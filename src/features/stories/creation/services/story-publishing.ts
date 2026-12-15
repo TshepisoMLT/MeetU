@@ -34,7 +34,7 @@ export async function saveStorySequenceLocally(
     const sequences = await getLocalStorySequences<StorySequence>();
     const nowIso = now.toISOString();
     const activeIndex = sequences.findIndex((sequence) =>
-      sequence.authorId === authorId &&
+      sequence.userId === authorId &&
       sequence.items.some((item) => new Date(item.expiresAt).getTime() > now.getTime()),
     );
     const sequenceId = activeIndex >= 0 ? sequences[activeIndex].id : createId('story-sequence');
@@ -46,8 +46,8 @@ export async function saveStorySequenceLocally(
         caption: item.caption.trim() || undefined, textOverlays: item.textOverlays,
       };
       switch (item.type) {
-        case 'image': return { ...base, type: 'image', mediaUri: item.uri };
-        case 'video': return { ...base, type: 'video', mediaUri: item.uri, duration: item.duration };
+        case 'image': return { ...base, type: 'image', uri: item.uri, alt: item.caption.trim() || 'Story image' };
+        case 'video': return { ...base, type: 'video', uri: item.uri, durationMs: Math.round(item.duration * 1000) };
         case 'text': return {
           ...base, type: 'text', text: item.text.trim(), textStyle: item.textStyle, alignment: item.alignment,
         };
@@ -60,7 +60,7 @@ export async function saveStorySequenceLocally(
       sequence = { ...existing, updatedAt: nowIso, items: [...existing.items, ...newItems] };
       sequences[activeIndex] = sequence;
     } else {
-      sequence = { id: sequenceId, authorId, createdAt: nowIso, updatedAt: nowIso, items: newItems };
+      sequence = { id: sequenceId, userId: authorId, createdAt: nowIso, updatedAt: nowIso, items: newItems };
       sequences.unshift(sequence);
     }
     await saveLocalStorySequences(sequences);

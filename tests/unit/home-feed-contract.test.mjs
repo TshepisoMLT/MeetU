@@ -14,17 +14,19 @@ test('Home uses one vertical FlatList and keeps Stories in its list header', asy
   assert.match(source, /refreshControl=/);
 });
 
-test('Stories use a horizontal FlatList with Add Story first', async () => {
-  const source = await read('../../src/components/story/stories-section.tsx');
-  assert.match(source, /horizontal/);
-  assert.match(source, /\[\{ type: 'add', id: 'add-story' \}, \.\.\.stories/);
-  assert.match(source, /storyUnseenRing/);
-  assert.match(source, /story\?\.isMuted/);
-});
-
-test('feed uses one discriminated renderer and stable post IDs', async () => {
+test('Home preserves the feed renderer and adds the creation sheet outside the list', async () => {
   const source = await read('../../app/(tabs)/index.tsx');
   assert.match(source, /switch \(item\.type\)/);
   assert.match(source, /keyExtractor/);
   assert.match(source, /item\.post\.id/);
+  assert.match(source, /<StoryCreationSheet/);
+  assert.match(source, /onAddStory={openStoryCreation}/);
+});
+
+test('Home feed still has one vertical list and story list is independently horizontal', async () => {
+  const source = await read('../../app/(tabs)/index.tsx');
+  const storyList = await read('../../src/features/stories/components/stories-list.tsx');
+  assert.equal((source.match(/<FlatList\s/g) ?? []).length, 1);
+  assert.match(storyList, /horizontal/);
+  assert.match(storyList, /showsHorizontalScrollIndicator={false}/);
 });
