@@ -18,10 +18,6 @@ import { typography, useTheme } from '@/theme';
 
 import { getActiveStoryItems } from '@/features/stories/utils/story-ordering';
 
-function FeedSeparator() {
-  return <View className="h-4" />;
-}
-
 export default function HomeScreen() {
   const { theme } = useTheme();
   const [isStoryCreationVisible, setIsStoryCreationVisible] = useState(false);
@@ -184,7 +180,6 @@ export default function HomeScreen() {
         ListHeaderComponent={storiesHeader}
         ListEmptyComponent={emptyState}
         ListFooterComponent={footer}
-        ItemSeparatorComponent={FeedSeparator}
         contentContainerClassName="pb-6 pt-1"
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
