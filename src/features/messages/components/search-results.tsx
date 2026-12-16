@@ -1,3 +1,4 @@
+import { UsersRound } from 'lucide-react-native';
 import { Image, Pressable, ScrollView, Text, View, type StyleProp, type TextStyle } from 'react-native';
 
 import { typography, useTheme } from '@/theme';
@@ -95,7 +96,7 @@ export function SearchResults({
               onPress={() => onSelectGroup(conversation.id)}
               className="min-h-[68px] flex-row items-center gap-3 px-4 active:opacity-70">
               <View className="h-11 w-11 items-center justify-center rounded-full" style={{ backgroundColor: colors.surfaceElevated }}>
-                <Text style={{ color: colors.textSecondary, fontFamily: typography.fontFamily.semibold }}>G</Text>
+                <UsersRound size={21} color={colors.textSecondary} />
               </View>
               <HighlightedText text={conversation.title} query={query} style={{ color: colors.textPrimary, fontFamily: typography.fontFamily.semibold, fontSize: 15 }} />
             </Pressable>
