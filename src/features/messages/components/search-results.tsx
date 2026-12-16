@@ -1,6 +1,6 @@
 import { Image, Pressable, ScrollView, Text, View } from 'react-native';
 
-import { dimensions, typography, useTheme } from '@/theme';
+import { typography, useTheme } from '@/theme';
 
 import type { MessagesSearchResults } from '../types';
 import { formatConversationTime } from '../utils/format-time';
