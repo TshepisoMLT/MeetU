@@ -11,7 +11,7 @@ import {
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { dimensions, typography, useTheme } from '@/theme';
+import { demoUsers } from '@/data/mock-data';\nimport { dimensions, typography, useTheme } from '@/theme';
 
 import { useConversations } from '../hooks/use-conversations';
 import {
