@@ -13,10 +13,6 @@ export function PostCard({ children }: PostCardProps) {
       className="w-full overflow-hidden"
       style={{
         backgroundColor: theme.colors.surface,
-        borderRadius: theme.radius.xl,
-        borderWidth: 1,
-        borderColor: theme.colors.border,
-        ...theme.elevation.sm,
       }}>
       {children}
     </View>
