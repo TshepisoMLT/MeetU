@@ -1,7 +1,7 @@
-import { AlertCircle, ChevronRight, MoreVertical, VolumeX } from 'lucide-react-native';
+import { AlertCircle, MoreVertical, VolumeX } from 'lucide-react-native';
 import { Alert, Pressable, Text, View } from 'react-native';
 
-import { dimensions, typography, useTheme } from '@/theme';
+import { typography, useTheme } from '@/theme';
 
 import { formatConversationTime } from '../utils/format-time';
 import type { Conversation } from '../types';
