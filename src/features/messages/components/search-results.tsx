@@ -1,4 +1,4 @@
-import { Image, Pressable, ScrollView, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, Text, View, type StyleProp, type TextStyle } from 'react-native';
 
 import { typography, useTheme } from '@/theme';
 
@@ -13,7 +13,7 @@ type SearchResultsProps = {
   onSelectMessage: (conversationId: string, messageId: string) => void;
 };
 
-function HighlightedText({ text, query, style }: { text: string; query: string; style: object }) {
+function HighlightedText({ text, query, style }: { text: string; query: string; style: StyleProp<TextStyle> }) {
   const normalized = query.trim();
   if (!normalized) return <Text style={style}>{text}</Text>;
   const matchIndex = text.toLocaleLowerCase().indexOf(normalized.toLocaleLowerCase());
