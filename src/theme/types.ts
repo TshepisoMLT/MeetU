@@ -22,6 +22,8 @@ export type ThemeColors = {
   navigation: string;
   scrim: string;
   storyUnseenRing: string;
+  presenceOnline: string;
+  notificationIndicator: string;
 };
 
 export type Theme = {
