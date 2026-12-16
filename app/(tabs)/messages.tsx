@@ -1,13 +1,5 @@
-import { MessageCircle } from 'lucide-react-native';
-
-import { PlaceholderScreen } from '@/components/ui/placeholder-screen';
+import { MessagesInbox } from '@/features/messages/components/messages-inbox';
 
 export default function MessagesScreen() {
-  return (
-    <PlaceholderScreen
-      icon={MessageCircle}
-      title="Messages"
-      description="Your conversations will appear here."
-    />
-  );
+  return <MessagesInbox />;
 }
