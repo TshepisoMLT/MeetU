@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+
+const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
+
+test('Messages tab renders the inbox and keeps the existing four-tab navigation', async () => {
+  const [route, tabs, inbox] = await Promise.all([
+    read('../../app/(tabs)/messages.tsx'),
+    read('../../app/(tabs)/_layout.tsx'),
+    read('../../src/features/messages/components/messages-inbox.tsx'),
+  ]);
+
+  assert.match(route, /MessagesInbox/);
+  assert.match(tabs, /name="index"/);
+  assert.match(tabs, /name="discover"/);
+  assert.match(tabs, /name="messages"/);
+  assert.match(tabs, /name="settings"/);
+  assert.doesNotMatch(tabs, /name="create"|name="profile"/);
+  assert.match(inbox, /Search messages/);
+  assert.match(inbox, /router\.push\('\/new-message'\)/);
+  assert.match(inbox, /router\.push\('\/activity'\)/);
+});
+
+test('Conversation list supports grouped conversations, unread, muted, presence and local actions', async () => {
+  const [types, data, row, storage] = await Promise.all([
+    read('../../src/features/messages/types.ts'),
+    read('../../src/features/messages/data/demo-conversations.ts'),
+    read('../../src/features/messages/components/conversation-row.tsx'),
+    read('../../src/features/messages/services/conversation-storage.ts'),
+  ]);
+
+  assert.match(types, /type: 'direct' \| 'group'/);
+  assert.match(types, /contentType: MessageContentType/);
+  assert.match(data, /type: 'group'/);
+  assert.match(data, /unreadCount: 1/);
+  assert.match(data, /isMuted: true/);
+  assert.match(data, /isOnline: true/);
+  assert.match(row, /onLongPress={showActions}/);
+  assert.match(row, /accessibilityActions=/);
+  assert.match(row, /Mark as read/);
+  assert.match(row, /Delete conversation/);
+  assert.match(storage, /AsyncStorage/);
+});
+
+test('Message search groups people, groups and messages and formats activity time', async () => {
+  const [search, results, time, inbox] = await Promise.all([
+    read('../../src/features/messages/utils/search.ts'),
+    read('../../src/features/messages/components/search-results.tsx'),
+    read('../../src/features/messages/utils/format-time.ts'),
+    read('../../src/features/messages/components/messages-inbox.tsx'),
+  ]);
+
+  assert.match(search, /people/);
+  assert.match(search, /groups/);
+  assert.match(search, /messages/);
+  assert.match(results, /HighlightedText/);
+  assert.match(results, /onSelectMessage/);
+  assert.match(time, /Yesterday/);
+  assert.match(inbox, /setTimeout\(\(\) => setDebouncedQuery/);
+  assert.match(inbox, /No results found|SearchResults/);
+});
+
+test('Inbox destinations exist and do not claim to send messages or use a backend', async () => {
+  const [compose, activity, conversation] = await Promise.all([
+    read('../../app/new-message.tsx'),
+    read('../../app/activity.tsx'),
+    read('../../app/conversation/[conversationId].tsx'),
+  ]);
+
+  assert.match(compose, /New Message/);
+  assert.match(activity, /Activity/);
+  assert.match(conversation, /Conversation preview/);
+  assert.match(conversation, /Sending and receiving messages are not part/);
+  assert.doesNotMatch(conversation, /supabase|clerk/i);
+});
