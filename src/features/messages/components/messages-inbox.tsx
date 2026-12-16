@@ -173,7 +173,7 @@ export function MessagesInbox() {
             onSelectMessage={openConversation}
           />
         )
-      ) : isLoading ? (
+      ) : isLoading && conversations.length === 0 ? (
         <View className="flex-1 pt-2">
           {Array.from({ length: 6 }, (_, index) => <ConversationSkeleton key={index} />)}
         </View>
@@ -211,7 +211,15 @@ export function MessagesInbox() {
           </Pressable>
         </View>
       ) : (
-        <FlatList
+        <>
+          {error ? (
+            <Pressable accessibilityRole="button" accessibilityLabel="Retry loading conversations" onPress={retry} className="mx-4 mb-2 rounded-lg px-3 py-2" style={{ backgroundColor: colors.surfaceElevated }}>
+              <Text className="text-[13px]" style={{ color: colors.textSecondary, fontFamily: typography.fontFamily.medium }}>
+                {error} Tap to retry.
+              </Text>
+            </Pressable>
+          ) : null}
+          <FlatList
           className="flex-1"
           data={conversations}
           renderItem={renderConversation}
@@ -222,7 +230,8 @@ export function MessagesInbox() {
           initialNumToRender={10}
           maxToRenderPerBatch={10}
           windowSize={7}
-        />
+          />
+        </>
       )}
     </SafeAreaView>
   );
