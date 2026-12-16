@@ -29,7 +29,8 @@ export default function ConversationScreen() {
 
   const person = demoUsers.find((user) => user.id === userId);
   const title = conversation?.title ?? person?.displayName ?? 'Conversation';
-  const preview = conversation?.lastMessage.text;
+  const selectedMessage = conversation?.lastMessage.id === messageId ? conversation.lastMessage : undefined;
+  const preview = selectedMessage?.text ?? conversation?.lastMessage.text;
 
   return (
     <SafeAreaView edges={['top']} className="flex-1" style={{ backgroundColor: colors.background }}>
@@ -50,14 +51,14 @@ export default function ConversationScreen() {
       </View>
       <View className="flex-1 items-center justify-center px-8">
         <Text className="text-center text-[16px]" style={{ color: colors.textPrimary, fontFamily: typography.fontFamily.semibold }}>
-          Conversation preview
+          Conversation
         </Text>
         <Text className="mt-2 text-center text-[14px]" style={{ color: colors.textSecondary, fontFamily: typography.fontFamily.regular }}>
           {preview ?? 'This conversation is ready to be connected to the messaging experience.'}
         </Text>
         {messageId ? (
           <Text className="mt-2 text-center text-[12px]" style={{ color: colors.textMuted, fontFamily: typography.fontFamily.regular }}>
-            Opened from search result
+            Matching message
           </Text>
         ) : null}
         <Text className="mt-5 text-center text-[12px]" style={{ color: colors.textMuted, fontFamily: typography.fontFamily.regular }}>
