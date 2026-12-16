@@ -16,16 +16,18 @@ type SearchResultsProps = {
 function HighlightedText({ text, query, style }: { text: string; query: string; style: object }) {
   const normalized = query.trim();
   if (!normalized) return <Text style={style}>{text}</Text>;
-  const escaped = normalized.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const parts = text.split(new RegExp(`(${escaped})`, 'ig'));
+  const matchIndex = text.toLocaleLowerCase().indexOf(normalized.toLocaleLowerCase());
+  if (matchIndex < 0) return <Text style={style}>{text}</Text>;
+
+  const before = text.slice(0, matchIndex);
+  const match = text.slice(matchIndex, matchIndex + normalized.length);
+  const after = text.slice(matchIndex + normalized.length);
 
   return (
     <Text style={style}>
-      {parts.map((part, index) => (
-        part.toLocaleLowerCase() === normalized.toLocaleLowerCase()
-          ? <Text key={`${part}-${index}`} style={{ fontFamily: typography.fontFamily.bold }}>{part}</Text>
-          : <Text key={`${part}-${index}`}>{part}</Text>
-      ))}
+      {before}
+      <Text style={{ fontFamily: typography.fontFamily.bold }}>{match}</Text>
+      {after}
     </Text>
   );
 }
