@@ -120,7 +120,7 @@ export function ConversationRow({
           accessibilityRole="button"
           accessibilityLabel={`Conversation options for ${conversation.title}`}
           hitSlop={8}
-          onPress={showActions}
+          onPress={(event) => { event.stopPropagation(); showActions(); }}
           className="ml-1 h-11 w-7 items-center justify-center">
           <MoreVertical size={18} color={colors.textMuted} />
         </Pressable>
