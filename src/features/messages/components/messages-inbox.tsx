@@ -1,7 +1,6 @@
 import { Bell, Edit3, MessageCircle, RefreshCw } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import {
-  ActivityIndicator,
   Alert,
   FlatList,
   Pressable,
@@ -11,7 +10,8 @@ import {
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { demoUsers } from '@/data/mock-data';\nimport { dimensions, typography, useTheme } from '@/theme';
+import { demoUsers } from '@/data/mock-data';
+import { dimensions, typography, useTheme } from '@/theme';
 
 import { useConversations } from '../hooks/use-conversations';
 import {
