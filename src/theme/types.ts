@@ -21,7 +21,7 @@ export type ThemeColors = {
   input: string;
   navigation: string;
   scrim: string;
-  storyUnseenRing: string;
+  storyUnseenRing: string;\n  presenceOnline: string;\n  notificationIndicator: string;
 };
 
 export type Theme = {
