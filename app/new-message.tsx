@@ -10,7 +10,6 @@ import { typography, useTheme } from '@/theme';
 export default function NewMessageScreen() {
   const { theme } = useTheme();
   const { colors } = theme;
-  const params = useLocalSearchParams<{ userId?: string }>();
   const [query, setQuery] = useState('');
   const users = useMemo(
     () => demoUsers.filter((user) => `${user.displayName} ${user.username}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())),
