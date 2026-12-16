@@ -130,6 +130,10 @@ Run the checks before opening a pull request. Android and iOS runtime behaviour 
 
 Local environment files are ignored by Git. If a future feature requires local configuration, copy .env.example to .env and use placeholder variable names only in the example file. Never commit API keys, access tokens, signing credentials or other secrets.
 
+## Backend engineering documentation
+
+The target backend architecture, domain model, security requirements, testing strategy and implementation roadmap are documented in [the backend engineering specification](docs/backend/README.md). This is an architecture baseline; backend integrations and implementation remain a separate milestone.
+
 ## Backend integrations
 
 Supabase, Clerk, authentication providers, database clients, backend services and backend-dependent functionality are not part of this foundation milestone.
