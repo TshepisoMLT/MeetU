@@ -1,7 +1,7 @@
 import { ArrowLeft, Search } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { demoUsers } from '@/data/mock-data';
@@ -10,7 +10,9 @@ import { typography, useTheme } from '@/theme';
 export default function NewMessageScreen() {
   const { theme } = useTheme();
   const { colors } = theme;
-  const [query, setQuery] = useState('');
+  const { userId } = useLocalSearchParams<{ userId?: string }>();
+  const selectedUser = demoUsers.find((user) => user.id === userId);
+  const [query, setQuery] = useState(selectedUser?.displayName ?? '');
   const users = useMemo(
     () => demoUsers.filter((user) => `${user.displayName} ${user.username}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())),
     [query],
