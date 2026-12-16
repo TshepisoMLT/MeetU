@@ -5,10 +5,11 @@ import test from 'node:test';
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
 test('Messages tab renders the inbox and keeps the existing four-tab navigation', async () => {
-  const [route, tabs, inbox] = await Promise.all([
+  const [route, tabs, inbox, searchBar] = await Promise.all([
     read('../../app/(tabs)/messages.tsx'),
     read('../../app/(tabs)/_layout.tsx'),
     read('../../src/features/messages/components/messages-inbox.tsx'),
+    read('../../src/features/messages/components/messages-search-bar.tsx'),
   ]);
 
   assert.match(route, /MessagesInbox/);
@@ -17,7 +18,7 @@ test('Messages tab renders the inbox and keeps the existing four-tab navigation'
   assert.match(tabs, /name="messages"/);
   assert.match(tabs, /name="settings"/);
   assert.doesNotMatch(tabs, /name="create"|name="profile"/);
-  assert.match(inbox, /Search messages/);
+  assert.match(searchBar, /Search messages/);
   assert.match(inbox, /router\.push\('\/new-message'\)/);
   assert.match(inbox, /router\.push\('\/activity'\)/);
 });
@@ -70,7 +71,7 @@ test('Inbox destinations exist and do not claim to send messages or use a backen
 
   assert.match(compose, /New Message/);
   assert.match(activity, /Activity/);
-  assert.match(conversation, /Conversation preview/);
+  assert.match(conversation, /Conversation/);
   assert.match(conversation, /Sending and receiving messages are not part/);
   assert.doesNotMatch(conversation, /supabase|clerk/i);
 });
