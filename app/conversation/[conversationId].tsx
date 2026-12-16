@@ -29,7 +29,7 @@ export default function ConversationScreen() {
 
   const person = demoUsers.find((user) => user.id === userId);
   const title = conversation?.title ?? person?.displayName ?? 'Conversation';
-  const selectedMessage = conversation?.lastMessage.id === messageId ? conversation.lastMessage : undefined;
+  const selectedMessage = conversation && conversation.lastMessage.id === messageId ? conversation.lastMessage : undefined;
   const preview = selectedMessage?.text ?? conversation?.lastMessage.text;
 
   return (
