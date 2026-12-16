@@ -90,7 +90,7 @@ export function MessagesInbox() {
           onPress: () => {
             void deleteConversation(conversation.id)
               .then(replaceConversations)
-              .catch(() => Alert.alert('Unable to delete conversation', 'Please try again.')),
+              .catch(() => Alert.alert('Unable to delete conversation', 'Please try again.'));
           },
         },
       ],
