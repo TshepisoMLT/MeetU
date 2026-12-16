@@ -16,7 +16,9 @@ const colors: ThemeColors = {
   input: palette.gray50,
   navigation: palette.white,
   scrim: 'rgba(0, 0, 0, 0.58)',
-  storyUnseenRing: palette.gray950,\n  presenceOnline: '#2F9E58',\n  notificationIndicator: '#D9363E',
+  storyUnseenRing: palette.gray950,
+  presenceOnline: '#2F9E58',
+  notificationIndicator: '#D9363E',
 };
 
 export const lightTheme = createTheme('light', colors);
