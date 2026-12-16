@@ -10,9 +10,9 @@ Expected repository asset path:
 
 `docs/design-references/messages-screen-reference.png`
 
-The original image is an 852 × 1846 portrait screenshot. The screenshot should be committed at the path above so this document can embed it directly:
+The original image is an 852 × 1846 portrait screenshot. The screenshot should be committed at the path above. Once present, it will render here:
 
-`![MeetU Messages screen reference](./design-references/messages-screen-reference.png)`
+![MeetU Messages screen reference](./design-references/messages-screen-reference.png)
 
 > Asset upload limitation: the available GitHub repository integration in this session can create text files and Git blobs, but the uploaded image bytes cannot be transferred to the repository through the available file actions. The screenshot is present in this conversation, but is not yet committed to the repository. Do not treat the expected path as an existing asset until it is uploaded.
 
