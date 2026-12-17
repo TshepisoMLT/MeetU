@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   quality:
-    name: Lint and typecheck
+    name: Lint, typecheck, and auth tests
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -40,4 +40,4 @@ jobs:
         run: pnpm typecheck
 
       - name: Run authentication unit tests
-        run: pnpm test:unit
+        run: pnpm test
