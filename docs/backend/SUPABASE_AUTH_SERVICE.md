@@ -60,9 +60,26 @@ The repository integration cannot read or modify hosted Auth provider settings. 
 
 This authentication-only change does not create profile tables, database migrations, RLS policies, social sign-in providers, or profile provisioning. Profile creation and onboarding remain separate product work.
 
+## Automated tests
+
+Run the authentication unit tests with:
+
+```sh
+pnpm test:unit
+```
+
+The current dependency-free Node test suite covers:
+
+- Email trimming, lowercasing, and malformed-address rejection.
+- Empty-password validation without inventing a product password policy.
+- Mapping Supabase credential, confirmation, weak-password, and rate-limit errors to safe application error codes.
+- Generic handling of unknown or missing provider error codes.
+
+These tests exercise the extracted pure rules used by the authentication service. They do not call the hosted Supabase project and do not prove that email delivery or session persistence works.
+
 ## Verification still required
 
-- Run repository CI (lint and TypeScript checks).
+- Run repository CI (lint, TypeScript checks, and authentication unit tests).
 - Test signup, confirmation email delivery, sign-in, sign-out, password recovery, and session persistence against the hosted Supabase project.
 - Test the deep-link callback on physical iOS and Android development builds.
 
