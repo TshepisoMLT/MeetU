@@ -38,3 +38,6 @@ jobs:
 
       - name: Run TypeScript checks
         run: pnpm typecheck
+
+      - name: Run authentication unit tests
+        run: pnpm test:unit
