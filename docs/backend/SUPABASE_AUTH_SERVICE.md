@@ -1,13 +1,12 @@
-# Supabase Auth Service
+# Supabase Auth Integration
 
-MeetU uses Supabase Auth as its only authentication provider. The Expo client calls Supabase Auth directly through the shared client in `src/lib/backend/supabase.ts`.
+MeetU uses Supabase Auth as its only authentication provider. The Expo client calls Supabase Auth through the shared client in `src/lib/backend/supabase.ts`.
 
-## Implemented client operations
+## Authentication service
 
 The typed service in `src/lib/backend/auth.ts` provides:
 
-- Email/password registration.
-- Email/password sign-in.
+- Email/password registration and sign-in.
 - Resending the sign-up confirmation email.
 - Requesting a password-reset email.
 - Completing a password reset after the recovery callback.
@@ -20,33 +19,51 @@ All email links use the registered callback URL:
 meetu://auth/callback
 ```
 
-The callback route is implemented in `app/auth/callback.tsx`. The Expo app scheme is declared in `app.json`.
+The callback route is `app/auth/callback.tsx`; the app scheme is declared in `app.json`.
 
-## Required Supabase project settings
+## Implemented screens and routing
+
+| Screen | Route | Responsibility |
+|---|---|---|
+| Splash / session check | `app/index.tsx` | Resolves the persisted session and routes the user. |
+| Welcome | `app/(auth)/index.tsx` | Entry point for sign-in or account creation. |
+| Sign in | `app/(auth)/sign-in.tsx` | Email/password sign-in. |
+| Create account | `app/(auth)/sign-up.tsx` | Email/password registration. |
+| Email verification | `app/(auth)/verify-email.tsx` | Explains email confirmation and supports resend. |
+| Password recovery | `app/(auth)/recover.tsx` | Requests reset link and accepts a new password after callback. |
+
+The app-wide session provider is `src/lib/backend/auth-provider.tsx`. The authenticated tab group redirects unauthenticated users to the welcome screen. Active sessions are redirected away from the regular auth screens; password recovery remains accessible while its recovery session is active.
+
+Shared, theme-aware form components live in `src/components/auth/auth-ui.tsx`.
+
+## Supabase project settings
 
 In Supabase Dashboard → Authentication:
 
 1. Under URL Configuration, allowlist `meetu://auth/callback` in Additional Redirect URLs.
 2. Under Sign In / Providers, confirm Email is enabled.
-3. Keep email confirmation enabled for the development and production environments unless the product owner explicitly approves a different policy.
-4. Confirm the email confirmation and password recovery templates use Supabase's redirect target. When a custom template is configured, use `{{ .RedirectTo }}` for the destination when the client passes `emailRedirectTo` / `redirectTo`.
+3. Keep email confirmation enabled unless the product owner explicitly approves a different policy.
+4. Confirm custom email templates use `{{ .RedirectTo }}` as the destination when the client passes `emailRedirectTo` / `redirectTo`.
 
 The repository integration cannot read or modify hosted Auth provider settings. Verify these settings in the dashboard.
 
-## Important flow behavior
+## Flow behavior
 
-- With email confirmation enabled, registration normally returns no active session. The UI must show a check-your-email state rather than navigating into the authenticated app.
-- The confirmation link returns to the callback route, which exchanges the token/code and persists the session.
-- A password-reset link establishes a recovery session. The app must then collect a new password and call `completePasswordReset`. The password-reset UI has not yet been built.
+- With email confirmation enabled, registration normally returns no active session. The UI shows the check-your-email screen rather than navigating into the authenticated app.
+- The confirmation link returns to the callback route, which verifies the link and persists the session.
+- A password-reset link establishes a recovery session. The callback routes to the recovery form, which calls `completePasswordReset`.
+- Successful password updates sign out the recovery session and return to sign-in.
 - Sign-out is scoped to the current device.
-- The service normalizes email addresses and maps Auth errors to non-sensitive user-facing messages. It does not log credentials or tokens.
+- Errors are mapped to non-sensitive user-facing messages. Credentials and tokens are not logged.
 
-## Not included yet
+## Scope and exclusions
 
-- Registration, login, email-verification, and password-reset screens.
-- An authenticated route guard and app-wide session provider.
-- Social sign-in providers.
-- Database profile provisioning, profile tables, or RLS policies.
-- End-to-end testing against real email delivery and physical iOS / Android devices.
+This authentication-only change does not create profile tables, database migrations, RLS policies, social sign-in providers, or profile provisioning. Profile creation and onboarding remain separate product work.
 
-These are separate follow-up implementation steps. Do not create profile tables or broaden the database schema as part of authentication-only work.
+## Verification still required
+
+- Run repository CI (lint and TypeScript checks).
+- Test signup, confirmation email delivery, sign-in, sign-out, password recovery, and session persistence against the hosted Supabase project.
+- Test the deep-link callback on physical iOS and Android development builds.
+
+A passing CI run does not prove hosted email delivery or device deep-link behavior.
