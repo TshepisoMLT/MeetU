@@ -5,7 +5,7 @@ import {
   hasPassword,
   mapAuthErrorCode,
   normalizeEmailOrNull,
-} from '../src/lib/backend/auth-utils.mjs';
+} from '../../src/lib/backend/auth-utils.mjs';
 
 test('normalizes valid email addresses', () => {
   assert.equal(normalizeEmailOrNull('  Person.Example@Example.COM  '), 'person.example@example.com');
