@@ -1,4 +1,4 @@
-import type { AuthChangeEvent, Session, User } from '@supabase/supabase-js';
+import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
 
 import { supabase } from '@/lib/backend/supabase';
 import { createAuthService } from './auth-service.mjs';
