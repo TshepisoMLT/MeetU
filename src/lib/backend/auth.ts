@@ -1,6 +1,7 @@
 import type { AuthChangeEvent, Session, User } from '@supabase/supabase-js';
 
 import { supabase } from '@/lib/backend/supabase';
+import { hasPassword, mapAuthErrorCode, normalizeEmailOrNull } from '@/lib/backend/auth-utils.mjs';
 
 export const AUTH_CALLBACK_URL = 'meetu://auth/callback';
 
@@ -32,9 +33,9 @@ export class MeetUAuthError extends Error {
 }
 
 function normalizeEmail(email: string): string {
-  const normalized = email.trim().toLowerCase();
+  const normalized = normalizeEmailOrNull(email);
 
-  if (!normalized || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) {
+  if (!normalized) {
     throw new MeetUAuthError('invalid_input', 'Enter a valid email address.');
   }
 
@@ -42,34 +43,33 @@ function normalizeEmail(email: string): string {
 }
 
 function validatePassword(password: string): void {
-  if (!password) {
+  if (!hasPassword(password)) {
     throw new MeetUAuthError('invalid_input', 'Enter your password.');
   }
 }
 
 function mapAuthError(error: { code?: string | null }): MeetUAuthError {
-  switch (error.code) {
+  const code = mapAuthErrorCode(error.code);
+
+  switch (code) {
     case 'invalid_credentials':
-    case 'user_not_found':
       return new MeetUAuthError(
-        'invalid_credentials',
+        code,
         'The email address or password is incorrect.',
       );
     case 'email_not_confirmed':
       return new MeetUAuthError(
-        'email_not_confirmed',
+        code,
         'Verify your email address before signing in.',
       );
     case 'weak_password':
-    case 'password_too_short':
       return new MeetUAuthError(
-        'weak_password',
+        code,
         'Choose a stronger password and try again.',
       );
-    case 'over_email_send_rate_limit':
-    case 'over_request_rate_limit':
+    case 'rate_limited':
       return new MeetUAuthError(
-        'rate_limited',
+        code,
         'Too many attempts. Wait a moment and try again.',
       );
     default:
