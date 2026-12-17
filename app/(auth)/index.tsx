@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 
-import { AuthButton, AuthLink, AuthShell } from '@/components/auth/auth-ui';
+import { AuthButton, AuthShell } from '@/components/auth/auth-ui';
 
 export default function WelcomeScreen() {
   const router = useRouter();
@@ -16,7 +16,6 @@ export default function WelcomeScreen() {
         variant="secondary"
         onPress={() => router.push('/(auth)/sign-in')}
       />
-      <AuthLink label="Continue as a guest is not available yet" onPress={() => undefined} />
     </AuthShell>
   );
 }
