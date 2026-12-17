@@ -1,205 +1,33 @@
 import type { AuthChangeEvent, Session, User } from '@supabase/supabase-js';
 
 import { supabase } from '@/lib/backend/supabase';
-import { hasPassword, mapAuthErrorCode, normalizeEmailOrNull } from '@/lib/backend/auth-utils.mjs';
+import { createAuthService } from './auth-service.mjs';
 
-export const AUTH_CALLBACK_URL = 'meetu://auth/callback';
+export { AUTH_CALLBACK_URL, MeetUAuthError } from './auth-service.mjs';
+export type { AuthFailureCode, AuthResult, SignUpResult } from './auth-service.mjs';
 
-export type AuthResult = {
-  user: User | null;
-  session: Session | null;
-};
-
-export type SignUpResult = AuthResult & {
-  emailConfirmationRequired: boolean;
-};
-
-export type AuthFailureCode =
-  | 'invalid_credentials'
-  | 'email_not_confirmed'
-  | 'weak_password'
-  | 'rate_limited'
-  | 'invalid_input'
-  | 'unknown';
-
-export class MeetUAuthError extends Error {
-  constructor(
-    public readonly code: AuthFailureCode,
-    message: string,
-  ) {
-    super(message);
-    this.name = 'MeetUAuthError';
-  }
-}
-
-function normalizeEmail(email: string): string {
-  const normalized = normalizeEmailOrNull(email);
-
-  if (!normalized) {
-    throw new MeetUAuthError('invalid_input', 'Enter a valid email address.');
-  }
-
-  return normalized;
-}
-
-function validatePassword(password: string): void {
-  if (!hasPassword(password)) {
-    throw new MeetUAuthError('invalid_input', 'Enter your password.');
-  }
-}
-
-function mapAuthError(error: { code?: string | null }): MeetUAuthError {
-  const code = mapAuthErrorCode(error.code);
-
-  switch (code) {
-    case 'invalid_credentials':
-      return new MeetUAuthError(
-        code,
-        'The email address or password is incorrect.',
-      );
-    case 'email_not_confirmed':
-      return new MeetUAuthError(
-        code,
-        'Verify your email address before signing in.',
-      );
-    case 'weak_password':
-      return new MeetUAuthError(
-        code,
-        'Choose a stronger password and try again.',
-      );
-    case 'rate_limited':
-      return new MeetUAuthError(
-        code,
-        'Too many attempts. Wait a moment and try again.',
-      );
-    default:
-      return new MeetUAuthError(
-        'unknown',
-        'We could not complete that request. Please try again.',
-      );
-  }
-}
+const authService = createAuthService(supabase);
 
 /** Register an account. A session is returned only when email confirmation is not required. */
-export async function signUpWithEmail(
-  email: string,
-  password: string,
-): Promise<SignUpResult> {
-  const normalizedEmail = normalizeEmail(email);
-  validatePassword(password);
-
-  const { data, error } = await supabase.auth.signUp({
-    email: normalizedEmail,
-    password,
-    options: {
-      emailRedirectTo: AUTH_CALLBACK_URL,
-    },
-  });
-
-  if (error) {
-    throw mapAuthError(error);
-  }
-
-  return {
-    user: data.user,
-    session: data.session,
-    emailConfirmationRequired: !data.session,
-  };
-}
+export const signUpWithEmail = authService.signUpWithEmail;
 
 /** Sign in an existing account using email and password. */
-export async function signInWithEmail(
-  email: string,
-  password: string,
-): Promise<AuthResult> {
-  const normalizedEmail = normalizeEmail(email);
-  validatePassword(password);
-
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: normalizedEmail,
-    password,
-  });
-
-  if (error) {
-    throw mapAuthError(error);
-  }
-
-  return {
-    user: data.user,
-    session: data.session,
-  };
-}
+export const signInWithEmail = authService.signInWithEmail;
 
 /** Resend the account confirmation email using the registered address. */
-export async function resendSignupConfirmation(email: string): Promise<void> {
-  const normalizedEmail = normalizeEmail(email);
-
-  const { error } = await supabase.auth.resend({
-    type: 'signup',
-    email: normalizedEmail,
-    options: {
-      emailRedirectTo: AUTH_CALLBACK_URL,
-    },
-  });
-
-  if (error) {
-    throw mapAuthError(error);
-  }
-}
+export const resendSignupConfirmation = authService.resendSignupConfirmation;
 
 /** Request a password-reset email. The callback establishes a recovery session. */
-export async function requestPasswordReset(email: string): Promise<void> {
-  const normalizedEmail = normalizeEmail(email);
-
-  const { error } = await supabase.auth.resetPasswordForEmail(normalizedEmail, {
-    redirectTo: AUTH_CALLBACK_URL,
-  });
-
-  if (error) {
-    throw mapAuthError(error);
-  }
-}
+export const requestPasswordReset = authService.requestPasswordReset;
 
 /** Set a new password after the recovery callback has established a session. */
-export async function completePasswordReset(password: string): Promise<User> {
-  validatePassword(password);
-
-  const { data, error } = await supabase.auth.updateUser({ password });
-
-  if (error) {
-    throw mapAuthError(error);
-  }
-
-  return data.user;
-}
+export const completePasswordReset = authService.completePasswordReset;
 
 /** Sign out only this device; other active sessions remain unaffected. */
-export async function signOut(): Promise<void> {
-  const { error } = await supabase.auth.signOut({ scope: 'local' });
+export const signOut = authService.signOut;
 
-  if (error) {
-    throw mapAuthError(error);
-  }
-}
+export const getCurrentSession = (): Promise<Session | null> => authService.getCurrentSession();
 
-export async function getCurrentSession(): Promise<Session | null> {
-  const { data, error } = await supabase.auth.getSession();
-
-  if (error) {
-    throw mapAuthError(error);
-  }
-
-  return data.session;
-}
-
-export function subscribeToAuthChanges(
+export const subscribeToAuthChanges = (
   callback: (event: AuthChangeEvent, session: Session | null) => void,
-): { unsubscribe: () => void } {
-  const {
-    data: { subscription },
-  } = supabase.auth.onAuthStateChange(callback);
-
-  return {
-    unsubscribe: () => subscription.unsubscribe(),
-  };
-}
+): { unsubscribe: () => void } => authService.subscribeToAuthChanges(callback);
