@@ -1,11 +1,17 @@
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 import { Compass, House, MessageCircle, Settings } from 'lucide-react-native';
 
+import { AuthLoadingView } from '@/components/auth/auth-ui';
+import { useAuth } from '@/lib/backend/auth-provider';
 import { dimensions, typography, useTheme } from '@/theme';
 
 export default function TabLayout() {
+  const { isLoading, session } = useAuth();
   const { theme } = useTheme();
   const { colors } = theme;
+
+  if (isLoading) return <AuthLoadingView />;
+  if (!session) return <Redirect href="/(auth)" />;
 
   const tabIconColor = (focused: boolean) => (focused ? colors.textPrimary : colors.textSecondary);
   const tabIconFill = (focused: boolean) => (focused ? colors.textPrimary : 'none');
@@ -27,13 +33,9 @@ export default function TabLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ focused }) => (
-            <House
-              size={dimensions.iconLg}
-              color={tabIconColor(focused)}
-              fill={tabIconFill(focused)}
-            />
+            <House size={dimensions.iconLg} color={tabIconColor(focused)} fill={tabIconFill(focused)} />
           ),
-          headerShown:true
+          headerShown: true,
         }}
       />
       <Tabs.Screen
@@ -41,11 +43,7 @@ export default function TabLayout() {
         options={{
           title: 'Discover',
           tabBarIcon: ({ focused }) => (
-            <Compass
-              size={dimensions.iconLg}
-              color={tabIconColor(focused)}
-              fill={tabIconFill(focused)}
-            />
+            <Compass size={dimensions.iconLg} color={tabIconColor(focused)} fill={tabIconFill(focused)} />
           ),
         }}
       />
@@ -54,11 +52,7 @@ export default function TabLayout() {
         options={{
           title: 'Messages',
           tabBarIcon: ({ focused }) => (
-            <MessageCircle
-              size={dimensions.iconLg}
-              color={tabIconColor(focused)}
-              fill={tabIconFill(focused)}
-            />
+            <MessageCircle size={dimensions.iconLg} color={tabIconColor(focused)} fill={tabIconFill(focused)} />
           ),
         }}
       />

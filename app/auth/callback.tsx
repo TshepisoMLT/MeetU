@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Text, View } from 'react-native';
 import * as Linking from 'expo-linking';
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 
+import { AuthButton, AuthLoadingView, AuthNotice, AuthShell } from '@/components/auth/auth-ui';
 import { handleSupabaseAuthCallback } from '@/lib/backend/auth-callback';
 
 type CallbackState = 'processing' | 'recovery' | 'error';
@@ -14,51 +14,27 @@ export default function AuthCallbackScreen() {
   const [state, setState] = useState<CallbackState>('processing');
 
   useEffect(() => {
-    if (!url || processedUrl.current === url) {
-      return;
-    }
-
+    if (!url || processedUrl.current === url) return;
     processedUrl.current = url;
 
     void handleSupabaseAuthCallback(url)
       .then((result) => {
-        if (result.flow === 'recovery') {
-          setState('recovery');
-          return;
-        }
-
-        router.replace('/(tabs)');
+        setState(result.flow === 'recovery' ? 'recovery' : 'processing');
+        if (result.flow === 'authentication') router.replace('/(tabs)');
       })
-      .catch(() => {
-        setState('error');
-      });
+      .catch(() => setState('error'));
   }, [router, url]);
 
+  if (state === 'processing') return <AuthLoadingView />;
+  if (state === 'recovery') return <Redirect href="/(auth)/recover?mode=update" />;
+
   return (
-    <View
-      style={{
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 24,
-      }}
+    <AuthShell
+      title="Link could not be verified"
+      description="This authentication link may have expired or already been used. Request a new link and try again."
     >
-      {state === 'processing' ? (
-        <>
-          <ActivityIndicator />
-          <Text style={{ marginTop: 16 }}>Verifying your link…</Text>
-        </>
-      ) : state === 'recovery' ? (
-        <Text style={{ textAlign: 'center' }}>
-          Your recovery link has been verified. Password reset will be available
-          when the MeetU password recovery screen is implemented.
-        </Text>
-      ) : (
-        <Text style={{ textAlign: 'center' }}>
-          This authentication link is invalid or has expired. Please request a
-          new link and try again.
-        </Text>
-      )}
-    </View>
+      <AuthNotice message="The link is invalid or expired." />
+      <AuthButton label="Back to sign in" onPress={() => router.replace('/(auth)/sign-in')} />
+    </AuthShell>
   );
 }
