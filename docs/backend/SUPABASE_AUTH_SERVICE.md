@@ -68,18 +68,20 @@ Run the authentication unit tests with:
 pnpm test:unit
 ```
 
-The current dependency-free Node test suite covers:
+The current dependency-free Node test suite exercises the authentication service with a fake Supabase client. It covers:
 
-- Email trimming, lowercasing, and malformed-address rejection.
-- Empty-password validation without inventing a product password policy.
-- Mapping Supabase credential, confirmation, weak-password, and rate-limit errors to safe application error codes.
-- Generic handling of unknown or missing provider error codes.
+- Sign-up payloads, email normalization, and the email-confirmation-required result.
+- Sign-in payloads and returned sessions.
+- Rejection of invalid input before any Supabase request.
+- Mapping provider errors to non-sensitive application errors.
+- Confirmation resend and password-recovery redirect URLs.
+- Password updates and device-local sign-out.
+- Session lookup and auth-state subscription cleanup.
 
-These tests exercise the extracted pure rules used by the authentication service. They do not call the hosted Supabase project and do not prove that email delivery or session persistence works.
+These are service-level tests using a controlled fake client. They do not call the hosted Supabase project and do not prove that email delivery or real session persistence works.
 
 ## Verification still required
 
-- Run repository CI (lint, TypeScript checks, and authentication unit tests).
 - Test signup, confirmation email delivery, sign-in, sign-out, password recovery, and session persistence against the hosted Supabase project.
 - Test the deep-link callback on physical iOS and Android development builds.
 
