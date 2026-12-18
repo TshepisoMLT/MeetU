@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { router, useFocusEffect } from 'expo-router';
 import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, Text, View, type FlatListProps } from 'react-native';
 
-import { HomeHeader } from '@/components/navigation/home-header';
+import { HomeHeader } from '@/features/feed/components/home-header';
 import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/features/feed/components/post';
 import { mockCurrentUserStoryPreview, mockStories } from '@/features/stories/data/mock-stories';
 import { currentUser } from '@/data/demo-users';
