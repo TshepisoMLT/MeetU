@@ -3,7 +3,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, Text, View, type FlatListProps } from 'react-native';
 
 import { HomeHeader } from '@/components/navigation/home-header';
-import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/components/post';
+import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/features/feed/components/post';
 import { mockCurrentUserStoryPreview, mockStories } from '@/data/mock-stories';
 import { currentUser } from '@/data/mock-data';
 import { StoryCreationSheet } from '@/features/stories/creation/story-creation-sheet';
