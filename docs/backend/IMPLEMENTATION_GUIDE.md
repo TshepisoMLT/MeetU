@@ -1,9 +1,11 @@
 # MeetU Backend Implementation Guide
 
+> **Superseded guidance:** This roadmap was originally drafted for Clerk + Supabase third-party authentication. The approved architecture now uses **Supabase Auth as the sole identity provider**. Do not execute the Clerk-specific phases, packages, JWT bridge, or dashboard setup described in this legacy roadmap. Use [SUPABASE_AUTH.md](./SUPABASE_AUTH.md) for the current implementation and remaining verification work.
+
 > **Status:** Approved implementation roadmap pending product-owner decisions recorded below  
 > **Target:** MeetU Mobile — `TshepisoMLT/MeetU`  
 > **Client:** Expo + React Native + TypeScript + Expo Router  
-> **Identity:** Clerk  
+> **Identity:** Supabase Auth  
 > **Backend platform:** Supabase (PostgreSQL, Data API, Storage, Edge Functions, selected Realtime)  
 > **Delivery model:** Incremental, migration-driven, security-first vertical slices
 
