@@ -10,7 +10,7 @@ import { clearStoryDraft } from '@/features/stories/creation/services/draft-stor
 import { saveStorySequenceLocally } from '@/features/stories/creation/services/story-publishing';
 import type { StoryDraftItem } from '@/features/stories/creation/types';
 import type { StoryTextAlignment, StoryTextOverlay, StoryTextStyle, StoryTextColor } from '@/features/stories/types';
-import { currentUser } from '@/data/mock-data';
+import { currentUser } from '@/data/demo-users';
 import { typography, useTheme } from '@/theme';
 
 function StoryVideoPreview({ uri }: { uri: string }) {
