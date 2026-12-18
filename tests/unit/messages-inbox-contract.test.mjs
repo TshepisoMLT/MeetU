@@ -12,7 +12,7 @@ test('Messages route delegates to the feature screen and keeps the four-tab navi
     read('../../src/features/messages/components/messages-search-bar.tsx'),
   ]);
 
-  assert.match(route, /features\\/messages\\/screens\\/messages-inbox-screen/);
+  assert.match(route, /features\/messages\/screens\/messages-inbox-screen/);
   assert.match(inbox, /export function MessagesInbox/);
   assert.match(tabs, /name="index"/);
   assert.match(tabs, /name="discover"/);
@@ -20,8 +20,8 @@ test('Messages route delegates to the feature screen and keeps the four-tab navi
   assert.match(tabs, /name="settings"/);
   assert.doesNotMatch(tabs, /name="create"|name="profile"/);
   assert.match(searchBar, /Search messages/);
-  assert.match(inbox, /router\\.push\\('\/new-message'\\)/);
-  assert.match(inbox, /router\\.push\\('\/activity'\\)/);
+  assert.match(inbox, /router\.push\('\/new-message'\)/);
+  assert.match(inbox, /router\.push\('\/activity'\)/);
 });
 
 test('Conversation list supports grouped conversations, unread, muted, presence and local actions', async () => {
@@ -32,7 +32,7 @@ test('Conversation list supports grouped conversations, unread, muted, presence 
     read('../../src/features/messages/services/conversation-storage.ts'),
   ]);
 
-  assert.match(types, /type: 'direct' \\| 'group'/);
+  assert.match(types, /type: 'direct' \| 'group'/);
   assert.match(types, /contentType: MessageContentType/);
   assert.match(data, /type: 'group'/);
   assert.match(data, /unreadCount: 1/);
@@ -59,7 +59,7 @@ test('Message search groups people, groups and messages and formats activity tim
   assert.match(results, /HighlightedText/);
   assert.match(results, /onSelectMessage/);
   assert.match(time, /Yesterday/);
-  assert.match(inbox, /setTimeout\\(\\(\\) => setDebouncedQuery/);
+  assert.match(inbox, /setTimeout\(\(\) => setDebouncedQuery/);
   assert.match(inbox, /No results found|SearchResults/);
 });
 
