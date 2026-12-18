@@ -41,7 +41,7 @@ test('image failures have a fallback and overflow scrim is themed', async () => 
 });
 
 test('gallery uses paging only in the full-screen viewer', async () => {
-  const gallery = await read('../../app/image-gallery.tsx');
+  const gallery = await read('../../src/features/feed/screens/image-gallery-screen.tsx');
   assert.match(gallery, /horizontal/);
   assert.match(gallery, /pagingEnabled/);
   const grid = await read(post('image-grid.tsx'));
