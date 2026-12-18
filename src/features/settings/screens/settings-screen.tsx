@@ -27,7 +27,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { currentUser } from '@/data/mock-data';
+import { currentUser } from '@/data/demo-users';
 import {
   typography,
   useTheme,
