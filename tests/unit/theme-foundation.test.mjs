@@ -53,7 +53,7 @@ test('NativeWind stylesheet scans both route and source trees', async () => {
 
 test('Home tab uses its custom header without a navigator header', async () => {
   const tabs = await read('../../app/(tabs)/_layout.tsx');
-  const home = await read('../../app/(tabs)/index.tsx');
+  const home = await read('../../src/features/feed/screens/home-feed-screen.tsx');
 
   assert.match(tabs, /name="index"[\s\S]*?headerShown: false/);
   assert.match(home, /<HomeHeader\s*\/>/);

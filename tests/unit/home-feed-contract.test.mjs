@@ -5,7 +5,7 @@ import test from 'node:test';
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
 test('Home uses one vertical FlatList and keeps Stories in its list header', async () => {
-  const source = await read('../../app/(tabs)/index.tsx');
+  const source = await read('../../src/features/feed/screens/home-feed-screen.tsx');
   assert.match(source, /<FlatList/);
   assert.match(source, /ListHeaderComponent={storiesHeader}/);
   assert.match(source, /<HomeHeader\s*\/>/);
@@ -15,7 +15,7 @@ test('Home uses one vertical FlatList and keeps Stories in its list header', asy
 });
 
 test('Home preserves the feed renderer and adds the creation sheet outside the list', async () => {
-  const source = await read('../../app/(tabs)/index.tsx');
+  const source = await read('../../src/features/feed/screens/home-feed-screen.tsx');
   assert.match(source, /switch \(item\.type\)/);
   assert.match(source, /keyExtractor/);
   assert.match(source, /item\.post\.id/);
@@ -24,7 +24,7 @@ test('Home preserves the feed renderer and adds the creation sheet outside the l
 });
 
 test('Home feed still has one vertical list and story list is independently horizontal', async () => {
-  const source = await read('../../app/(tabs)/index.tsx');
+  const source = await read('../../src/features/feed/screens/home-feed-screen.tsx');
   const storyList = await read('../../src/features/stories/components/stories-list.tsx');
   assert.equal((source.match(/<FlatList\s/g) ?? []).length, 1);
   assert.match(storyList, /horizontal/);
