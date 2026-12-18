@@ -34,6 +34,7 @@ import {
   type ThemePreference,
 } from '@/theme';
 import type { User as MeetUUser } from '@/types/models';
+import { signOut } from '@/lib/backend/auth';
 
 import { SettingsRow } from '../components/settings-row';
 import { SettingsSection } from '../components/settings-section';
@@ -263,10 +264,13 @@ export default function SettingsOverview() {
         {
           text: 'Log Out',
           style: 'destructive',
-          onPress: () => Alert.alert(
-            'Log out unavailable',
-            'Authentication is not connected yet, so no account has been signed out.',
-          ),
+          onPress: async () => {
+            try {
+              await signOut();
+            } catch {
+              Alert.alert('Unable to log out', 'Please try again.');
+            }
+          },
         },
       ],
     );
