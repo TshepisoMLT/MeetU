@@ -3,12 +3,12 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
-const post = (name) => `../../src/features/feed/components/post/${name}`;
+const post = (name) => '../../src/features/feed/components/post/' + name;
 
 test('text post composes feature-owned post card primitives', async () => {
   const source = await read(post('text-only-post.tsx'));
   for (const component of ['PostCard', 'PostHeader', 'TextPostBody', 'PostActions', 'LikesSummary', 'CommentPreview', 'CommentComposer']) {
-    assert.match(source, new RegExp('<' + component + '\\\\b'));
+    assert.match(source, new RegExp('<' + component + '\\b'));
   }
 });
 
@@ -54,7 +54,7 @@ test('post components consume central theme tokens instead of local color values
   const sources = await Promise.all(paths.map(read));
   for (const source of sources) {
     assert.match(source, /useTheme/);
-    assert.doesNotMatch(source, /#[0-9a-fA-F]{3,8}\\b/);
+    assert.doesNotMatch(source, /#[0-9a-fA-F]{3,8}\b/);
   }
 });
 
