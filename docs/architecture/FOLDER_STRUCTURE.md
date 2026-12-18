@@ -1,0 +1,69 @@
+# Folder structure
+
+This is the intended organisation for the current MeetU application. It is a guide to ownership, not a requirement to create empty placeholder folders.
+
+```text
+MeetU/
+├── app/                         # Expo Router routes and layouts
+│   ├── (tabs)/
+│   ├── conversation/
+│   └── ...route entry points
+├── assets/                      # Fonts, app icons, and static images
+├── docs/                        # Product, architecture, and implementation docs
+├── src/
+│   ├── components/              # Cross-feature UI and global navigation
+│   │   ├── navigation/
+│   │   └── ui/
+│   ├── features/
+│   │   ├── feed/
+│   │   │   ├── components/
+│   │   │   │   └── post/
+│   │   │   ├── hooks/
+│   │   │   ├── services/
+│   │   │   ├── data/
+│   │   │   ├── screens/
+│   │   │   ├── types.ts
+│   │   │   └── utils/
+│   │   ├── stories/
+│   │   │   ├── components/
+│   │   │   ├── creation/
+│   │   │   ├── screens/
+│   │   │   ├── hooks/
+│   │   │   ├── services/
+│   │   │   ├── data/
+│   │   │   ├── types.ts
+│   │   │   └── utils/
+│   │   ├── messages/
+│   │   │   ├── components/
+│   │   │   ├── screens/
+│   │   │   ├── hooks/
+│   │   │   ├── services/
+│   │   │   ├── data/
+│   │   │   ├── types.ts
+│   │   │   └── utils/
+│   │   ├── discovery/
+│   │   ├── profiles/
+│   │   ├── settings/
+│   │   ├── notifications/
+│   │   ├── social-graph/
+│   │   └── moderation/
+│   ├── lib/                     # Infrastructure adapters
+│   ├── theme/                   # Central theme and semantic tokens
+│   ├── shared/                  # Truly cross-feature types/hooks/utils
+│   └── data/                    # Truly cross-feature fixtures only
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   └── e2e/
+└── .github/                     # CI and repository automation
+```
+
+## Current migration notes
+
+- Expo Router routes remain in root `app/`; do not relocate them to `src/app/`.
+- Feed-owned post components live in `src/features/feed/components/post/`.
+- `src/components/post/index.ts` remains temporarily as a deprecated compatibility barrel. New imports should use `@/features/feed/components/post`.
+- Stories-specific components and creation logic remain inside `src/features/stories/`.
+- Messages remains the canonical messaging feature; do not introduce a parallel `messaging/` module.
+- The existing central theme structure remains in `src/theme/`.
+- Feature screen extraction and further data/type consolidation should happen incrementally, with import and route tests after each move.
