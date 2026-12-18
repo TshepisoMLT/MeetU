@@ -1,8 +1,8 @@
 import imageFixtures from './image-posts.json';
 import textFixtures from './text-posts.json';
 import videoFixtures from './video-posts.json';
-import type { CommentRecord } from '@/types/comment';
-import type { ImagePostRecord, Post, TextPostRecord, VideoPostRecord } from '@/types/post';
+import type { CommentRecord } from '@/features/feed/types/comment';
+import type { ImagePostRecord, Post, TextPostRecord, VideoPostRecord } from '@/features/feed/types/post';
 import { dummyComments } from './comments';
 
 type RawPost<T> = Omit<T, 'comments'> & { commentIds: string[] };
