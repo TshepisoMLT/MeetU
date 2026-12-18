@@ -19,7 +19,6 @@ MeetU/
 │   │   │   ├── components/
 │   │   │   │   └── post/
 │   │   │   ├── hooks/
-│   │   ├── feed/
 │   │   │   ├── data/
 │   │   │   ├── screens/
 │   │   │   ├── types/
