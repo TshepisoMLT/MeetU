@@ -3,17 +3,17 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const readJson = async (name) => JSON.parse(
-  await readFile(new URL(`../../src/data/dummy/${name}.json`, import.meta.url), 'utf8'),
+  await readFile(new URL(`../../src/features/feed/data/fixtures/${name}.json`, import.meta.url), 'utf8'),
 );
 
-const [users, comments, textPosts, imagePosts, videoPosts] = await Promise.all([
-  readJson('users'),
+const [comments, textPosts, imagePosts, videoPosts] = await Promise.all([
   readJson('comments'),
   readJson('text-posts'),
   readJson('image-posts'),
   readJson('video-posts'),
 ]);
 
+const users = JSON.parse(await readFile(new URL('../../src/data/demo-users.json', import.meta.url), 'utf8'));
 const posts = [...textPosts, ...imagePosts, ...videoPosts];
 const userIds = new Set(users.map((user) => user.id));
 const commentById = new Map(comments.map((comment) => [comment.id, comment]));
@@ -124,8 +124,8 @@ test('all post and comment timestamps are valid deterministic ISO 8601 strings',
 });
 
 test('the Home Feed compatibility adapter consumes the central dataset', async () => {
-  const adapter = await readFile(new URL('../../src/data/mock-data.ts', import.meta.url), 'utf8');
-  const barrel = await readFile(new URL('../../src/data/dummy/index.ts', import.meta.url), 'utf8');
+  const adapter = await readFile(new URL('../../src/features/feed/data/demo-feed-data.ts', import.meta.url), 'utf8');
+  const barrel = await readFile(new URL('../../src/features/feed/data/index.ts', import.meta.url), 'utf8');
   assert.match(adapter, /dummyPosts/);
   assert.match(adapter, /hydrateFeedPost/);
   assert.match(barrel, /dummyUsers/);
@@ -133,6 +133,7 @@ test('the Home Feed compatibility adapter consumes the central dataset', async (
   assert.match(barrel, /dummyImagePosts/);
   assert.match(barrel, /dummyVideoPosts/);
   assert.match(barrel, /dummyPosts/);
-  assert.match(barrel, /getDummyUserById/);
   assert.match(barrel, /getDummyPostById/);
+  const usersModule = await readFile(new URL('../../src/data/demo-users.ts', import.meta.url), 'utf8');
+  assert.match(usersModule, /getDummyUserById/);
 });
