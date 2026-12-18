@@ -61,7 +61,7 @@ test('creation sheet supports all actions and dismissal without a full-screen Mo
 });
 
 test('story previews are sourced from sequences and expired sequences are omitted', async () => {
-  const source = await read('../../src/data/mock-stories.ts');
+  const source = await read('../../src/features/stories/data/mock-stories.ts');
   assert.match(source, /mockStorySequences/);
   assert.match(source, /getActiveStoryItems\(sequence\)/);
   assert.match(source, /activeItems\.length === 0/);

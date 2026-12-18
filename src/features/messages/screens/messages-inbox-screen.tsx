@@ -10,7 +10,7 @@ import {
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { demoUsers } from '@/data/mock-data';
+import { demoUsers } from '@/data/demo-users';
 import { dimensions, typography, useTheme } from '@/theme';
 
 import { useConversations } from '../hooks/use-conversations';

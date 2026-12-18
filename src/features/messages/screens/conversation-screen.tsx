@@ -4,7 +4,7 @@ import { Image, Pressable, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { demoUsers } from '@/data/mock-data';
+import { demoUsers } from '@/data/demo-users';
 import { getConversations } from '@/features/messages/services/conversation-storage';
 import type { Conversation } from '@/features/messages/types';
 import { typography, useTheme } from '@/theme';

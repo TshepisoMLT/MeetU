@@ -54,8 +54,8 @@ test('only one feed video can be active and players are released on unmount', as
 test('Home renders video fixtures from the centralized dataset', async () => {
   const [screen, adapter, videos] = await Promise.all([
     read('../../app/(tabs)/index.tsx'),
-    read('../../src/data/mock-data.ts'),
-    read('../../src/data/dummy/video-posts.json'),
+    read('../../src/features/feed/data/demo-feed-data.ts'),
+    read('../../src/features/feed/data/fixtures/video-posts.json'),
   ]);
   assert.match(screen, /<VideoOnlyPost/);
   assert.match(adapter, /export const mockVideoPosts/);

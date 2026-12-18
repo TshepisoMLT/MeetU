@@ -4,7 +4,7 @@ import { Image, Pressable, ScrollView, Text, TextInput, View } from 'react-nativ
 import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { demoUsers } from '@/data/mock-data';
+import { demoUsers } from '@/data/demo-users';
 import { typography, useTheme } from '@/theme';
 
 export default function NewMessageScreen() {

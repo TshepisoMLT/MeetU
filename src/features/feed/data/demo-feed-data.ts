@@ -1,6 +1,6 @@
-import type { CommentRecord } from '@/types/comment';
-import type { Post } from '@/types/post';
-import type { User } from '@/types/models';
+import type { CommentRecord } from '@/features/feed/types/comment';
+import type { Post } from '@/features/feed/types/post';
+import { demoUsers, getDummyUserById } from '@/data/demo-users';
 import type {
   FeedPost,
   FeedPostRecord,
@@ -15,18 +15,8 @@ import {
   dummyImagePosts,
   dummyPosts,
   dummyTextPosts,
-  dummyUsers,
   dummyVideoPosts,
-  getDummyUserById,
-} from '@/data/dummy';
-
-export { dummyUsers as demoUsers };
-export const currentUser: User = {
-  id: 'current-user',
-  username: 'meetu_user',
-  displayName: 'MeetU User',
-  avatarUrl: null,
-};
+} from '@/features/feed/data';
 
 export const mockTextPosts = dummyTextPosts;
 export const mockImagePosts = dummyImagePosts;
@@ -50,7 +40,7 @@ function hydratePost(post: Post): PostEngagementData {
   if (!author) throw new Error(`Missing dummy post author: ${post.authorId}`);
 
   const comments = post.comments.map(hydrateComment);
-  const likes: PostLike[] = dummyUsers.slice(1, 4).map((user) => ({
+  const likes: PostLike[] = demoUsers.slice(1, 4).map((user) => ({
     id: `like-${post.id}-${user.id}`,
     username: user.username,
     avatarUrl: user.avatarUrl,

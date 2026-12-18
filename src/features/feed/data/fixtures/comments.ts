@@ -1,5 +1,5 @@
 import commentFixtures from './comments.json';
-import type { CommentRecord } from '@/types/comment';
+import type { CommentRecord } from '@/features/feed/types/comment';
 
 export const dummyComments = commentFixtures as CommentRecord[];
 

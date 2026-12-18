@@ -1,5 +1,5 @@
-import type { CommentRecord } from '@/types/comment';
-import type { ImagePostRecord, Post, TextPostRecord, VideoPostRecord } from '@/types/post';
+import type { CommentRecord } from '@/features/feed/types/comment';
+import type { ImagePostRecord, Post, TextPostRecord, VideoPostRecord } from '@/features/feed/types/post';
 import type { User } from '@/types/models';
 
 export type PostComment = Omit<CommentRecord, 'authorId' | 'postId'> & { author: User };

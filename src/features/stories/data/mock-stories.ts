@@ -1,7 +1,7 @@
 import type { StoryPreview, StorySequence } from '@/features/stories/types';
 import type { User } from '@/types/models';
 import { getActiveStoryItems } from '@/features/stories/utils/story-ordering';
-import { currentUser, demoUsers } from './mock-data';
+import { currentUser, demoUsers } from '@/data/demo-users';
 
 const DAY = 24 * 60 * 60 * 1000;
 const now = Date.now();
