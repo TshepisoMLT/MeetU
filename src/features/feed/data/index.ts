@@ -1,8 +1,8 @@
-export { dummyComments, getDummyCommentById, getDummyCommentsByPostId } from './comments';
+export { dummyComments, getDummyCommentById, getDummyCommentsByPostId } from './fixtures/comments';
 export {
   dummyTextPosts,
   dummyImagePosts,
   dummyVideoPosts,
   dummyPosts,
   getDummyPostById,
-} from './posts';
+} from './fixtures/posts';
