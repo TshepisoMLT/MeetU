@@ -41,7 +41,7 @@ test('camera and gallery use Expo media APIs and app-owned storage', async () =>
 
 test('Home keeps the canonical Stories row and connects creation actions', async () => {
   const [home, row] = await Promise.all([
-    read('../../app/(tabs)/index.tsx'),
+    read('../../src/features/feed/screens/home-feed-screen.tsx'),
     read('../../src/features/stories/components/stories-section.tsx'),
   ]);
   assert.match(home, /<StoryCreationSheet/);
