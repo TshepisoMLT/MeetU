@@ -1,4 +1,4 @@
-import { MessagesInbox } from '@/features/messages/components/messages-inbox';
+import { MessagesInbox } from '@/features/messages/screens/messages-inbox-screen';
 
 export default function MessagesScreen() {
   return <MessagesInbox />;

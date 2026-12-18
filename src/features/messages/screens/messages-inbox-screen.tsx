@@ -20,9 +20,9 @@ import {
 } from '../services/conversation-storage';
 import { searchMessages } from '../utils/search';
 import type { Conversation } from '../types';
-import { ConversationRow } from './conversation-row';
-import { MessagesSearchBar } from './messages-search-bar';
-import { SearchResults } from './search-results';
+import { ConversationRow } from '../components/conversation-row';
+import { MessagesSearchBar } from '../components/messages-search-bar';
+import { SearchResults } from '../components/search-results';
 
 function ConversationSkeleton() {
   const { theme } = useTheme();

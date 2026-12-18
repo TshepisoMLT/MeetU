@@ -35,8 +35,8 @@ import {
 } from '@/theme';
 import type { User as MeetUUser } from '@/types/models';
 
-import { SettingsRow } from '../components/settings-row';
-import { SettingsSection } from '../components/settings-section';
+import { SettingsRow } from './settings-row';
+import { SettingsSection } from './settings-section';
 
 type SettingItem = {
   title: string;
