@@ -35,6 +35,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
 
+      - name: Capture regenerated pnpm lockfile for verification
+        uses: actions/upload-artifact@v4
+        with:
+          name: regenerated-pnpm-lockfile
+          path: pnpm-lock.yaml
+          if-no-files-found: error
+
       - name: TypeScript
         run: pnpm typecheck
 
