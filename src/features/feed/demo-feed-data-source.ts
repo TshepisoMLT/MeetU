@@ -1,4 +1,4 @@
-import { hydrateFeedPost, mockFeedPosts } from '@/data/mock-data';
+import { hydrateFeedPost, mockFeedPosts } from '@/features/feed/data/demo-feed-data';
 import type { FeedDataSource, FeedPageRequest } from './types';
 
 /**
