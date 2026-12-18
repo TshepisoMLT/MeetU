@@ -26,14 +26,14 @@ Two options are under consideration.
 | Option | Responsibilities | Status |
 | --- | --- | --- |
 | Supabase Auth | Registration, login, sessions, and recovery | Recommended |
-| Clerk | Authentication and session management | Alternative |
+| Supabase Auth | Authentication and session management | Selected |
 
 **Decision required:** Select one authentication provider.
 
 Do not implement both providers as independent authentication authorities.
 
 - If Supabase Auth is selected, use it with the Supabase database and Row Level Security policies.
-- If Clerk is selected, define how its identities map securely to the database before implementation.
+- Supabase Auth is the sole identity provider. Use the authenticated Supabase user ID as the canonical identity; enforce application-data access with PostgreSQL RLS.
 
 ## 7.3 Database
 

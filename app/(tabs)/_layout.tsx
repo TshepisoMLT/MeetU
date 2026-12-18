@@ -1,11 +1,17 @@
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 import { Compass, House, MessageCircle, Settings } from 'lucide-react-native';
 
+import { AuthLoadingView } from '@/components/auth/auth-ui';
+import { useAuth } from '@/lib/backend/auth-provider';
 import { dimensions, typography, useTheme } from '@/theme';
 
 export default function TabLayout() {
+  const { isLoading, session } = useAuth();
   const { theme } = useTheme();
   const { colors } = theme;
+
+  if (isLoading) return <AuthLoadingView />;
+  if (!session) return <Redirect href="/(auth)" />;
 
   const tabIconColor = (focused: boolean) => (focused ? colors.textPrimary : colors.textSecondary);
   const tabIconFill = (focused: boolean) => (focused ? colors.textPrimary : 'none');
@@ -22,58 +28,18 @@ export default function TabLayout() {
           borderTopColor: colors.divider,
         },
       }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          headerShown: false,
-          tabBarIcon: ({ focused }) => (
-            <House
-              size={dimensions.iconLg}
-              color={tabIconColor(focused)}
-              fill={tabIconFill(focused)}
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="discover"
-        options={{
-          title: 'Discover',
-          headerShown: false,
-          tabBarIcon: ({ focused }) => (
-            <Compass
-              size={dimensions.iconLg}
-              color={tabIconColor(focused)}
-              fill={tabIconFill(focused)}
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="messages"
-        options={{
-          title: 'Messages',
-          headerShown: false,
-          tabBarIcon: ({ focused }) => (
-            <MessageCircle
-              size={dimensions.iconLg}
-              color={tabIconColor(focused)}
-              fill={tabIconFill(focused)}
-            />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="settings"
-        options={{
-          title: 'Settings',
-          headerShown: false,
-          tabBarIcon: ({ focused }) => (
-            <Settings size={dimensions.iconLg} color={tabIconColor(focused)} />
-          ),
-        }}
-      />
+      <Tabs.Screen name="index" options={{ title: 'Home', headerShown: false, tabBarIcon: ({ focused }) => (
+        <House size={dimensions.iconLg} color={tabIconColor(focused)} fill={tabIconFill(focused)} />
+      ) }} />
+      <Tabs.Screen name="discover" options={{ title: 'Discover', headerShown: false, tabBarIcon: ({ focused }) => (
+        <Compass size={dimensions.iconLg} color={tabIconColor(focused)} fill={tabIconFill(focused)} />
+      ) }} />
+      <Tabs.Screen name="messages" options={{ title: 'Messages', headerShown: false, tabBarIcon: ({ focused }) => (
+        <MessageCircle size={dimensions.iconLg} color={tabIconColor(focused)} fill={tabIconFill(focused)} />
+      ) }} />
+      <Tabs.Screen name="settings" options={{ title: 'Settings', headerShown: false, tabBarIcon: ({ focused }) => (
+        <Settings size={dimensions.iconLg} color={tabIconColor(focused)} />
+      ) }} />
     </Tabs>
   );
 }
