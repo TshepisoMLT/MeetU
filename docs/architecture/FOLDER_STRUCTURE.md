@@ -16,6 +16,7 @@ MeetU/
 │   ├── features/
 │   │   ├── feed/
 │   │   │   ├── components/
+│   │   │   │   ├── home-header/
 │   │   │   │   └── post/
 │   │   │   ├── hooks/
 │   │   │   ├── data/
