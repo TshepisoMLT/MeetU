@@ -1,12 +1,14 @@
 # MeetU Backend Engineering Documentation
 
+> **Architecture decision update — 18 December 2026:** Supabase Auth is MeetU's sole identity provider. This supersedes the legacy Clerk-specific identity, JWT, integration and ADR guidance below. Do not implement Clerk or a third-party Clerk-to-Supabase token bridge. The current mobile authentication implementation is documented in [SUPABASE_AUTH.md](./SUPABASE_AUTH.md).
+
 **Document type:** Architecture and engineering specification\
 **Project:** MeetU Mobile\
 **Status:** Proposed baseline --- implementation decisions must be
 verified against the repository and current provider documentation\
 **Primary client:** Expo / React Native / TypeScript\
 **Backend platform:** Supabase\
-**Identity provider:** Clerk\
+**Identity provider:** Supabase Auth\
 **Database:** Supabase PostgreSQL
 
 ------------------------------------------------------------------------
