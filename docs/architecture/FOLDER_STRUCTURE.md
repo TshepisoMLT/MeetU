@@ -11,8 +11,7 @@ MeetU/
 ├── assets/                      # Fonts, app icons, and static images
 ├── docs/                        # Product, architecture, and implementation docs
 ├── src/
-│   ├── components/              # Cross-feature UI and global navigation
-│   │   ├── navigation/
+│   ├── components/              # Cross-feature reusable UI
 │   │   └── ui/
 │   ├── features/
 │   │   ├── feed/
@@ -68,7 +67,6 @@ MeetU/
 - Use the owning feature for placeholder screens too; a placeholder is still a screen implementation, not a reason to put feature UI in the route layer.
 - Feed-owned UI components live in `src/features/feed/components/`, including the Home-only header in `home-header/` and post components in `post/`.
 - Feed-owned post and comment domain records live in `src/features/feed/types/`; keep them out of the global `src/types/` directory.
-- `src/components/post/index.ts` remains temporarily as a deprecated compatibility barrel. New imports should use `@/features/feed/components/post`.
 - Stories-specific components and creation logic remain inside `src/features/stories/`; do not add Stories UI to the shared component layer.
 - Messages remains the canonical messaging feature; do not introduce a parallel `messaging/` module.
 - The existing central theme structure remains in `src/theme/`.
