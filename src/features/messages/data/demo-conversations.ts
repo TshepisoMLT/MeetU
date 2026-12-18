@@ -1,4 +1,4 @@
-import { demoUsers } from '@/data/mock-data';
+import { demoUsers } from '@/data/demo-users';
 
 import type { Conversation } from '../types';
 
