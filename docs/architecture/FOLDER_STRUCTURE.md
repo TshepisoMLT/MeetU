@@ -19,9 +19,12 @@ MeetU/
 │   │   │   ├── components/
 │   │   │   │   └── post/
 │   │   │   ├── hooks/
-│   │   │   ├── services/
+│   │   ├── feed/
 │   │   │   ├── data/
 │   │   │   ├── screens/
+│   │   │   ├── types/
+│   │   │   │   ├── comment.ts
+│   │   │   │   └── post.ts
 │   │   │   ├── types.ts
 │   │   │   └── utils/
 │   │   ├── stories/
@@ -62,8 +65,10 @@ MeetU/
 
 - Expo Router routes remain in root `app/`; do not relocate them to `src/app/`.
 - Feed-owned post components live in `src/features/feed/components/post/`.
+- Feed-owned post and comment domain records live in `src/features/feed/types/`; keep them out of the global `src/types/` directory.
 - `src/components/post/index.ts` remains temporarily as a deprecated compatibility barrel. New imports should use `@/features/feed/components/post`.
 - Stories-specific components and creation logic remain inside `src/features/stories/`.
 - Messages remains the canonical messaging feature; do not introduce a parallel `messaging/` module.
 - The existing central theme structure remains in `src/theme/`.
+- Cross-feature domain types such as the shared User model remain in `src/types/` until a dedicated shared-domain boundary is established.
 - Feature screen extraction and further data/type consolidation should happen incrementally, with import and route tests after each move.
