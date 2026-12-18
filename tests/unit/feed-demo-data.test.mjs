@@ -128,7 +128,6 @@ test('the Home Feed compatibility adapter consumes the central dataset', async (
   const barrel = await readFile(new URL('../../src/features/feed/data/index.ts', import.meta.url), 'utf8');
   assert.match(adapter, /dummyPosts/);
   assert.match(adapter, /hydrateFeedPost/);
-  assert.match(barrel, /dummyUsers/);
   assert.match(barrel, /dummyTextPosts/);
   assert.match(barrel, /dummyImagePosts/);
   assert.match(barrel, /dummyVideoPosts/);
@@ -136,4 +135,5 @@ test('the Home Feed compatibility adapter consumes the central dataset', async (
   assert.match(barrel, /getDummyPostById/);
   const usersModule = await readFile(new URL('../../src/data/demo-users.ts', import.meta.url), 'utf8');
   assert.match(usersModule, /getDummyUserById/);
+  assert.match(usersModule, /demoUsers/);
 });
