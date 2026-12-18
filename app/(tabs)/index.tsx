@@ -4,8 +4,8 @@ import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, Text, Vi
 
 import { HomeHeader } from '@/components/navigation/home-header';
 import { ImageOnlyPost, TextOnlyPost, VideoOnlyPost } from '@/features/feed/components/post';
-import { mockCurrentUserStoryPreview, mockStories } from '@/data/mock-stories';
-import { currentUser } from '@/data/mock-data';
+import { mockCurrentUserStoryPreview, mockStories } from '@/features/stories/data/mock-stories';
+import { currentUser } from '@/data/demo-users';
 import { StoryCreationSheet } from '@/features/stories/creation/story-creation-sheet';
 import { appendStoryDraftItems, getLocalStorySequences } from '@/features/stories/creation/services/draft-storage';
 import { pickStoryMedia } from '@/features/stories/creation/services/media-picker';
