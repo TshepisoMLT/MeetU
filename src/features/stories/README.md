@@ -1,25 +1,30 @@
 # Stories feature
 
-Stories owns the Home Stories Row, preview ordering, story preview models and the Story Creation entry sheet.
+Stories owns the Home Stories row, preview ordering, story preview models, and local story creation/viewing flows.
 
-## Data model
+## Ownership
 
-- `StoryItem` is an image, video or text item with its own publication and expiry timestamps.
-- `StorySequence` groups a user's published items. Appending a new item should add it to the end; existing item timestamps remain unchanged.
-- `StoryPreview` contains only row presentation data and does not expose full story content.
-
-`getActiveStoryItems` filters expired items at the preview boundary. It does not mutate sequences or extend expiry.
+- `components/`: reusable Stories row and preview UI.
+- `creation/`: story composition, draft state, media selection/validation/storage, and publishing boundary.
+- `types.ts`: shared Stories domain and preview types.
+- `utils/`: story ordering and expiry helpers.
+- Expo Router route files in root `app/` are entry points only; feature implementation should remain here.
 
 ## Home integration
 
 The Home screen retains one vertical feed FlatList. `StoriesSection` is supplied as its `ListHeaderComponent`, and its nested list scrolls horizontally.
 
-Add Story is always first. Your Story is shown separately when the current user's active sequence has items. Other stories are sorted by unmuted/muted grouping, then unseen/viewed within each group. Muted and unseen are independent fields.
+Add Story is first. The current user's active story is shown separately when present. Other stories are ordered using the feature's ordering utility. Muted and unseen are independent states; muted stories are grouped after unmuted stories and retain their unseen indicator.
 
 ## Creation integration
 
-`StoryCreationSheet` is an in-screen overlay, not a React Native Modal. It supports backdrop dismissal, downward pan dismissal and Android back dismissal. Selection invokes the typed `onSelect` callback only after the close animation completes.
+The creation flow supports camera, gallery, text story, editing, local draft persistence, and a local story viewer. The route entry points are in `app/story-*.tsx`; domain logic and reusable UI belong to this feature.
 
-The current app does not contain dedicated camera capture, device media picker, Text Story editor or Story Viewer routes. The sheet therefore exposes the typed action callback; the Home integration reports those destinations as not yet available rather than routing to unrelated screens. Implement the destination screens separately and connect them through `StoryCreationAction`.
+Local draft persistence and local media handling do not imply production backend persistence, remote upload, moderation, or server-side expiry. Those require separate implementation and product decisions.
 
-No backend persistence, media processing, upload or viewer lifecycle is implemented.
+## Boundaries
+
+- Keep Stories-specific types, hooks, services, and utilities inside this feature.
+- Do not place Stories components in the global `src/components/` directory.
+- Consume central theme tokens; do not create a Stories-specific colour palette.
+- Keep route files thin and avoid duplicating screen logic between routes and feature modules.

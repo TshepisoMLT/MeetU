@@ -3,12 +3,13 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
+const storyScreen = (name) => '../../src/features/stories/screens/' + name;
 
 test('creation workflow publishes into the canonical Stories sequence model', async () => {
   const [types, publishing, viewer] = await Promise.all([
     read('../../src/features/stories/types.ts'),
     read('../../src/features/stories/creation/services/story-publishing.ts'),
-    read('../../app/story-viewer.tsx'),
+    read(storyScreen('story-viewer-screen.tsx')),
   ]);
   assert.match(types, /userId: string/);
   assert.match(types, /type: 'image';\s*uri: string/);
@@ -24,7 +25,7 @@ test('creation workflow publishes into the canonical Stories sequence model', as
 
 test('camera and gallery use Expo media APIs and app-owned storage', async () => {
   const [camera, picker, storage, manifest] = await Promise.all([
-    read('../../app/story-camera.tsx'),
+    read(storyScreen('story-camera-screen.tsx')),
     read('../../src/features/stories/creation/services/media-picker.ts'),
     read('../../src/features/stories/creation/services/media-storage.ts'),
     read('../../app.json'),

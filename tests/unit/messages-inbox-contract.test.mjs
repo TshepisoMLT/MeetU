@@ -4,15 +4,16 @@ import test from 'node:test';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
-test('Messages tab renders the inbox and keeps the existing four-tab navigation', async () => {
+test('Messages route delegates to the feature screen and keeps the four-tab navigation', async () => {
   const [route, tabs, inbox, searchBar] = await Promise.all([
     read('../../app/(tabs)/messages.tsx'),
     read('../../app/(tabs)/_layout.tsx'),
-    read('../../src/features/messages/components/messages-inbox.tsx'),
+    read('../../src/features/messages/screens/messages-inbox-screen.tsx'),
     read('../../src/features/messages/components/messages-search-bar.tsx'),
   ]);
 
-  assert.match(route, /MessagesInbox/);
+  assert.match(route, /features\/messages\/screens\/messages-inbox-screen/);
+  assert.match(inbox, /export function MessagesInbox/);
   assert.match(tabs, /name="index"/);
   assert.match(tabs, /name="discover"/);
   assert.match(tabs, /name="messages"/);
@@ -49,7 +50,7 @@ test('Message search groups people, groups and messages and formats activity tim
     read('../../src/features/messages/utils/search.ts'),
     read('../../src/features/messages/components/search-results.tsx'),
     read('../../src/features/messages/utils/format-time.ts'),
-    read('../../src/features/messages/components/messages-inbox.tsx'),
+    read('../../src/features/messages/screens/messages-inbox-screen.tsx'),
   ]);
 
   assert.match(search, /people/);
@@ -63,15 +64,17 @@ test('Message search groups people, groups and messages and formats activity tim
 });
 
 test('Inbox destinations exist and do not claim to send messages or use a backend', async () => {
-  const [compose, activity, conversation] = await Promise.all([
-    read('../../app/new-message.tsx'),
+  const [compose, activity, conversationRoute, conversationScreen] = await Promise.all([
+    read('../../src/features/messages/screens/new-message-screen.tsx'),
     read('../../app/activity.tsx'),
     read('../../app/conversation/[conversationId].tsx'),
+    read('../../src/features/messages/screens/conversation-screen.tsx'),
   ]);
 
   assert.match(compose, /New Message/);
   assert.match(activity, /Activity/);
-  assert.match(conversation, /Conversation/);
-  assert.match(conversation, /Sending and receiving messages are not part/);
-  assert.doesNotMatch(conversation, /supabase|clerk/i);
+  assert.match(conversationRoute, /features\/messages\/screens\/conversation-screen/);
+  assert.match(conversationScreen, /Conversation/);
+  assert.match(conversationScreen, /Sending and receiving messages are not part/);
+  assert.doesNotMatch(conversationScreen, /supabase|clerk/i);
 });

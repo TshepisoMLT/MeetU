@@ -1,7 +1,7 @@
 import { VolumeX } from 'lucide-react-native';
 import { Pressable, Text, View } from 'react-native';
 
-import { PostAvatar } from '@/components/post/post-avatar';
+import { PostAvatar } from '@/features/feed/components/post';
 import { dimensions, typography, useTheme } from '@/theme';
 import type { StoryPreview } from '../types';
 import { StoryRing } from './story-ring';

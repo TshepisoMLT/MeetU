@@ -3,16 +3,17 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
+const post = (name) => '../../src/features/feed/components/post/' + name;
 
-test('video post composes the shared post and engagement components', async () => {
-  const source = await read('../../src/components/post/video-only-post.tsx');
+test('video post composes feature-owned post and engagement components', async () => {
+  const source = await read(post('video-only-post.tsx'));
   for (const component of ['PostCard', 'PostHeader', 'TextPostBody', 'VideoPlayer', 'PostActions', 'LikesSummary', 'CommentPreview', 'CommentComposer']) {
     assert.match(source, new RegExp('<' + component + '\\b'));
   }
 });
 
 test('video player is a landscape contained player with explicit user playback', async () => {
-  const source = await read('../../src/components/post/video-player.tsx');
+  const source = await read(post('video-player.tsx'));
   assert.match(source, /aspectRatio: 16 \/ 9/);
   assert.match(source, /contentFit="contain"/);
   assert.match(source, /nativeControls={false}/);
@@ -21,7 +22,7 @@ test('video player is a landscape contained player with explicit user playback',
 });
 
 test('video player supports seek, time updates, audio and fullscreen controls', async () => {
-  const source = await read('../../src/components/post/video-player.tsx');
+  const source = await read(post('video-player.tsx'));
   assert.match(source, /timeUpdateEventInterval = 0\.25/);
   assert.match(source, /player\.currentTime =/);
   assert.match(source, /Mute video/);
@@ -31,7 +32,7 @@ test('video player supports seek, time updates, audio and fullscreen controls', 
 });
 
 test('video player has loading, buffering, error retry and replay states', async () => {
-  const source = await read('../../src/components/post/video-player.tsx');
+  const source = await read(post('video-player.tsx'));
   assert.match(source, /ActivityIndicator/);
   assert.match(source, /isBuffering/);
   assert.match(source, /status === 'error'/);
@@ -42,7 +43,7 @@ test('video player has loading, buffering, error retry and replay states', async
 test('only one feed video can be active and players are released on unmount', async () => {
   const [registry, player] = await Promise.all([
     read('../../src/features/feed/video-playback-registry.ts'),
-    read('../../src/components/post/video-player.tsx'),
+    read(post('video-player.tsx')),
   ]);
   assert.match(registry, /activeVideo\.player\.pause\(\)/);
   assert.match(registry, /pauseVideoPlaybackIfNotVisible/);

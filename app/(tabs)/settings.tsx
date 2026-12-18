@@ -1,5 +1,1 @@
-import SettingsOverview from '@/features/settings/components/settings-overview';
-
-export default function SettingsScreen() {
-  return <SettingsOverview />;
-}
+export { default } from '@/features/settings/screens/settings-screen';

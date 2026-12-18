@@ -1,12 +1,2 @@
-export { CommentComposer } from './comment-composer';
-export { CommentPreview } from './comment-preview';
-export { ImageGrid } from './image-grid';
-export { ImageOnlyPost } from './image-only-post';
-export { ImagePostContent } from './image-post-content';
-export { LikesSummary } from './likes-summary';
-export { PostActions } from './post-actions';
-export { PostAvatar } from './post-avatar';
-export { PostCard } from './post-card';
-export { PostHeader } from './post-header';
-export { TextOnlyPost } from './text-only-post';
-export { VideoOnlyPost } from './video-only-post';
+/** @deprecated Import post UI from '@/features/feed/components/post'. */
+export * from '@/features/feed/components/post';
