@@ -145,6 +145,8 @@ importers:
         specifier: ~6.0.3
         version: 6.0.3
 
+packages:
+
   2g@1.0.1:
     resolution: {integrity: sha512-+uViadKOS/wwR4pFu5g8TPn3QHpKqoX19JHCnp8k/3cLpImdcXozwvZA6Q/5PeW3AcU8neL8faaMidBcv7o8CA==}
     hasBin: true
@@ -5474,6 +5476,8 @@ importers:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
 
 
+
+snapshots:
 
   2g@1.0.1(typescript@6.0.3):
     optionalDependencies:
