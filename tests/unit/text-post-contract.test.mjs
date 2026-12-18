@@ -60,7 +60,7 @@ test('post components consume central theme tokens instead of local color values
 
 test('Home feed renders text fixtures from the centralized dataset', async () => {
   const [screen, posts, users, comments] = await Promise.all([
-    read('../../app/(tabs)/index.tsx'),
+    read('../../src/features/feed/screens/home-feed-screen.tsx'),
     read('../../src/features/feed/data/fixtures/text-posts.json'),
     read('../../src/data/demo-users.json'),
     read('../../src/features/feed/data/fixtures/comments.json'),
