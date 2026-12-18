@@ -3,28 +3,28 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
-const post = (name) => `../../src/features/feed/components/post/${name}`;
+const post = (name) => '../../src/features/feed/components/post/' + name;
 
 test('video post composes feature-owned post and engagement components', async () => {
   const source = await read(post('video-only-post.tsx'));
   for (const component of ['PostCard', 'PostHeader', 'TextPostBody', 'VideoPlayer', 'PostActions', 'LikesSummary', 'CommentPreview', 'CommentComposer']) {
-    assert.match(source, new RegExp('<' + component + '\\\\b'));
+    assert.match(source, new RegExp('<' + component + '\\b'));
   }
 });
 
 test('video player is a landscape contained player with explicit user playback', async () => {
   const source = await read(post('video-player.tsx'));
-  assert.match(source, /aspectRatio: 16 \\/ 9/);
+  assert.match(source, /aspectRatio: 16 \/ 9/);
   assert.match(source, /contentFit="contain"/);
   assert.match(source, /nativeControls={false}/);
-  assert.match(source, /claimVideoPlayback\\(player, postId\\)/);
-  assert.doesNotMatch(source, /\\.play\\(\\);\\s*\\}\\s*\\);/);
+  assert.match(source, /claimVideoPlayback\(player, postId\)/);
+  assert.doesNotMatch(source, /\.play\(\);\s*\}\s*\);/);
 });
 
 test('video player supports seek, time updates, audio and fullscreen controls', async () => {
   const source = await read(post('video-player.tsx'));
-  assert.match(source, /timeUpdateEventInterval = 0\\.25/);
-  assert.match(source, /player\\.currentTime =/);
+  assert.match(source, /timeUpdateEventInterval = 0\.25/);
+  assert.match(source, /player\.currentTime =/);
   assert.match(source, /Mute video/);
   assert.match(source, /Unmute video/);
   assert.match(source, /enterFullscreen/);
@@ -36,8 +36,8 @@ test('video player has loading, buffering, error retry and replay states', async
   assert.match(source, /ActivityIndicator/);
   assert.match(source, /isBuffering/);
   assert.match(source, /status === 'error'/);
-  assert.match(source, /replaceAsync\\(uri\\)/);
-  assert.match(source, /player\\.replay\\(\\)/);
+  assert.match(source, /replaceAsync\(uri\)/);
+  assert.match(source, /player\.replay\(\)/);
 });
 
 test('only one feed video can be active and players are released on unmount', async () => {
@@ -45,9 +45,9 @@ test('only one feed video can be active and players are released on unmount', as
     read('../../src/features/feed/video-playback-registry.ts'),
     read(post('video-player.tsx')),
   ]);
-  assert.match(registry, /activeVideo\\.player\\.pause\\(\\)/);
+  assert.match(registry, /activeVideo\.player\.pause\(\)/);
   assert.match(registry, /pauseVideoPlaybackIfNotVisible/);
-  assert.match(player, /releaseVideoPlayback\\(player\\)/);
+  assert.match(player, /releaseVideoPlayback\(player\)/);
   assert.match(player, /state !== 'active'/);
 });
 
@@ -59,9 +59,9 @@ test('Home renders video fixtures from the centralized dataset', async () => {
   ]);
   assert.match(screen, /<VideoOnlyPost/);
   assert.match(adapter, /export const mockVideoPosts/);
-  assert.match(videos, /720p-5s\\.mp4/);
-  assert.match(videos, /bun33s\\.mp4/);
-  assert.match(videos, /sintel1m720p\\.mp4/);
+  assert.match(videos, /720p-5s\.mp4/);
+  assert.match(videos, /bun33s\.mp4/);
+  assert.match(videos, /sintel1m720p\.mp4/);
 });
 
 test('video dependency matches the current Expo SDK 58 recommendation', async () => {
