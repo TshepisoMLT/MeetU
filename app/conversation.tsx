@@ -1,13 +1,1 @@
-import { MessageSquareText } from 'lucide-react-native';
-
-import { PlaceholderScreen } from '@/components/ui/placeholder-screen';
-
-export default function ConversationScreen() {
-  return (
-    <PlaceholderScreen
-      title="Conversation"
-      description="Your messages with this person will show up here."
-      icon={MessageSquareText}
-    />
-  );
-}
+export { default } from '@/features/messages/screens/conversation-placeholder-screen';

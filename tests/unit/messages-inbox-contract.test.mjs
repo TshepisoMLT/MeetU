@@ -64,15 +64,17 @@ test('Message search groups people, groups and messages and formats activity tim
 });
 
 test('Inbox destinations exist and do not claim to send messages or use a backend', async () => {
-  const [compose, activity, conversationRoute, conversationScreen] = await Promise.all([
+  const [compose, activityRoute, activityScreen, conversationRoute, conversationScreen] = await Promise.all([
     read('../../src/features/messages/screens/new-message-screen.tsx'),
     read('../../app/activity.tsx'),
+    read('../../src/features/notifications/screens/activity-screen.tsx'),
     read('../../app/conversation/[conversationId].tsx'),
     read('../../src/features/messages/screens/conversation-screen.tsx'),
   ]);
 
   assert.match(compose, /New Message/);
-  assert.match(activity, /Activity/);
+  assert.match(activityRoute, /features\/notifications\/screens\/activity-screen/);
+  assert.match(activityScreen, /Activity/);
   assert.match(conversationRoute, /features\/messages\/screens\/conversation-screen/);
   assert.match(conversationScreen, /Conversation/);
   assert.match(conversationScreen, /Sending and receiving messages are not part/);
