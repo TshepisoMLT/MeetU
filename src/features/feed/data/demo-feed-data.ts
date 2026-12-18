@@ -1,5 +1,5 @@
-import type { CommentRecord } from '@/types/comment';
-import type { Post } from '@/types/post';
+import type { CommentRecord } from '@/features/feed/types/comment';
+import type { Post } from '@/features/feed/types/post';
 import { demoUsers, getDummyUserById } from '@/data/demo-users';
 import type {
   FeedPost,
