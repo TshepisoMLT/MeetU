@@ -4,7 +4,7 @@ MeetU is a cross-platform social application built with Expo and React Native. T
 
 ## Current scope
 
-The current milestone focuses on the mobile UI foundation: navigation, reusable components, the central theme system, and NativeWind integration. Authentication providers, database clients, backend services and API integrations are intentionally deferred.
+The current milestone includes the mobile UI foundation (navigation, reusable components, the central theme system, and NativeWind integration) plus email/password authentication backed by Supabase Auth. Supabase Auth is the sole authentication provider. Database-backed social features, file storage, realtime messaging and server-side functions remain follow-up work.
 
 ## Technology stack
 
@@ -15,6 +15,7 @@ The current milestone focuses on the mobile UI foundation: navigation, reusable 
 - Expo Router (file-based navigation)
 - NativeWind 5 release candidate with Tailwind CSS 4
 - React Native Reanimated and Worklets
+- Supabase Auth (email/password authentication and persistent sessions)
 - Lucide React Native icons
 - Inter font family
 - pnpm
@@ -136,4 +137,6 @@ The target backend architecture, domain model, security requirements, testing st
 
 ## Backend integrations
 
-Supabase, Clerk, authentication providers, database clients, backend services and backend-dependent functionality are not part of this foundation milestone.
+Supabase Auth is integrated as MeetU's sole authentication provider. The implemented email/password flows include account registration, sign-in, email-confirmation resend, password recovery and update, sign-out, session lookup, and auth-state subscription. The Supabase client persists sessions using AsyncStorage.
+
+Supabase PostgreSQL data access for social features, Row Level Security policies for product data, Storage, Realtime and Edge Functions are not yet implemented. Do not add Clerk or another authentication provider.
