@@ -43,16 +43,16 @@ select is((select count(*) from public.posts), 1::bigint, 'another authenticated
 select is((select count(*) from public.home_feed_posts), 1::bigint, 'the feed view excludes private-profile posts');
 
 select lives_ok(
-  $$insert into public.post_likes (post_id, user_id) values ('20000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000003')$$,
+  'insert into public.post_likes (post_id, user_id) values (''20000000-0000-4000-8000-000000000001'', ''10000000-0000-4000-8000-000000000003'')',
   'authenticated user can like a visible public post'
 );
 select throws_ok(
-  $$insert into public.post_likes (post_id, user_id) values ('20000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000003')$$,
+  'insert into public.post_likes (post_id, user_id) values (''20000000-0000-4000-8000-000000000001'', ''10000000-0000-4000-8000-000000000003'')',
   '23505',
   'duplicate likes are rejected by the unique constraint'
 );
 select throws_ok(
-  $$insert into public.post_likes (post_id, user_id) values ('20000000-0000-4000-8000-000000000002', '10000000-0000-4000-8000-000000000003')$$,
+  'insert into public.post_likes (post_id, user_id) values (''20000000-0000-4000-8000-000000000002'', ''10000000-0000-4000-8000-000000000003'')',
   '42501',
   'users cannot like posts on private profiles'
 );
@@ -81,21 +81,21 @@ select throws_ok(
 );
 
 select lives_ok(
-  $$insert into public.comments (id, post_id, author_id, body) values ('30000000-0000-4000-8000-000000000001', '20000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000003', 'A public comment')$$,
+  'insert into public.comments (id, post_id, author_id, body) values (''30000000-0000-4000-8000-000000000001'', ''20000000-0000-4000-8000-000000000001'', ''10000000-0000-4000-8000-000000000003'', ''A public comment'')',
   'authenticated user can comment on a visible public post'
 );
 select throws_ok(
-  $$insert into public.comments (post_id, author_id, body) values ('20000000-0000-4000-8000-000000000002', '10000000-0000-4000-8000-000000000003', 'A private post comment')$$,
+  'insert into public.comments (post_id, author_id, body) values (''20000000-0000-4000-8000-000000000002'', ''10000000-0000-4000-8000-000000000003'', ''A private post comment'')',
   '42501',
   'users cannot comment on posts from private profiles'
 );
 select throws_ok(
-  $$insert into public.comments (post_id, author_id, body) values ('20000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'Forged author')$$,
+  'insert into public.comments (post_id, author_id, body) values (''20000000-0000-4000-8000-000000000001'', ''10000000-0000-4000-8000-000000000001'', ''Forged author'')',
   '42501',
   'users cannot create comments on behalf of another account'
 );
 select lives_ok(
-  $$insert into public.comment_likes (comment_id, user_id) values ('30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000003')$$,
+  'insert into public.comment_likes (comment_id, user_id) values (''30000000-0000-4000-8000-000000000001'', ''10000000-0000-4000-8000-000000000003'')',
   'authenticated user can like a visible comment'
 );
 
@@ -111,7 +111,7 @@ select is(
 reset role;
 set local role anon;
 select throws_ok(
-  $$select * from public.posts$$,
+  'select * from public.posts',
   '42501',
   'anonymous users cannot read the feed tables'
 );
