@@ -61,3 +61,14 @@ test('pagination removes duplicates against existing posts and within the incomi
   assert.match(hook, /const seenIds = new Set\(current\.map\(\(item\) => item\.post\.id\)\);/);
   assert.match(hook, /page\.items\.filter\(\(item\) => \{\s*if \(seenIds\.has\(item\.post\.id\)\) return false;\s*seenIds\.add\(item\.post\.id\);\s*return true;\s*\}\)/);
 });
+
+test('refresh errors with existing posts are shown as refresh feedback, not pagination failures', async () => {
+  const hook = await read('../../src/features/feed/use-home-feed.ts');
+  const screen = await read('../../src/features/feed/screens/home-feed-screen.tsx');
+  assert.match(hook, /errorKind,\s*refresh,/);
+  assert.match(screen, /errorKind === 'refresh' && error && posts\.length > 0/);
+  assert.match(screen, /accessibilityLabel="Retry feed refresh"/);
+  assert.match(screen, /onPress={retry}/);
+  assert.match(screen, /errorKind === 'more' && error && posts\.length > 0/);
+  assert.doesNotMatch(screen, /if \(error && posts\.length > 0\)/);
+});
