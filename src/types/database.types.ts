@@ -24,7 +24,7 @@ export type Database = {
         Insert: {
           comment_id: string
           created_at?: string
-          user_id: string
+          user_id?: string
         }
         Update: {
           comment_id?: string
@@ -60,7 +60,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
-          author_id: string
+          author_id?: string
           body: string
           created_at?: string
           deleted_at?: string | null
@@ -111,7 +111,7 @@ export type Database = {
         Insert: {
           created_at?: string
           post_id: string
-          user_id: string
+          user_id?: string
         }
         Update: {
           created_at?: string
@@ -152,7 +152,7 @@ export type Database = {
         Insert: {
           created_at?: string
           post_id: string
-          user_id: string
+          user_id?: string
         }
         Update: {
           created_at?: string
@@ -248,7 +248,7 @@ export type Database = {
         Insert: {
           created_at?: string
           post_id: string
-          user_id: string
+          user_id?: string
         }
         Update: {
           created_at?: string
