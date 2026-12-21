@@ -35,7 +35,7 @@ insert into pg_temp.test_results values (ok((select relrowsecurity from pg_class
 
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '10000000-0000-4000-8000-000000000002', true);
-insert into pg_temp.test_results values (is((select count(*) from public.posts), 1::bigint, 'private-profile author can still read their own post'));
+insert into pg_temp.test_results values (is((select count(*) from public.posts), 2::bigint, 'private-profile author can read their own post and public posts'));
 
 reset role;
 set local role authenticated;
@@ -51,16 +51,19 @@ insert into pg_temp.test_results values (lives_ok(
 insert into pg_temp.test_results values (throws_ok(
   'insert into public.post_likes (post_id, user_id) values (''20000000-0000-4000-8000-000000000001'', ''10000000-0000-4000-8000-000000000003'')',
   '23505',
+  null,
   'duplicate likes are rejected by the unique constraint'
 ));
 insert into pg_temp.test_results values (throws_ok(
   'insert into public.post_likes (post_id, user_id) values (''20000000-0000-4000-8000-000000000002'', ''10000000-0000-4000-8000-000000000003'')',
   '42501',
+  null,
   'users cannot like posts on private profiles'
 ));
 insert into pg_temp.test_results values (throws_ok(
   'insert into public.post_likes (post_id, user_id) values (''20000000-0000-4000-8000-000000000001'', ''10000000-0000-4000-8000-000000000001'')',
   '42501',
+  null,
   'users cannot create likes on behalf of another account'
 ));
 insert into pg_temp.test_results values (lives_ok(
@@ -70,6 +73,7 @@ insert into pg_temp.test_results values (lives_ok(
 insert into pg_temp.test_results values (throws_ok(
   'insert into public.post_reposts (post_id, user_id) values (''20000000-0000-4000-8000-000000000001'', ''10000000-0000-4000-8000-000000000003'')',
   '23505',
+  null,
   'duplicate reposts are rejected by the unique constraint'
 ));
 insert into pg_temp.test_results values (lives_ok(
@@ -79,6 +83,7 @@ insert into pg_temp.test_results values (lives_ok(
 insert into pg_temp.test_results values (throws_ok(
   'insert into public.post_bookmarks (post_id, user_id) values (''20000000-0000-4000-8000-000000000001'', ''10000000-0000-4000-8000-000000000003'')',
   '23505',
+  null,
   'duplicate bookmarks are rejected by the unique constraint'
 ));
 
@@ -89,11 +94,13 @@ insert into pg_temp.test_results values (lives_ok(
 insert into pg_temp.test_results values (throws_ok(
   'insert into public.comments (post_id, author_id, body) values (''20000000-0000-4000-8000-000000000002'', ''10000000-0000-4000-8000-000000000003'', ''A private post comment'')',
   '42501',
+  null,
   'users cannot comment on posts from private profiles'
 ));
 insert into pg_temp.test_results values (throws_ok(
   'insert into public.comments (post_id, author_id, body) values (''20000000-0000-4000-8000-000000000001'', ''10000000-0000-4000-8000-000000000001'', ''Forged author'')',
   '42501',
+  null,
   'users cannot create comments on behalf of another account'
 ));
 insert into pg_temp.test_results values (lives_ok(
@@ -115,6 +122,7 @@ set local role anon;
 insert into pg_temp.test_results values (throws_ok(
   'select * from public.posts',
   '42501',
+  null,
   'anonymous users cannot read the feed tables'
 ));
 
