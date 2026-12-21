@@ -93,8 +93,12 @@ export function useHomeFeed(source: FeedDataSource = demoFeedDataSource) {
       const page = await source.getPage({ cursor, pageSize: PAGE_SIZE });
       if (requestVersion !== requestVersionRef.current) return;
       setPosts((current) => {
-        const existingIds = new Set(current.map((item) => item.post.id));
-        const uniqueItems = page.items.filter((item) => !existingIds.has(item.post.id));
+        const seenIds = new Set(current.map((item) => item.post.id));
+        const uniqueItems = page.items.filter((item) => {
+          if (seenIds.has(item.post.id)) return false;
+          seenIds.add(item.post.id);
+          return true;
+        });
         return uniqueItems.length ? [...current, ...uniqueItems] : current;
       });
       setCursor(page.nextCursor);
