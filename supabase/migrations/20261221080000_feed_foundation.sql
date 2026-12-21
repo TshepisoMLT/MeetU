@@ -148,6 +148,15 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function private.handle_new_auth_user();
 
+-- Backfill any accounts that existed before this migration was applied.
+insert into public.profiles (id, username, display_name)
+select
+  u.id,
+  'meetu_' || left(replace(u.id::text, '-', ''), 10),
+  'MeetU User'
+from auth.users u
+on conflict (id) do nothing;
+
 create trigger profiles_set_updated_at
   before update on public.profiles
   for each row execute function private.set_updated_at();
