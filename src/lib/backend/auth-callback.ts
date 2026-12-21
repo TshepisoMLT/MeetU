@@ -28,7 +28,13 @@ export type AuthCallbackResult = {
 export async function handleSupabaseAuthCallback(
   callbackUrl: string,
 ): Promise<AuthCallbackResult> {
-  const url = new URL(callbackUrl);
+  let url: URL;
+
+  try {
+    url = new URL(callbackUrl);
+  } catch {
+    throw new Error('The authentication link is incomplete or has expired.');
+  }
 
   if (
     url.protocol !== APP_SCHEME ||
