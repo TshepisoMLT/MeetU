@@ -89,10 +89,10 @@ insert into pg_temp.test_results values (throws_ok(
 ));
 
 insert into pg_temp.test_results values (lives_ok(
-  'insert into public.comments (id, post_id, body) values (''30000000-0000-4000-8000-000000000001'', ''20000000-0000-4000-8000-000000000001'', ''A public comment'')',
+  'insert into public.comments (post_id, body) values (''20000000-0000-4000-8000-000000000001'', ''A public comment'')',
   'authenticated user can comment on a visible public post'
 ));
-insert into pg_temp.test_results values (is((select author_id from public.comments where id = '30000000-0000-4000-8000-000000000001'), '10000000-0000-4000-8000-000000000003'::uuid, 'comment author is derived from auth.uid()'));
+insert into pg_temp.test_results values (is((select author_id from public.comments where body = 'A public comment'), '10000000-0000-4000-8000-000000000003'::uuid, 'comment author is derived from auth.uid()'));
 insert into pg_temp.test_results values (throws_ok(
   'insert into public.comments (post_id, body) values (''20000000-0000-4000-8000-000000000002'', ''A private post comment'')',
   '42501',
@@ -106,7 +106,7 @@ insert into pg_temp.test_results values (throws_ok(
   'users cannot create comments on behalf of another account'
 ));
 insert into pg_temp.test_results values (lives_ok(
-  'insert into public.comment_likes (comment_id) values (''30000000-0000-4000-8000-000000000001'')',
+  'insert into public.comment_likes (comment_id) values ((select id from public.comments where body = ''A public comment'' limit 1))',
   'authenticated user can like a visible comment'
 ));
 
