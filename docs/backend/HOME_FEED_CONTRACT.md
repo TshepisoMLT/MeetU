@@ -103,8 +103,8 @@ The canonical ordering is \`created_at DESC, id DESC\`. Pagination must use a st
 - RLS enabled on each application table.
 - Private-profile post visibility for author and non-author.
 - Home feed exclusion of private-profile posts.
-- Successful public-post likes and comments.
-- Duplicate interaction rejection.
+- Successful public-post likes, reposts, bookmarks and comments.
+- Duplicate like, repost and bookmark rejection.
 - Rejection of private-post interactions.
 - Rejection of forged user IDs and comment authors.
 - Comment likes.
