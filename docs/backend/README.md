@@ -8,6 +8,10 @@
 
 This document is the source of truth for MeetU backend boundaries. Older Clerk-based guidance has been removed because it conflicts with the approved architecture.
 
+## Current feature contract
+
+The first interactive Home feed schema, visibility rules, RLS matrix and verification scope are defined in [HOME_FEED_CONTRACT.md](./HOME_FEED_CONTRACT.md). The database migrations are under `supabase/migrations/`.
+
 ## Architecture decisions
 
 - Supabase Auth is the only authentication and identity provider. Do not add Clerk or a second auth system.
