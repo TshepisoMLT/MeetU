@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path = public, extensions;
 
-select plan(20);
+select plan(24);
 
 insert into auth.users (
   id, aud, role, email, encrypted_password, email_confirmed_at,
@@ -57,9 +57,27 @@ select throws_ok(
   'users cannot like posts on private profiles'
 );
 select throws_ok(
-  $$insert into public.post_likes (post_id, user_id) values ('20000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001')$$,
+  $insert into public.post_likes (post_id, user_id) values ('20000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001')$,
   '42501',
   'users cannot create likes on behalf of another account'
+);
+select lives_ok(
+  $insert into public.post_reposts (post_id, user_id) values ('20000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000003')$,
+  'authenticated user can repost a visible public post'
+);
+select throws_ok(
+  $insert into public.post_reposts (post_id, user_id) values ('20000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000003')$,
+  '23505',
+  'duplicate reposts are rejected by the unique constraint'
+);
+select lives_ok(
+  $insert into public.post_bookmarks (post_id, user_id) values ('20000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000003')$,
+  'authenticated user can bookmark a visible public post'
+);
+select throws_ok(
+  $insert into public.post_bookmarks (post_id, user_id) values ('20000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000003')$,
+  '23505',
+  'duplicate bookmarks are rejected by the unique constraint'
 );
 
 select lives_ok(
