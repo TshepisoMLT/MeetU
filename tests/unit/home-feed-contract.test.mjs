@@ -55,8 +55,9 @@ test('a refresh that supersedes the first load also settles initial loading', as
   assert.match(hook, /if \(requestVersion === requestVersionRef\.current\) \{\s*refreshingRef\.current = false;\s*setIsRefreshing\(false\);\s*setIsInitialLoading\(false\);/);
 });
 
+
 test('pagination removes duplicates against existing posts and within the incoming page', async () => {
   const hook = await read('../../src/features/feed/use-home-feed.ts');
-  assert.match(hook, /const seenIds = new Set\\(current\\.map\\(\\(item\\) => item\\.post\\.id\\)\\);/);
-  assert.match(hook, /page\\.items\\.filter\\(\\(item\\) => \\{\\s*if \\(seenIds\\.has\\(item\\.post\\.id\\)\\) return false;\\s*seenIds\\.add\\(item\\.post\\.id\\);\\s*return true;\\s*\\}\\)/);
+  assert.match(hook, /const seenIds = new Set\(current\.map\(\(item\) => item\.post\.id\)\);/);
+  assert.match(hook, /page\.items\.filter\(\(item\) => \{\s*if \(seenIds\.has\(item\.post\.id\)\) return false;\s*seenIds\.add\(item\.post\.id\);\s*return true;\s*\}\)/);
 });
