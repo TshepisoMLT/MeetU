@@ -49,3 +49,8 @@ test('superseded pagination requests cannot clear the active request state', asy
   const hook = await read('../../src/features/feed/use-home-feed.ts');
   assert.match(hook, /if \(requestVersion === requestVersionRef\.current\) \{\s*loadingMoreRef\.current = false;\s*setIsLoadingMore\(false\);/);
 });
+
+test('a refresh that supersedes the first load also settles initial loading', async () => {
+  const hook = await read('../../src/features/feed/use-home-feed.ts');
+  assert.match(hook, /if \(requestVersion === requestVersionRef\.current\) \{\s*refreshingRef\.current = false;\s*setIsRefreshing\(false\);\s*setIsInitialLoading\(false\);/);
+});
