@@ -27,7 +27,7 @@ The first release does **not** implement post publishing, post editing, media up
 
 A database trigger provisions a minimal profile for new accounts and the migration backfills existing accounts. Until profile onboarding is implemented, generated values are:
 
-- \`username\`: \`meetu_\` followed by the first ten hexadecimal characters of the Auth user UUID.
+- \`username\`: \`meetu_\` followed by the last 24 hexadecimal characters of the Auth user UUID.
 - \`display_name\`: \`MeetU User\`.
 - \`is_private\`: \`false\`.
 
