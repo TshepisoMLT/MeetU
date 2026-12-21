@@ -111,6 +111,6 @@ An increment is not complete while authorization behavior, failed network states
 
 ## 9. Current next step
 
-The Home feed visibility and mutation scope have been agreed. The initial profile/post/media-metadata and interaction schema is applied to the development Supabase project. Its RLS test script currently passes 24 checks against that project. The canonical contract is [HOME_FEED_CONTRACT.md](./HOME_FEED_CONTRACT.md).
+The Home feed visibility and mutation scope have been agreed. The initial profile/post/media-metadata and interaction schema is applied to the development Supabase project. Its RLS test script currently passes 26 checks against that project. The canonical contract is [HOME_FEED_CONTRACT.md](./HOME_FEED_CONTRACT.md).
 
 Next: implement the typed `SupabaseFeedDataSource` and interaction service, integrate them through the existing `FeedDataSource` boundary, and retain the demo adapter for fixtures. Keep post publishing and Storage upload disabled until their separate authorization and media lifecycle contracts are implemented. Run the repository's TypeScript, lint and unit-test scripts in the project environment before considering the mobile integration complete.
