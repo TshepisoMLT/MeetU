@@ -5,7 +5,7 @@ set search_path = public, extensions;
 
 create temp table test_results (result text);
 grant insert, select on pg_temp.test_results to authenticated, anon;
-insert into pg_temp.test_results values (plan(24)));
+select plan(24);
 
 insert into auth.users (
   id, aud, role, email, encrypted_password, email_confirmed_at,
