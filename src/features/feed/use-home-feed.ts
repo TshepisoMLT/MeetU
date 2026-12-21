@@ -20,39 +20,52 @@ export function useHomeFeed(source: FeedDataSource = demoFeedDataSource) {
   const requestVersionRef = useRef(0);
 
   const loadInitial = useCallback(async () => {
+    const requestVersion = ++requestVersionRef.current;
+    refreshingRef.current = false;
+    loadingMoreRef.current = false;
     setIsInitialLoading(true);
+    setIsRefreshing(false);
+    setIsLoadingMore(false);
     setError(null);
     setErrorKind(null);
+
     try {
       const page = await source.getPage({ cursor: null, pageSize: PAGE_SIZE });
+      if (requestVersion !== requestVersionRef.current) return;
       setPosts(page.items);
       setCursor(page.nextCursor);
       setHasMore(page.hasMore);
     } catch {
+      if (requestVersion !== requestVersionRef.current) return;
       setError('Your feed could not be loaded. Please try again.');
       setErrorKind('initial');
     } finally {
-      setIsInitialLoading(false);
+      if (requestVersion === requestVersionRef.current) {
+        setIsInitialLoading(false);
+      }
     }
   }, [source]);
 
   useEffect(() => {
     let isActive = true;
+    const requestVersion = ++requestVersionRef.current;
 
     source.getPage({ cursor: null, pageSize: PAGE_SIZE })
       .then((page) => {
-        if (!isActive) return;
+        if (!isActive || requestVersion !== requestVersionRef.current) return;
         setPosts(page.items);
         setCursor(page.nextCursor);
         setHasMore(page.hasMore);
       })
       .catch(() => {
-        if (!isActive) return;
+        if (!isActive || requestVersion !== requestVersionRef.current) return;
         setError('Your feed could not be loaded. Please try again.');
         setErrorKind('initial');
       })
       .finally(() => {
-        if (isActive) setIsInitialLoading(false);
+        if (isActive && requestVersion === requestVersionRef.current) {
+          setIsInitialLoading(false);
+        }
       });
 
     return () => {
@@ -63,22 +76,28 @@ export function useHomeFeed(source: FeedDataSource = demoFeedDataSource) {
   const refresh = useCallback(async () => {
     if (refreshingRef.current) return;
     refreshingRef.current = true;
-    requestVersionRef.current += 1;
+    const requestVersion = ++requestVersionRef.current;
     loadingMoreRef.current = false;
+    setIsLoadingMore(false);
     setIsRefreshing(true);
     setError(null);
     setErrorKind(null);
+
     try {
       const page = await source.getPage({ cursor: null, pageSize: PAGE_SIZE });
+      if (requestVersion !== requestVersionRef.current) return;
       setPosts(page.items);
       setCursor(page.nextCursor);
       setHasMore(page.hasMore);
     } catch {
+      if (requestVersion !== requestVersionRef.current) return;
       setError('Your feed could not be refreshed. Pull down to try again.');
       setErrorKind('refresh');
     } finally {
-      refreshingRef.current = false;
-      setIsRefreshing(false);
+      if (requestVersion === requestVersionRef.current) {
+        refreshingRef.current = false;
+        setIsRefreshing(false);
+      }
     }
   }, [source]);
 
@@ -89,6 +108,7 @@ export function useHomeFeed(source: FeedDataSource = demoFeedDataSource) {
     setError(null);
     setErrorKind(null);
     const requestVersion = requestVersionRef.current;
+
     try {
       const page = await source.getPage({ cursor, pageSize: PAGE_SIZE });
       if (requestVersion !== requestVersionRef.current) return;
@@ -105,8 +125,10 @@ export function useHomeFeed(source: FeedDataSource = demoFeedDataSource) {
         setErrorKind('more');
       }
     } finally {
-      loadingMoreRef.current = false;
-      setIsLoadingMore(false);
+      if (requestVersion === requestVersionRef.current) {
+        loadingMoreRef.current = false;
+        setIsLoadingMore(false);
+      }
     }
   }, [cursor, hasMore, source]);
 
