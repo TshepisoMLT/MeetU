@@ -118,6 +118,6 @@ insert into pg_temp.test_results values (throws_ok(
   'anonymous users cannot read the feed tables'
 ));
 
-insert into pg_temp.test_results values (finish()));
+insert into pg_temp.test_results values (finish());
 select result from pg_temp.test_results;
 rollback;
