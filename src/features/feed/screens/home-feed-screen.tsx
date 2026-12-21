@@ -29,6 +29,7 @@ export default function HomeFeedScreen() {
     isRefreshing,
     isLoadingMore,
     error,
+    errorKind,
     refresh,
     loadMore,
     retry,
@@ -103,17 +104,45 @@ export default function HomeFeedScreen() {
 
   const storiesHeader = useMemo(
     () => (
-      <StoriesSection
-        currentUser={mockCurrentUserStoryPreview.author}
-        ownStory={ownStory}
-        stories={mockStories}
-        onAddStory={openStoryCreation}
-        onOpenOwnStory={() => {
-          if (ownStory) router.push({ pathname: '/story-viewer', params: { sequenceId: ownStory.sequenceId } });
-        }}
-      />
+      <>
+        <StoriesSection
+          currentUser={mockCurrentUserStoryPreview.author}
+          ownStory={ownStory}
+          stories={mockStories}
+          onAddStory={openStoryCreation}
+          onOpenOwnStory={() => {
+            if (ownStory) router.push({ pathname: '/story-viewer', params: { sequenceId: ownStory.sequenceId } });
+          }}
+        />
+        {errorKind === 'refresh' && error && posts.length > 0 ? (
+          <View
+            accessibilityRole="alert"
+            className="mx-4 mt-3 rounded-xl border px-4 py-3"
+            style={{ backgroundColor: theme.colors.surface, borderColor: theme.colors.border }}
+          >
+            <Text
+              style={{ color: theme.colors.textPrimary, fontFamily: typography.fontFamily.regular }}
+            >
+              {error}
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Retry feed refresh"
+              onPress={retry}
+              className="mt-2 min-h-11 justify-center self-start"
+            >
+              <Text
+                className="underline"
+                style={{ color: theme.colors.textSecondary, fontFamily: typography.fontFamily.medium }}
+              >
+                Try again
+              </Text>
+            </Pressable>
+          </View>
+        ) : null}
+      </>
     ),
-    [openStoryCreation, ownStory],
+    [error, errorKind, openStoryCreation, ownStory, posts.length, retry, theme],
   );
 
   const emptyState = useMemo(() => {
@@ -152,7 +181,7 @@ export default function HomeFeedScreen() {
     if (isLoadingMore) {
       return <ActivityIndicator className="py-5" color={theme.colors.icon} />;
     }
-    if (error && posts.length > 0) {
+    if (errorKind === 'more' && error && posts.length > 0) {
       return (
         <Pressable accessibilityRole="button" accessibilityLabel="Retry loading more posts" onPress={retry} className="min-h-11 justify-center py-3">
           <Text className="text-center underline" style={{ color: theme.colors.textSecondary }}>{error} Tap to retry.</Text>
@@ -167,7 +196,7 @@ export default function HomeFeedScreen() {
       );
     }
     return undefined;
-  }, [error, hasMore, isLoadingMore, posts.length, retry, theme]);
+  }, [error, errorKind, hasMore, isLoadingMore, posts.length, retry, theme]);
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.colors.background }}>
