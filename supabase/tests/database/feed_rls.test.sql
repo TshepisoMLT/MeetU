@@ -32,6 +32,11 @@ select ok((select relrowsecurity from pg_class where oid = 'public.comments'::re
 select ok((select relrowsecurity from pg_class where oid = 'public.comment_likes'::regclass), 'RLS enabled on comment likes');
 
 set local role authenticated;
+select set_config('request.jwt.claim.sub', '10000000-0000-4000-8000-000000000002', true);
+select is((select count(*) from public.posts), 1::bigint, 'private-profile author can still read their own post');
+
+reset role;
+set local role authenticated;
 select set_config('request.jwt.claim.sub', '10000000-0000-4000-8000-000000000003', true);
 
 select is((select count(*) from public.posts), 1::bigint, 'another authenticated user cannot read private-profile posts');
