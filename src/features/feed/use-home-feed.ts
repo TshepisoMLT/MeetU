@@ -97,6 +97,7 @@ export function useHomeFeed(source: FeedDataSource = demoFeedDataSource) {
       if (requestVersion === requestVersionRef.current) {
         refreshingRef.current = false;
         setIsRefreshing(false);
+        setIsInitialLoading(false);
       }
     }
   }, [source]);
