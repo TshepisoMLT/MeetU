@@ -30,3 +30,9 @@ test('Home feed still has one vertical list and story list is independently hori
   assert.match(storyList, /horizontal/);
   assert.match(storyList, /showsHorizontalScrollIndicator={false}/);
 });
+
+test('pagination removes duplicates against existing posts and within the incoming page', async () => {
+  const hook = await read('../../src/features/feed/use-home-feed.ts');
+  assert.match(hook, /const seenIds = new Set\(current\.map\(\(item\) => item\.post\.id\)\);/);
+  assert.match(hook, /page\.items\.filter\(\(item\) => \{\s*if \(seenIds\.has\(item\.post\.id\)\) return false;\s*seenIds\.add\(item\.post\.id\);\s*return true;\s*\}\)/);
+});
