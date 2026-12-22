@@ -150,6 +150,7 @@ export function useHomeFeed(source: FeedDataSource = demoFeedDataSource) {
     isRefreshing,
     isLoadingMore,
     error,
+    errorKind,
     refresh,
     loadMore,
     retry,
