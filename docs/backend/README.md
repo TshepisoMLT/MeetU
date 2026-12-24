@@ -1,6 +1,6 @@
 # MeetU Backend Engineering Documentation
 
-> **Architecture decision update — 18 December 2026:** Supabase Auth is MeetU's sole identity provider. This supersedes the legacy Clerk-specific identity, JWT, integration and ADR guidance below. Do not implement Clerk or a third-party Clerk-to-Supabase token bridge. The current mobile authentication implementation is documented in [SUPABASE_AUTH.md](./SUPABASE_AUTH.md).
+> **Architecture decision update — 18 December 2026:** Supabase Auth is MeetU's sole identity provider. This specification is aligned with the implemented Supabase-only authentication architecture. The current mobile authentication implementation is documented in [SUPABASE_AUTH.md](./SUPABASE_AUTH.md).
 
 **Document type:** Architecture and engineering specification\
 **Project:** MeetU Mobile\
@@ -59,9 +59,8 @@ before features become difficult to change.
     Router.
 -   The codebase is organised by product feature; backend access should
     follow the same feature boundaries.
--   Clerk is the chosen identity provider and Supabase is the
-    data/backend platform. Supabase Auth must not become a second
-    independent identity system.
+-   Supabase is the unified backend platform. Supabase Auth is the sole
+    identity provider for authentication, sessions and account lifecycle.
 -   Backend implementation is to be built feature by feature.
 -   Public and private profiles are supported.
 -   The initial product language is English.
@@ -80,7 +79,7 @@ Use a **managed backend with a modular application architecture**:
 
 -   **Expo client:** presentation, navigation, local interaction state
     and client-side input validation.
--   **Clerk:** user identity, authentication, sessions and identity
+-   **Supabase Auth:** user identity, credentials, sessions and account
     lifecycle.
 -   **Supabase PostgreSQL:** durable application data and relational
     integrity.
@@ -104,9 +103,9 @@ concrete requirement justifies its operational cost.
 ``` mermaid
 flowchart TB
     U[MeetU user] --> APP[MeetU mobile app<br/>Expo / React Native]
-    APP --> CLERK[Clerk<br/>Identity and sessions]
+    APP --> AUTH[Supabase Auth<br/>Identity and sessions]
     APP --> SB[Supabase platform]
-    CLERK -. trusted JWT integration .-> SB
+    AUTH --> DB[(PostgreSQL auth schema)]
     SB --> DB[(PostgreSQL)]
     SB --> ST[Supabase Storage]
     SB --> RT[Supabase Realtime]
@@ -116,18 +115,17 @@ flowchart TB
     EF --> EXT[External providers / webhooks]
 ```
 
-The exact Clerk-to-Supabase token integration must be configured and
-verified using current official documentation before implementation. The
-application must never treat a client-provided user ID as proof of
-identity.
+Supabase Auth issues and validates the session used by the client. For
+PostgreSQL policies, use the verified request identity exposed by
+`auth.uid()`; never treat a client-provided user ID as proof of identity.
 
 ### 2.3 Trust boundaries
 
 1.  **Untrusted client:** The mobile app can be inspected, modified or
     automated. Any client-side check can be bypassed.
-2.  **Authenticated request:** A valid Clerk-issued token establishes
-    identity only after its signature, issuer, audience and claims are
-    validated by the receiving system.
+2.  **Authenticated request:** Supabase Auth validates the session token;
+    database requests expose the authenticated subject through
+    `auth.uid()`.
 3.  **Database authorization:** RLS and database constraints decide
     which records an authenticated identity can read or mutate.
 4.  **Privileged server execution:** Edge Functions may perform
@@ -164,7 +162,7 @@ identity.
                           state, input feedback,  authorization, secret
                           optimistic presentation keys
 
-  Clerk                   Identity, credentials,  Social graph and post
+  Supabase Auth           Identity, credentials,  Social graph and post
                           sessions, account       data
                           authentication          
 
@@ -192,29 +190,28 @@ identity.
 
 ### 3.1 Identity mapping
 
-Use Clerk as the single identity provider. Store a stable Clerk subject
-identifier in the application profile record, for example
-`clerk_user_id`.
+Use Supabase Auth as the sole identity provider. Each provisioned
+application profile must map to exactly one Supabase Auth user.
 
 Requirements:
 
--   The value must be unique and non-null for provisioned accounts.
--   The value must be derived from a verified Clerk token or trusted
-    webhook, never accepted as authoritative from a client request.
--   Application records should use an internal UUID primary key. This
-    keeps domain relationships independent of provider-specific
-    identifier formats.
+-   Use the Supabase Auth user UUID as the stable identity for the
+    corresponding application profile (normally `profiles.id` with a
+    foreign key to `auth.users.id`).
+-   Derive the acting user from `auth.uid()` in database policies and
+    trusted database operations; never accept a client-supplied user ID
+    as proof of identity.
+-   Keep application profile attributes in the public application schema;
+    do not duplicate credentials or session data there.
 -   Account deletion and identity lifecycle events must be handled
-    deliberately.
--   Webhook processing must be signature-verified and idempotent.
--   Do not store passwords or recreate Clerk's credential/session system
-    in PostgreSQL.
+    deliberately, including dependent records and media.
+-   Do not store passwords or recreate Supabase Auth's credential/session
+    system in application tables.
 
-**Important integration gate:** Before writing RLS policies, verify how
-Clerk JWT claims map to the PostgreSQL identity function used by
-Supabase. Do not copy Supabase Auth examples that assume `auth.uid()`
-returns a UUID unless that is true for the configured Clerk integration.
-Establish and test a safe identity-mapping pattern first.
+**RLS integration gate:** Before exposing application tables, verify that
+`auth.uid()` resolves to the expected authenticated user's UUID and add
+negative tests proving that a second user cannot access or mutate the
+first user's protected records.
 
 ------------------------------------------------------------------------
 
@@ -308,7 +305,6 @@ src/
       hooks/
       types/
   lib/
-    clerk/
     supabase/
     query/
   shared/
@@ -321,7 +317,7 @@ supabase/
   migrations/
   functions/
     _shared/
-    clerk-webhook/
+    user-lifecycle/
     create-post/
     create-conversation/
     send-message/
@@ -366,8 +362,8 @@ be reviewed before migrations are applied.
 
 ### 5.2 Identity and profiles
 
-**profiles** - `id` UUID primary key. - `clerk_user_id` unique, non-null
-external identity subject. - `username` unique normalized handle. -
+**profiles** - `id` UUID primary key referencing `auth.users(id)` with
+matching user lifecycle. - `username` unique normalized handle.
 `display_name`. - `bio`. - `avatar_media_id` nullable reference to
 media. - `profile_visibility` (`public`, `private`). - `account_status`
 (`active`, `suspended`, `deletion_pending`, `deleted`). - `created_at`,
@@ -588,19 +584,15 @@ users can select all rows."
 
 This is a planning matrix, not a substitute for exact SQL policies.
 
-### 6.3 Clerk and Supabase integration safeguards
+### 6.3 Supabase Auth identity safeguards
 
--   Configure Supabase's supported third-party JWT trust integration for
-    Clerk using current official provider documentation.
--   Verify token issuer, audience, expiry and signing-key rotation
-    behaviour.
--   Decide the canonical claim that identifies the Clerk user.
--   Establish a secure mapping from that claim to
-    `profiles.clerk_user_id`.
--   Do not assume `auth.uid()` has the same semantics as Supabase Auth
-    UUIDs.
+-   Use Supabase Auth sessions as the only authenticated identity source.
+-   Verify that `auth.uid()` matches the UUID linked to the current
+    application profile.
+-   Derive ownership and authorization from `auth.uid()`, not a user ID
+    supplied in request bodies or editable profile metadata.
 -   Do not use user-editable metadata for authorization decisions.
--   Keep privileged keys server-only.
+-   Keep secret and service-role keys server-only.
 -   Test anonymous, authenticated owner, authenticated non-owner,
     blocked user, private-profile follower and non-follower cases.
 
@@ -636,7 +628,7 @@ enforced. - Update permitted profile fields.
 
 **Edge Function operations** Use for privileged or multi-step workflows.
 
-Examples: - Clerk webhook processing. - Creating a conversation with
+Examples: - Trusted account-lifecycle processing. - Creating a conversation with
 membership checks and request rules. - Sending a message with
 membership, block and request validation. - Generating signed media
 upload/download URLs where needed. - Moderation workflows. - External
@@ -870,9 +862,9 @@ presentation rather than authorization.
 ### 12.4 Data retention and deletion
 
 Document retention for profiles, posts, messages, media, reports, audit
-records and backups. User deletion is not simply deleting a Clerk
-account. It requires an orchestrated lifecycle across Clerk, PostgreSQL,
-Storage, push tokens and relevant provider records.
+records and backups. User deletion requires an orchestrated lifecycle across
+Supabase Auth, PostgreSQL, Storage, push tokens and relevant provider
+records.
 
 Deletion workflows must be idempotent, auditable and consistent with
 legal obligations. Define what is deleted, anonymized or retained and
@@ -1048,18 +1040,18 @@ tools should not become another source of user content leakage.
 Maintain separate development, preview/staging and production
 environments. Do not use production user data for routine development.
 
-Each environment needs: - Separate Clerk instance/configuration as
-appropriate. - Separate Supabase project. - Separate allowed redirect
+Each environment needs: - Separate Supabase project and Auth
+configuration. - Separate allowed redirect
 URLs and deep links. - Separate secrets and webhook endpoints. -
 Documented migration process. - A safe test account and test data
 strategy.
 
 ### 17.2 Secrets
 
--   Keep Clerk secret keys, Supabase secret/service-role keys and
-    webhook signing secrets in managed server-side secret storage.
--   Client configuration may contain only the intended publishable
-    Supabase key and public Clerk publishable configuration.
+-   Keep Supabase secret/service-role keys and any webhook signing
+    secrets in managed server-side secret storage.
+-   Client configuration may contain only the Supabase project URL and
+    publishable key.
 -   Never commit `.env` files containing secrets.
 -   Maintain `.env.example` with placeholder names only.
 -   Rotate exposed credentials immediately.
@@ -1123,9 +1115,9 @@ Build vertically: each phase should produce a working, tested slice.
 
 -   Confirm repository structure and installed versions.
 -   Create architecture decision records.
--   Create separate development Clerk and Supabase projects.
--   Prove Clerk token validation through the chosen Supabase
-    integration.
+-   Create a separate development Supabase project and configure
+    Supabase Auth.
+-   Prove authenticated identity and `auth.uid()` mapping.
 -   Establish profile identity mapping.
 -   Prove RLS for owner versus non-owner.
 -   Establish migrations, local development and CI.
@@ -1213,8 +1205,9 @@ safely release the system.
   Risk                    Impact                  Mitigation
   ----------------------- ----------------------- -----------------------
   Incorrect               Cross-user access or    Prove token claims and
-  Clerk/Supabase JWT      broken RLS              identity mapping before
-  mapping                                         feature work
+  Supabase Auth UUID      broken RLS              verify `auth.uid()` and
+  mapping                                         profile mapping before
+                                                  feature work
 
   Missing or broad RLS    Data exposure or        Deny by default;
   policies                unauthorized mutation   automated cross-user
@@ -1297,15 +1290,15 @@ server-side execution and a clear path to add a dedicated API later.\
 **Revisit when:** Multiple clients, complex workflows, independent
 scaling or platform limitations justify a separate service.
 
-### ADR-002: Clerk is the sole identity provider
+### ADR-002: Supabase Auth is the sole identity provider
 
 **Status:** Accepted\
-**Decision:** Use Clerk for authentication and identity; do not operate
-Supabase Auth as a second independent identity provider.\
-**Reason:** Avoid duplicate user/session systems and ambiguous identity
-ownership.\
-**Implementation gate:** Verify supported Clerk JWT integration and
-claim mapping before designing final RLS expressions.
+**Decision:** Use Supabase Auth for authentication, identity and sessions.
+Do not add another authentication provider.\
+**Reason:** Keep one authoritative user/session system and use
+`auth.uid()` consistently as the database identity boundary.\
+**Implementation gate:** Verify profile-to-Auth UUID mapping and
+negative RLS tests before exposing application data.
 
 ### ADR-003: PostgreSQL is the source of truth
 
@@ -1369,9 +1362,7 @@ configuration actually selected.
 -   Supabase Edge Functions: https://supabase.com/docs/guides/functions
 -   Supabase Storage: https://supabase.com/docs/guides/storage
 -   Supabase Realtime: https://supabase.com/docs/guides/realtime
--   Clerk documentation: https://clerk.com/docs
--   Clerk Expo / React Native:
-    https://clerk.com/docs/expo/getting-started/quickstart
+-   Supabase Auth: https://supabase.com/docs/guides/auth
 -   Expo documentation: https://docs.expo.dev
 
 Provider documentation and SDK APIs change. Verify current instructions,
@@ -1384,13 +1375,14 @@ implementation.
 
 MeetU should begin as a modular, managed backend:
 
-**Expo client → Clerk identity → Supabase PostgreSQL with RLS → Storage
+**Expo client → Supabase Auth → Supabase PostgreSQL with RLS → Storage
 and Realtime → Edge Functions for trusted workflows.**
 
-The database is the source of truth. Clerk owns identity. PostgreSQL
-owns social application data and durable integrity. RLS enforces row
-access. Edge Functions handle operations that require a trusted server
-boundary. Storage and Realtime support media and live experiences.
+The database is the source of truth for social application data and
+durable integrity. Supabase Auth owns identity and sessions. RLS
+uses the authenticated Supabase user identity to enforce row access.
+Edge Functions handle operations that require a trusted server boundary.
+Storage and Realtime support media and live experiences.
 
 The engineering priority is not to build every feature at once. It is to
 establish the identity integration, authorization model, migration
