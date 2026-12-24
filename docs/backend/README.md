@@ -105,8 +105,8 @@ flowchart TB
     U[MeetU user] --> APP[MeetU mobile app<br/>Expo / React Native]
     APP --> AUTH[Supabase Auth<br/>Identity and sessions]
     APP --> SB[Supabase platform]
-    AUTH --> DB[(PostgreSQL auth schema)]
-    SB --> DB[(PostgreSQL)]
+    AUTH --> DB[(PostgreSQL)]
+    SB --> DB
     SB --> ST[Supabase Storage]
     SB --> RT[Supabase Realtime]
     APP --> EF[Supabase Edge Functions]
