@@ -7,7 +7,7 @@ on:
     branches: [main, 'chore/**']
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: mobile-ci-${{ github.workflow }}-${{ github.ref }}
@@ -33,18 +33,7 @@ jobs:
           cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
-
-      - name: Commit regenerated lockfile (push validation only)
-        if: github.event_name == 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- pnpm-lock.yaml; then
-            git add pnpm-lock.yaml
-            git commit -m "chore: regenerate pnpm lockfile"
-            git push
-          fi
+        run: pnpm install --frozen-lockfile
 
       - name: TypeScript
         run: pnpm typecheck
@@ -57,11 +46,3 @@ jobs:
 
       - name: Expo Doctor
         run: pnpm dlx expo-doctor
-
-      - name: Upload regenerated lockfile
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: regenerated-pnpm-lockfile
-          path: pnpm-lock.yaml
-          if-no-files-found: error
