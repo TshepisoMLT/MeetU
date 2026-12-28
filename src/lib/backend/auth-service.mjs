@@ -10,7 +10,7 @@ export class MeetUAuthError extends Error {
 
 function normalizeEmail(email) {
   const normalized = email.trim().toLowerCase();
-  if (!normalized || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) {
+  if (!normalized || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalized)) {
     throw new MeetUAuthError('invalid_input', 'Enter a valid email address.');
   }
   return normalized;
@@ -27,6 +27,12 @@ function mapAuthError(error) {
       return new MeetUAuthError('invalid_credentials', 'The email address or password is incorrect.');
     case 'email_not_confirmed':
       return new MeetUAuthError('email_not_confirmed', 'Verify your email address before signing in.');
+    case 'user_already_exists':
+    case 'email_exists':
+      return new MeetUAuthError(
+        'account_unavailable',
+        'We couldn’t create an account with those details. If you already have an account, sign in or reset your password.',
+      );
     case 'weak_password':
     case 'password_too_short':
       return new MeetUAuthError('weak_password', 'Choose a stronger password and try again.');

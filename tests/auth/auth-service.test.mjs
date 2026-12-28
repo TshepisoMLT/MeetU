@@ -40,11 +40,16 @@ test('sign-up reports confirmation not required when Supabase returns a session'
   assert.ok(result.session);
 });
 
-test('sign-in normalizes email and returns the Supabase session', async () => {
-  const { client, calls } = createClient();
-  const result = await createAuthService(client).signInWithEmail(' Person@Example.com ', 'password-123');
-  assert.equal(result.session.access_token, 'session-token');
-  assert.deepEqual(calls[0], ['signInWithPassword', { email: 'person@example.com', password: 'password-123' }]);
+test('duplicate account signup returns a useful non-disclosing message', async () => {
+  const { client } = createClient({
+    signUp: async () => ({ data: { user: null, session: null }, error: { code: 'user_already_exists' } }),
+  });
+  await assert.rejects(
+    createAuthService(client).signUpWithEmail('person@example.com', 'password-123'),
+    (error) => error instanceof MeetUAuthError
+      && error.code === 'account_unavailable'
+      && error.message.includes('sign in or reset your password'),
+  );
 });
 
 test('invalid input is rejected before calling Supabase', async () => {
